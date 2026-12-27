@@ -19,6 +19,26 @@
 4. **顺手工具**：内置简历制作、写贺卡、证件照，解决毕业季、节日、报名的常见需求。
 5. **班级文化**：班级格言、吉祥物、生日 / 跨年 / 节日主题皮肤，让班级有归属感。
 
+## 界面预览
+
+> 截图取自本地「本机模式」，内容为演示数据，人物与消息均为示例。
+
+| 入口页 | 班务工作台 · 首页概览 |
+| --- | --- |
+| ![入口页](./screenshots/01-landing.jpg) | ![首页概览](./screenshots/02-dashboard.jpg) |
+
+| 班级新闻 | 竞赛管理 |
+| --- | --- |
+| ![班级新闻](./screenshots/03-news.jpg) | ![竞赛管理](./screenshots/04-competition.jpg) |
+
+| 写贺卡（15 款模板） | 简历制作（导出 PNG / Word） |
+| --- | --- |
+| ![写贺卡](./screenshots/05-card.jpg) | ![简历制作](./screenshots/06-resume.jpg) |
+
+| 证件照（本机抠图） | 手机端 · 入口页 | 手机端 · 工作台 |
+| --- | --- | --- |
+| ![证件照](./screenshots/07-idphoto.jpg) | ![手机端入口页](./screenshots/08-mobile-landing.jpg) | ![手机端工作台](./screenshots/09-mobile-dashboard.jpg) |
+
 ## 功能一览
 
 | 模块 | 说明 |
