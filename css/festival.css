@@ -1,0 +1,876 @@
+/* =========================================================
+   节日祝福浮窗 + 2027-02-05 / 02-06 全站红色主题 + 烟花画布
+   同时适配 index.html（body.landing）与 app.html（班务系统所有页面）
+   ========================================================= */
+
+/* =========================================================
+   一、节日祝福浮窗（每次进入页面弹出）
+   ========================================================= */
+.fest-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.fest-modal[hidden] { display: none !important; }
+
+.fest-modal__mask {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(132, 18, 20, .38) 0%, rgba(46, 3, 6, .72) 48%, rgba(14, 1, 3, .86) 100%);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity .26s ease;
+}
+.fest-modal.is-open .fest-modal__mask { opacity: 1; }
+
+.fest-modal__box {
+  position: relative;
+  z-index: 1;
+  width: min(448px, 100%);
+  max-height: calc(100vh - 28px);
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px 24px 20px;
+  border-radius: 26px;
+  color: #fff6e2;
+  background:
+    radial-gradient(340px 200px at 50% -8%, rgba(255, 224, 144, .38), transparent 70%),
+    linear-gradient(165deg, #c81b24 0%, #a10f18 48%, #790811 100%);
+  border: 1px solid rgba(255, 222, 150, .58);
+  box-shadow:
+    0 32px 80px rgba(18, 0, 2, .62),
+    0 0 0 6px rgba(255, 214, 130, .08),
+    inset 0 0 0 1px rgba(255, 236, 190, .22),
+    inset 0 -24px 50px rgba(70, 2, 6, .26);
+  opacity: 0;
+  transform: translateY(18px) scale(.94);
+  transition: opacity .28s ease, transform .38s cubic-bezier(.2, .85, .25, 1.1);
+  outline: none;
+  scrollbar-width: thin;
+}
+.fest-modal__box::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 19px;
+  border: 1px solid rgba(255, 224, 160, .20);
+  pointer-events: none;
+}
+.fest-modal.is-open .fest-modal__box { opacity: 1; transform: translateY(0) scale(1); }
+.fest-modal__box::-webkit-scrollbar { width: 6px; }
+.fest-modal__box::-webkit-scrollbar-thumb { background: rgba(255, 224, 160, .35); border-radius: 6px; }
+
+.fest-modal__glow {
+  position: absolute;
+  left: 50%;
+  top: -92px;
+  width: 300px;
+  height: 200px;
+  margin-left: -150px;
+  background: radial-gradient(ellipse at 50% 60%, rgba(255, 219, 132, .45), rgba(255, 196, 90, 0) 70%);
+  pointer-events: none;
+}
+
+.fest-modal__bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.fest-modal__kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  color: #ffe4ae;
+  background: rgba(255, 235, 190, .12);
+  border: 1px solid rgba(255, 224, 160, .34);
+  white-space: nowrap;
+}
+.fest-modal__close {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 230, 180, .32);
+  background: rgba(64, 0, 5, .22);
+  color: #ffe9c2;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease, color .2s ease;
+}
+.fest-modal__close svg { width: 15px; height: 15px; display: block; }
+.fest-modal__close:hover { background: rgba(255, 235, 190, .22); color: #fff; transform: rotate(90deg); }
+.fest-modal__close:focus-visible,
+.fest-modal__ok:focus-visible { outline: 3px solid #fff6dd; outline-offset: 3px; }
+
+.fest-modal__seal {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  margin: 2px auto 11px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1;
+  color: #8c0a12;
+  background: radial-gradient(circle at 32% 27%, #fff2c2 0%, #ffd97b 42%, #e6a83b 100%);
+  box-shadow:
+    0 10px 24px rgba(40, 0, 2, .36),
+    0 0 0 4px rgba(255, 221, 142, .16),
+    inset 0 -3px 7px rgba(150, 80, 0, .28),
+    inset 0 2px 3px rgba(255, 255, 255, .65);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .42);
+}
+.fest-modal__seal::before {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 226, 160, .42);
+  animation: festSealSpin 24s linear infinite;
+  pointer-events: none;
+}
+@keyframes festSealSpin { to { transform: rotate(360deg); } }
+
+.fest-modal__title {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 5px;
+  text-align: center;
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: 3px;
+  color: #fffaf0;
+  text-shadow: 0 3px 0 rgba(92, 6, 10, .34), 0 10px 22px rgba(35, 0, 2, .36);
+}
+.fest-modal__sub {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 15px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  color: #ffdca6;
+}
+
+.fest-modal__card {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 10px;
+  padding: 12px 15px 13px;
+  border-radius: 16px;
+  background: rgba(255, 245, 226, .10);
+  border: 1px solid rgba(255, 228, 180, .24);
+}
+.fest-modal__card--bless {
+  background: linear-gradient(135deg, rgba(255, 241, 214, .18) 0%, rgba(255, 224, 172, .08) 100%);
+  border-color: rgba(255, 226, 164, .38);
+}
+.fest-modal__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #ffdc9a;
+}
+.fest-modal__label i { font-style: normal; font-size: 11px; opacity: .92; }
+.fest-modal__card p {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.88;
+  letter-spacing: .2px;
+  color: #fff8ea;
+  overflow-wrap: anywhere;
+}
+.fest-modal__card--quote p { font-size: 13.5px; line-height: 1.82; color: #ffe9ce; }
+
+.fest-modal__actions {
+  position: relative;
+  z-index: 1;
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+}
+.fest-modal__ok {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 246, 218, .82);
+  background: linear-gradient(135deg, #fff1c7 0%, #ffd473 48%, #efb045 100%);
+  color: #7b0911;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(35, 0, 3, .32), inset 0 1px 0 rgba(255, 255, 255, .68);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.fest-modal__ok:hover { transform: translateY(-2px); filter: brightness(1.04); box-shadow: 0 14px 28px rgba(35, 0, 3, .4), inset 0 1px 0 rgba(255, 255, 255, .72); }
+.fest-modal__ok:active { transform: translateY(0) scale(.98); }
+.fest-modal__foot {
+  position: relative;
+  z-index: 1;
+  margin: 9px 0 0;
+  text-align: center;
+  font-size: 10.5px;
+  letter-spacing: .8px;
+  color: rgba(255, 228, 190, .64);
+}
+
+/* 祝福浮窗打开时：锁住页面滚动，暂避小羊入口 */
+html.fest-modal-open,
+body.fest-modal-open { overflow: hidden !important; }
+body.fest-modal-open .qa-widget { opacity: 0; visibility: hidden; pointer-events: none; }
+
+@media (max-width: 420px) {
+  .fest-modal { padding: 12px; }
+  .fest-modal__box { padding: 16px 16px 15px; border-radius: 22px; }
+  .fest-modal__box::before { inset: 6px; border-radius: 17px; }
+  .fest-modal__kicker { font-size: 10px; padding: 4px 9px; letter-spacing: .5px; }
+  .fest-modal__close { width: 31px; height: 31px; }
+  .fest-modal__seal { width: 54px; height: 54px; font-size: 26px; margin-bottom: 9px; }
+  .fest-modal__title { font-size: 29px; letter-spacing: 2px; }
+  .fest-modal__sub { font-size: 12px; margin-bottom: 12px; letter-spacing: 1.2px; }
+  .fest-modal__card { padding: 10px 12px 11px; border-radius: 14px; margin-bottom: 8px; }
+  .fest-modal__label { font-size: 10px; letter-spacing: 1.6px; margin-bottom: 4px; }
+  .fest-modal__card p { font-size: 13.5px; line-height: 1.82; }
+  .fest-modal__card--quote p { font-size: 12.8px; line-height: 1.78; }
+  .fest-modal__actions { margin-top: 12px; }
+  .fest-modal__ok { height: 42px; padding: 0 26px; font-size: 13.5px; }
+  .fest-modal__foot { font-size: 9.8px; margin-top: 8px; }
+}
+@media (max-height: 690px) {
+  .fest-modal__box { padding-top: 14px; padding-bottom: 13px; }
+  .fest-modal__seal { width: 48px; height: 48px; font-size: 23px; margin: 0 auto 6px; }
+  .fest-modal__title { font-size: 27px; }
+  .fest-modal__sub { margin-bottom: 10px; }
+  .fest-modal__card { padding: 9px 12px 10px; margin-bottom: 7px; }
+  .fest-modal__card p { line-height: 1.72; }
+  .fest-modal__actions { margin-top: 10px; }
+  .fest-modal__ok { height: 40px; }
+  .fest-modal__foot { margin-top: 6px; }
+}
+
+/* =========================================================
+   二、2027-02-05 / 02-06 全站红色节日主题
+   ========================================================= */
+html.fest-red { background: #6b0710; }
+
+body.fest-red {
+  --navy-900: #2f0508;
+  --navy-800: #5a0a11;
+  --navy-700: #760d15;
+  --navy-600: #97141b;
+  --blue-600: #b21b22;
+  --blue-500: #c52b2c;
+  --blue-100: #fde9e3;
+  --gold-500: #c28a22;
+  --gold-400: #e0ac4a;
+  --gold-100: #fdf0d8;
+  --ink-900: #3c1613;
+  --ink-700: #5e2c24;
+  --ink-500: #8b5a4d;
+  --ink-400: #ad8174;
+  --line: #f1ddc7;
+  --bg: #fbf4ea;
+  --card: #fffaf2;
+  --shadow: 0 6px 24px rgba(40, 4, 4, .14);
+  --shadow-hover: 0 10px 32px rgba(40, 4, 4, .22);
+  color: #3c1613;
+  background:
+    radial-gradient(1100px 620px at 72% -10%, rgba(255, 202, 104, .24), transparent 66%),
+    radial-gradient(840px 560px at 100% 100%, rgba(255, 126, 80, .18), transparent 70%),
+    radial-gradient(rgba(255, 224, 160, .07) 1.2px, transparent 1.2px),
+    linear-gradient(165deg, #b1131c 0%, #8e0b14 46%, #6d0710 100%);
+  background-size: auto, auto, 26px 26px, auto;
+  background-attachment: fixed;
+}
+
+/* 全屏烟花画布：在所有界面之上，不阻挡点击；祝福浮窗再压在它上方 */
+.festival-fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  pointer-events: none;
+  z-index: 640;
+}
+
+/* ---------------- 2.1 班务系统 app.html ---------------- */
+body.fest-red .main,
+body.fest-red .content { background: transparent; }
+
+/* 侧边栏：深红鎏金 */
+body.fest-red .sidebar {
+  background:
+    radial-gradient(220px 200px at 100% 0%, rgba(255, 205, 112, .24), transparent 70%),
+    linear-gradient(165deg, #7d0912 0%, #57040a 100%);
+  box-shadow: inset -1px 0 0 rgba(255, 220, 150, .18);
+}
+body.fest-red .sidebar::before {
+  background: radial-gradient(circle, rgba(255, 200, 104, .28), transparent 70%);
+}
+body.fest-red .sidebar__brand { border-bottom-color: rgba(255, 220, 150, .18); }
+body.fest-red .brand__logo { background: #fff7e8; box-shadow: 0 0 0 2px rgba(255, 214, 130, .4); }
+body.fest-red .brand__text strong { color: #fff6e4; }
+body.fest-red .brand__text span { color: #ffd98a; }
+body.fest-red .nav__group-label { color: rgba(255, 222, 172, .5); }
+body.fest-red .nav__item { color: rgba(255, 236, 215, .78); }
+body.fest-red .nav__item:hover { background: rgba(255, 222, 160, .10); color: #fff; }
+body.fest-red .nav__item.active {
+  background: linear-gradient(90deg, rgba(255, 205, 116, .30), rgba(255, 205, 116, .06));
+  color: #fffaf0;
+}
+body.fest-red .nav__item.active::before { background: #ffd98a; box-shadow: 0 0 8px rgba(255, 217, 138, .55); }
+body.fest-red .motto { color: #ffd98a; }
+body.fest-red .motto__line { background: rgba(255, 214, 130, .4); }
+body.fest-red .sidebar__home {
+  color: #ffe6bd;
+  background: rgba(255, 226, 170, .10);
+  border-color: rgba(255, 226, 170, .2);
+}
+body.fest-red .sidebar__home:hover { background: rgba(255, 226, 170, .2); color: #fff; }
+
+/* 顶栏：红金玻璃 */
+body.fest-red .topbar {
+  background: rgba(110, 8, 16, .88);
+  border-bottom: 1px solid rgba(255, 214, 130, .24);
+  box-shadow: 0 8px 26px rgba(35, 0, 3, .22);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+body.fest-red .topbar__title h1 { color: #fff8ea; }
+body.fest-red .topbar__title span { color: #ffd9b3; }
+body.fest-red .icon-btn { color: #ffe8c2; }
+body.fest-red .icon-btn:hover { color: #fff; background: rgba(255, 225, 170, .14); border-radius: 10px; }
+body.fest-red .topbar__avatar {
+  background: linear-gradient(135deg, #ffe2a0, #e5a13c);
+  color: #63090f;
+  box-shadow: 0 4px 12px rgba(35, 0, 3, .32);
+}
+body.fest-red .topbar__badge {
+  filter: drop-shadow(0 0 10px rgba(255, 214, 130, .5)) drop-shadow(0 4px 10px rgba(35, 0, 3, .32));
+}
+body.fest-red .topbar__partner {
+  box-shadow: 0 0 10px rgba(255, 214, 130, .45), 0 4px 10px rgba(35, 0, 3, .32), inset 0 0 0 1px rgba(255, 226, 170, .7), inset 0 1px 0 rgba(255, 255, 255, .38);
+}
+body.fest-red .topbar__date,
+body.fest-red .topbar__date[data-weekend="1"] {
+  background: linear-gradient(120deg, #4f0409 0%, #9f1118 36%, #d8622c 72%, #ffd27a 100%);
+  background-size: 220% 220%;
+  box-shadow: 0 8px 22px rgba(35, 0, 3, .36), inset 0 0 0 1px rgba(255, 228, 172, .36), inset 0 1px 0 rgba(255, 242, 214, .34);
+}
+
+/* 页面介绍文字（直接放在红色背景上，需要浅色） */
+body.fest-red .page-intro h2 { color: #fff8e8; text-shadow: 0 2px 12px rgba(45, 0, 3, .35); }
+body.fest-red .page-intro p { color: #ffe1c2; }
+body.fest-red .page-intro__icon {
+  box-shadow: 0 8px 20px rgba(40, 0, 4, .32), inset 0 0 0 1px rgba(255, 228, 170, .36);
+}
+body.fest-red .page-intro__icon svg { filter: drop-shadow(0 2px 4px rgba(40, 0, 4, .25)); }
+
+/* 卡片统一暖色奶油底，方便阅读 */
+body.fest-red .card {
+  background: var(--card);
+  border-color: rgba(241, 211, 170, .92);
+  box-shadow: 0 12px 30px rgba(40, 0, 4, .22);
+}
+body.fest-red .card__head { border-bottom-color: var(--line); }
+
+/* 首页统计卡：红金配色 */
+body.fest-red .stats-grid .stat-card:nth-child(1) { background: linear-gradient(135deg, #a50f1a, #e23b32); }
+body.fest-red .stats-grid .stat-card:nth-child(2) { background: linear-gradient(135deg, #a46b10, #f0b94a); }
+body.fest-red .stats-grid .stat-card:nth-child(3) { background: linear-gradient(135deg, #8f141c, #d9553f); }
+body.fest-red .stats-grid .stat-card:nth-child(4) { background: linear-gradient(135deg, #7c0b14, #c81e2d); }
+body.fest-red .stats-grid .stat-card:nth-child(5) { background: linear-gradient(135deg, #b0352f, #f28b62); }
+body.fest-red .stats-grid .stat-card:nth-child(6) { background: linear-gradient(135deg, #8a5a12, #e0a93f); }
+
+/* 首页快捷发布与提醒浮窗：改为红金渐变 */
+body.fest-red .quick-card {
+  background:
+    radial-gradient(420px 200px at 85% -20%, rgba(255, 222, 150, .28), transparent 60%),
+    linear-gradient(120deg, #6d0710 0%, #a8121c 32%, #d5292d 55%, #a8121c 78%, #6d0710 100%);
+  background-size: auto, 260% 100%;
+}
+body.fest-red .quick-btn:nth-child(1) { background-image: linear-gradient(90deg, #9c111a 0%, #e44a3a 50%, #9c111a 100%); }
+body.fest-red .quick-btn:nth-child(2) { background-image: linear-gradient(90deg, #a26f16 0%, #f0c35c 50%, #a26f16 100%); }
+body.fest-red .quick-btn:nth-child(3) { background-image: linear-gradient(90deg, #b02a2f 0%, #f08a6a 50%, #b02a2f 100%); }
+body.fest-red .quick-btn:nth-child(4) { background-image: linear-gradient(90deg, #8c3a1e 0%, #e59a4c 50%, #8c3a1e 100%); }
+body.fest-red .quick-btn:nth-child(5) { background-image: linear-gradient(90deg, #a8243a 0%, #f27d96 50%, #a8243a 100%); }
+
+body.fest-red .cal-ticker {
+  background: linear-gradient(90deg, #7c0a13 0%, #c21b25 42%, #e58a2e 100%);
+  border-color: rgba(255, 224, 160, .34);
+  box-shadow: 0 8px 22px rgba(40, 0, 4, .28);
+}
+
+/* 首页大横幅：叠一层红金滤镜，和整页统一 */
+body.fest-red .hero { box-shadow: 0 12px 30px rgba(40, 0, 4, .28); }
+body.fest-red .hero__overlay {
+  background: linear-gradient(90deg, rgba(72, 4, 9, .92) 0%, rgba(118, 10, 16, .66) 46%, rgba(186, 30, 32, .16) 100%);
+}
+
+/* 班级新闻 / 生活分享 / 日历提醒：整页换成红色主题 */
+body.fest-red #page-news,
+body.fest-red #page-life,
+body.fest-red #page-calendar,
+body.fest-red #page-strength {
+  background:
+    radial-gradient(820px 440px at 88% 0%, rgba(255, 205, 110, .24), transparent 68%),
+    radial-gradient(680px 480px at 6% 100%, rgba(255, 132, 86, .18), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(255, 224, 160, .035) 0 2px, transparent 2px 24px),
+    linear-gradient(180deg, #b0121c 0%, #8c0a13 50%, #720710 100%);
+  box-shadow: 0 18px 46px rgba(35, 0, 3, .34), inset 0 0 0 1px rgba(255, 222, 160, .24);
+}
+body.fest-red #page-news::before,
+body.fest-red #page-news::after,
+body.fest-red #page-life::before,
+body.fest-red #page-life::after,
+body.fest-red #page-strength::before,
+body.fest-red #page-strength::after { display: none; content: none; }
+/* 个人优势页：红主题下隐藏乘风破浪氛围层与海景，卡片/标题/图标统一回红金 */
+body.fest-red .voyage-atmos { display: none; }
+body.fest-red #page-strength .page-intro__icon {
+  background: linear-gradient(135deg, #e23b32, #8f141c);
+  box-shadow: 0 8px 20px rgba(40, 0, 4, .32), inset 0 0 0 1px rgba(255, 228, 170, .36);
+}
+body.fest-red #page-strength .page-intro h2 { color: #fff8e8; text-shadow: 0 2px 12px rgba(45, 0, 3, .35); }
+body.fest-red #page-strength .page-intro p { color: #ffe1c2; }
+body.fest-red #page-strength .card {
+  background: var(--card);
+  border-color: rgba(241, 211, 170, .92);
+  box-shadow: 0 12px 30px rgba(40, 0, 4, .22);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+body.fest-red #page-strength .card__head { border-bottom-color: var(--line); }
+body.fest-red #page-strength .card__head h3 { color: var(--navy-800); }
+body.fest-red #page-strength .card__head .dot { background: var(--blue-600); box-shadow: none; }
+body.fest-red #page-strength .count { background: var(--blue-100); color: var(--blue-600); }
+body.fest-red #page-strength .field > span { color: var(--ink-700); }
+body.fest-red #page-strength .field input[type="text"],
+body.fest-red #page-strength .field textarea,
+body.fest-red #page-strength .field select {
+  background: #fbfdff; border-color: #dbe5f0; color: var(--ink-900);
+}
+body.fest-red #page-strength .btn--primary { background: linear-gradient(135deg, #b21b22, #7a0b12); box-shadow: none; }
+body.fest-red #page-strength .item { background: #fff; border-color: var(--line); }
+body.fest-red #page-strength .item__title { color: var(--navy-800); }
+body.fest-red #page-strength .item__content { color: var(--ink-700); }
+body.fest-red #page-strength .item__badge { background: var(--blue-100); color: var(--blue-600); }
+body.fest-red #page-strength .item__badge--gold { background: var(--gold-100); color: #a9852f; }
+body.fest-red .life-hero::before { display: none; content: none; }
+body.fest-red .life-hero__content h2 { color: #fff9ec; text-shadow: 0 2px 14px rgba(45, 0, 3, .4); }
+body.fest-red .life-hero__content h2::after { background: linear-gradient(90deg, #ffd98a, rgba(255, 217, 138, 0)); }
+body.fest-red .life-hero__content p { color: #ffe3c8; text-shadow: 0 1px 8px rgba(45, 0, 3, .32); }
+body.fest-red .life-hero__kicker,
+body.fest-red .life-hero__tag {
+  color: #ffe2a8;
+  background: rgba(68, 0, 5, .28);
+  border-color: rgba(255, 220, 150, .45);
+  box-shadow: none;
+}
+body.fest-red .news-hero__content p { color: rgba(255, 240, 220, .92); }
+
+/* 聊天区：红主题下与「深夜极光」同结构的「深红金夜」氛围（比 .chat-ambient 更高特异性，暖色与整页红金统一） */
+body.fest-red.chat-ambient .chat-card {
+  background: linear-gradient(180deg, rgba(46, 7, 11, .90) 0%, rgba(24, 4, 6, .95) 100%);
+  border-color: rgba(255, 210, 150, .30);
+  box-shadow:
+    0 28px 74px rgba(24, 2, 4, .62),
+    0 0 0 1px rgba(255, 226, 180, .06) inset,
+    0 0 70px rgba(255, 150, 70, .20);
+}
+body.fest-red.chat-ambient .chat-card::before {
+  background: radial-gradient(circle, rgba(255, 176, 84, .40) 0%, rgba(225, 70, 45, .18) 42%, transparent 68%);
+}
+body.fest-red.chat-ambient .chat-card::after {
+  background: radial-gradient(circle, rgba(255, 220, 150, .28) 0%, rgba(190, 40, 30, .20) 42%, transparent 70%);
+}
+body.fest-red .chat-list,
+body.fest-red.chat-ambient .chat-list {
+  background:
+    radial-gradient(540px 360px at 12% 8%, rgba(255, 150, 70, .26), transparent 68%),
+    radial-gradient(500px 400px at 88% 80%, rgba(200, 40, 30, .32), transparent 70%),
+    radial-gradient(440px 340px at 58% 38%, rgba(255, 205, 120, .16), transparent 72%),
+    linear-gradient(120deg, transparent 28%, rgba(255, 190, 110, .12) 44%, rgba(230, 80, 50, .14) 52%, transparent 64%),
+    linear-gradient(180deg, rgba(42, 5, 9, .10) 0%, rgba(24, 3, 6, .30) 100%),
+    radial-gradient(rgba(255, 232, 185, .66) 1px, transparent 1.5px),
+    radial-gradient(rgba(255, 200, 150, .5) 1.1px, transparent 1.5px);
+  background-size: auto, auto, auto, auto, auto, 132px 132px, 220px 220px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 66px 44px;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
+}
+body.fest-red .chat-head {
+  background:
+    radial-gradient(320px 160px at 92% 0%, rgba(255, 205, 112, .28), transparent 70%),
+    linear-gradient(135deg, #5c060d 0%, #8f0d16 58%, #bf3418 100%);
+  border-bottom-color: rgba(255, 220, 160, .2);
+}
+body.fest-red.chat-ambient .chat-head__title { color: #fff6e4; text-shadow: 0 0 18px rgba(255, 170, 90, .5); }
+body.fest-red.chat-ambient .chat-head__title .count { background: rgba(255, 238, 205, .12); border-color: rgba(255, 220, 160, .4); color: #ffeccd; }
+body.fest-red.chat-ambient .chat-me { background: rgba(255, 238, 205, .14); border-color: rgba(255, 228, 180, .44); }
+body.fest-red.chat-ambient .chat-me__text b { color: #fff4e2; }
+body.fest-red.chat-ambient .chat-me__text small { color: rgba(255, 226, 190, .76); }
+body.fest-red .chat-tip,
+body.fest-red.chat-ambient .chat-tip { background: rgba(40, 5, 9, .58); border-bottom-color: rgba(255, 220, 160, .16); color: rgba(255, 226, 190, .8); }
+body.fest-red.chat-ambient .chat-empty { color: rgba(255, 224, 190, .76); }
+body.fest-red.chat-ambient .chat-empty b { color: #fff4e2; }
+body.fest-red.chat-ambient .chat-empty p { color: rgba(255, 222, 190, .68); }
+body.fest-red.chat-ambient .chat-empty__icon { background: rgba(255, 238, 205, .08); border-color: rgba(255, 220, 160, .3); }
+body.fest-red.chat-ambient .chat-msg__meta { color: rgba(255, 218, 180, .68); }
+body.fest-red.chat-ambient .chat-msg__meta b { color: #fff0d9; }
+body.fest-red.chat-ambient .chat-msg__me { background: rgba(255, 196, 110, .24); border-color: rgba(255, 220, 150, .5); color: #ffe7bd; }
+body.fest-red.chat-ambient .chat-msg__del { color: rgba(255, 218, 180, .7); }
+body.fest-red.chat-ambient .chat-msg__del:hover { background: rgba(255, 90, 70, .24); color: #ffd1c6; }
+body.fest-red.chat-ambient .chat-msg__bubble {
+  background: linear-gradient(160deg, rgba(92, 16, 20, .92) 0%, rgba(56, 9, 13, .90) 100%);
+  border-color: rgba(255, 200, 140, .28);
+}
+body.fest-red.chat-ambient .chat-msg--mine .chat-msg__bubble {
+  background: linear-gradient(135deg, #b3121d 0%, #d8452a 55%, #e8a13a 100%);
+  border-color: rgba(255, 238, 205, .26);
+  box-shadow: 0 10px 28px rgba(180, 26, 26, .45), 0 0 22px rgba(240, 170, 70, .26);
+}
+body.fest-red.chat-ambient .chat-msg__text { color: #fff5e8; }
+body.fest-red.chat-ambient .chat-msg__bubble--revoked,
+body.fest-red.chat-ambient .chat-msg--mine .chat-msg__bubble--revoked {
+  background: rgba(120, 70, 15, .4); border-color: rgba(255, 200, 120, .6); color: #ffe0ac;
+}
+body.fest-red.chat-ambient .chat-msg .file-row { background: rgba(255, 235, 205, .1); border-color: rgba(255, 210, 150, .28); }
+body.fest-red.chat-ambient .chat-msg .file-row__name { color: #ffeedb; }
+body.fest-red.chat-ambient .chat-msg .file-row__act { background: rgba(255, 196, 110, .24); color: #ffe7bd; }
+body.fest-red.chat-ambient .chat-msg .file-row__act:hover { background: rgba(255, 196, 110, .4); }
+body.fest-red.chat-ambient .chat-composer { background: linear-gradient(180deg, rgba(38, 5, 9, .66), rgba(22, 3, 5, .9)); border-top-color: rgba(255, 220, 160, .18); }
+body.fest-red.chat-ambient .chat-composer textarea { background: rgba(255, 240, 210, .07); border-color: rgba(255, 210, 150, .3); color: #fff4e6; }
+body.fest-red.chat-ambient .chat-composer textarea::placeholder { color: rgba(255, 220, 180, .5); }
+body.fest-red.chat-ambient .chat-composer textarea:focus { background: rgba(255, 240, 210, .1); border-color: rgba(255, 190, 110, .85); box-shadow: 0 0 0 3px rgba(255, 150, 70, .22), 0 0 22px rgba(255, 150, 70, .28); }
+body.fest-red.chat-ambient .chat-tool { background: rgba(255, 240, 210, .07); border-color: rgba(255, 210, 150, .3); color: #ffe7c8; }
+body.fest-red.chat-ambient .chat-tool:hover { background: rgba(255, 196, 110, .22); border-color: rgba(255, 220, 160, .55); color: #fff; }
+body.fest-red.chat-ambient .chat-send { background: linear-gradient(135deg, #c2185b 0%, #e0402a 52%, #f0a23a 100%); box-shadow: 0 8px 24px rgba(190, 40, 30, .45), 0 0 18px rgba(240, 170, 70, .3); }
+body.fest-red.chat-ambient .chat-menu { background: rgba(46, 8, 12, .98); border-color: rgba(255, 210, 150, .3); }
+body.fest-red.chat-ambient .chat-menu__item { color: #ffeedb; }
+body.fest-red.chat-ambient .chat-menu__item:hover { background: rgba(255, 196, 110, .2); color: #fff; }
+body.fest-red .dm-body { background: #fff8ef; }
+body.fest-red .dm-head { background: linear-gradient(135deg, #8c0c15, #c41c25 60%, #e2852f); }
+
+/* 弹窗统一金色描边 */
+body.fest-red .modal__box { border: 1px solid rgba(255, 222, 160, .5); }
+body.fest-red .modal__head { background: linear-gradient(135deg, #6d0911, #a6111b 60%, #c22a24); }
+
+/* 页脚与访问人数 */
+body.fest-red .site-footer { border-top-color: rgba(255, 222, 170, .22); }
+body.fest-red .site-footer__copy { color: #f1cbb4; }
+body.fest-red .site-footer__ver { color: #dbaf98; }
+body.fest-red .visitor-box {
+  background: linear-gradient(100deg, #7e0a13 0%, #c5202a 58%, #ef9a3c 100%);
+  box-shadow: 0 10px 28px rgba(35, 0, 3, .36), inset 0 0 0 1px rgba(255, 224, 160, .28);
+}
+body.fest-red .visitor-stat + .visitor-stat { border-left-color: rgba(255, 228, 180, .26); }
+body.fest-red .visitor-stat--cycle {
+  background: linear-gradient(135deg, rgba(255,255,255,.06) 0%, rgba(255, 226, 160, .18) 100%);
+}
+body.fest-red .visitor-stat--cycle .visitor-stat__num {
+  background: linear-gradient(180deg, #fffaf0 0%, #ffe6b0 55%, #ffc35c 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+body.fest-red .visitor-stat__status { color: #ffe2aa; }
+
+/* ---------------- 2.2 入口页 index.html ---------------- */
+body.landing.fest-red {
+  color: #ffe9d2;
+  background:
+    radial-gradient(1100px 620px at 72% -10%, rgba(255, 202, 104, .24), transparent 66%),
+    radial-gradient(840px 560px at 100% 100%, rgba(255, 126, 80, .18), transparent 70%),
+    linear-gradient(165deg, #b1131c 0%, #8e0b14 46%, #6d0710 100%);
+  background-attachment: fixed;
+}
+body.landing.fest-red .site-nav {
+  background: rgba(112, 8, 16, .86);
+  border-bottom-color: rgba(255, 214, 130, .22);
+  box-shadow: 0 10px 30px rgba(35, 0, 3, .22);
+}
+body.landing.fest-red .site-nav.is-scrolled {
+  background: rgba(92, 6, 13, .95);
+  box-shadow: 0 12px 34px rgba(30, 0, 3, .4);
+}
+body.landing.fest-red .site-brand__logo {
+  background: #fff7e8;
+  box-shadow: 0 4px 16px rgba(40, 0, 4, .35), 0 0 0 2px rgba(255, 214, 130, .45);
+}
+body.landing.fest-red .site-brand__name { color: #fff6e4; }
+body.landing.fest-red .site-brand__sep { background: rgba(255, 225, 170, .3); }
+body.landing.fest-red .site-brand__sub { color: #ffd98a; }
+body.landing.fest-red .site-nav__links { color: #ffe9c9; }
+body.landing.fest-red .site-nav__links > a:hover { color: #fff; }
+body.landing.fest-red .site-nav__links > a.is-active { color: #ffd98a; }
+body.landing.fest-red .site-nav__links > a.is-active::after { background: linear-gradient(90deg, #ffd98a, #ff9d4d); }
+body.landing.fest-red .site-nav__toggle span { background: #ffe5b8; }
+body.landing.fest-red .site-nav__links .site-nav__join {
+  color: #7a0b12;
+  background: linear-gradient(135deg, #ffe9ad, #ffbf55);
+  box-shadow: 0 8px 20px rgba(40, 0, 4, .35);
+}
+
+body.landing.fest-red .hero {
+  background:
+    radial-gradient(640px 460px at 80% 24%, rgba(255, 196, 96, .26), transparent 68%),
+    radial-gradient(520px 380px at 6% 92%, rgba(255, 128, 82, .18), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(255, 224, 160, .035) 0 2px, transparent 2px 26px),
+    linear-gradient(135deg, #b2141e 0%, #8e0b14 48%, #6e0710 100%);
+}
+body.landing.fest-red .hero__bg { display: none; }
+body.landing.fest-red .hero__veil {
+  background:
+    radial-gradient(600px 420px at 82% 34%, rgba(255, 206, 120, .18), transparent 68%),
+    linear-gradient(180deg, rgba(255, 196, 110, .08) 0%, rgba(54, 0, 5, .16) 100%);
+}
+body.landing.fest-red .hero__kicker { color: #ffe6b2; }
+body.landing.fest-red .hero__kicker-bar {
+  background: linear-gradient(90deg, #ffd98a, #ff9f43);
+  box-shadow: 0 2px 8px rgba(255, 190, 90, .42);
+}
+body.landing.fest-red .hero__title {
+  color: transparent;
+  text-shadow: none;
+  background: linear-gradient(108deg, #fffaf0 0%, #ffe9bd 26%, #ffd98a 46%, #fff3d4 55%, #ffd07a 74%, #ffbe63 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(86, 5, 10, .34)) drop-shadow(0 16px 34px rgba(35, 0, 3, .42));
+}
+body.landing.fest-red .hero__title .hero__seg--accent {
+  background: linear-gradient(108deg, #ffe9b0 0%, #ffd178 26%, #ffb347 48%, #ffe3a0 60%, #ffb347 82%, #ff9d4d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+body.landing.fest-red .hero__desc { color: #ffe6cc; text-shadow: 0 1px 10px rgba(55, 0, 4, .35); }
+body.landing.fest-red .hero-btn--primary {
+  color: #7c0c12;
+  background: linear-gradient(135deg, #ffe9ad 0%, #ffc35c 100%);
+  box-shadow: 0 12px 28px rgba(35, 0, 3, .36), inset 0 1px 0 rgba(255, 255, 255, .65);
+}
+body.landing.fest-red .hero-btn--primary .hero-btn__arrow { border-left-color: rgba(124, 12, 18, .22); }
+body.landing.fest-red .hero-btn--ghost {
+  color: #fff5e0;
+  background: rgba(255, 240, 215, .12);
+  border-color: rgba(255, 224, 170, .42);
+  box-shadow: 0 8px 22px rgba(35, 0, 3, .24);
+}
+body.landing.fest-red .hero-btn--ghost .hero-btn__arrow { border-left-color: rgba(255, 227, 180, .3); color: #ffd98a; }
+body.landing.fest-red .hero-btn:hover { box-shadow: 0 16px 32px rgba(35, 0, 3, .4); }
+body.landing.fest-red .hero__mascot { filter: drop-shadow(0 18px 24px rgba(30, 0, 3, .45)); }
+
+/* 红色主题下的打字光标与竖排格言 */
+body.landing.fest-red .hero__caret {
+  background: linear-gradient(180deg, #ffe9ad 0%, #ff9d4d 100%);
+  box-shadow: 0 0 10px rgba(255, 211, 130, .75);
+}
+body.landing.fest-red .hero__motto-rail {
+  background: linear-gradient(90deg, rgba(255, 217, 138, 0) 0%, rgba(255, 217, 138, .55) 38%, #ffd98a 74%, #fff3cf 100%);
+  box-shadow: 0 0 14px rgba(255, 200, 110, .55);
+}
+body.landing.fest-red .hero__motto-dot {
+  background: linear-gradient(135deg, #fff6da 0%, #ffd98a 55%, #ffb347 100%);
+  box-shadow: 0 0 .3em rgba(255, 214, 130, .8);
+}
+body.landing.fest-red .hero__motto-char--navy {
+  background: linear-gradient(168deg, #fffaf0 0%, #ffe3ad 55%, #ffc96b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  --motto-shadow: 0 6px 16px rgba(45, 0, 3, .45);
+}
+body.landing.fest-red .hero__motto-char--gold {
+  background: linear-gradient(168deg, #ffe9b0 0%, #ffc35c 55%, #ff9d4d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  --motto-shadow: 0 6px 16px rgba(45, 0, 3, .45);
+}
+body.landing.fest-red .hero__motto-en { color: #ffd98a; }
+body.landing.fest-red .hero__motto-seal {
+  background: linear-gradient(145deg, #fff3d6 0%, #ffd98a 55%, #f0b24a 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(120, 12, 18, .35), 0 6px 14px rgba(20, 0, 2, .45);
+  color: #8c1016;
+}
+body.landing.fest-red .hero__motto-seal::after { border-color: rgba(255, 226, 164, .75); }
+
+body.landing.fest-red .about {
+  background:
+    radial-gradient(760px 420px at 88% 0%, rgba(255, 196, 100, .18), transparent 68%),
+    radial-gradient(640px 420px at 4% 100%, rgba(255, 128, 82, .14), transparent 70%),
+    linear-gradient(180deg, #900b14 0%, #7b0811 52%, #880a13 100%);
+}
+body.landing.fest-red .section-kicker { color: #ffd98a; }
+body.landing.fest-red .section-title { color: #fff7e6; }
+body.landing.fest-red .section-title::after { background: linear-gradient(90deg, #ffd98a, #ff9d4d); }
+body.landing.fest-red .about__lead { color: #ffe3c9; }
+body.landing.fest-red .feature {
+  background: rgba(255, 248, 234, .97);
+  border-color: rgba(255, 222, 162, .75);
+  box-shadow: 0 14px 34px rgba(40, 0, 4, .28), inset 0 0 0 1px rgba(190, 40, 30, .08);
+}
+body.landing.fest-red .feature:hover { box-shadow: 0 20px 42px rgba(30, 0, 3, .36), inset 0 0 0 1px rgba(190, 40, 30, .12); }
+body.landing.fest-red .feature__icon {
+  color: #b0141d;
+  background: linear-gradient(135deg, #ffeac2, #ffd38c);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 6px 14px rgba(108, 10, 14, .16);
+}
+body.landing.fest-red .feature h3 { color: #7a0b12; }
+body.landing.fest-red .feature p { color: #7a4a3c; }
+body.landing.fest-red .about__cta {
+  background:
+    radial-gradient(420px 160px at 92% 0%, rgba(255, 206, 112, .35), transparent 70%),
+    linear-gradient(135deg, #5f050b 0%, #8a0c14 55%, #b3171e 100%);
+  box-shadow: 0 16px 36px rgba(35, 0, 3, .38), inset 0 0 0 1px rgba(255, 214, 130, .28);
+  color: #fff7e6;
+}
+body.landing.fest-red .about__cta > div > span { color: rgba(255, 232, 200, .84); }
+body.landing.fest-red .about__cta-btn {
+  color: #7b0a11;
+  background: linear-gradient(135deg, #fff5df, #ffe2a6);
+  box-shadow: 0 8px 20px rgba(35, 0, 3, .32);
+}
+body.landing.fest-red .site-footer {
+  background: #5e050c;
+  border-top-color: rgba(255, 214, 130, .18);
+}
+body.landing.fest-red .site-footer__inner { color: #e6bca4; }
+body.landing.fest-red .site-footer__brand { color: #ffe8cc; }
+body.landing.fest-red .site-footer__motto { color: #f2c6a8; }
+body.landing.fest-red .site-footer__ver { color: #d3a489; }
+
+@media (max-width: 860px) {
+  body.landing.fest-red .site-nav__links {
+    background: #7d0a12;
+    box-shadow: 0 18px 44px rgba(30, 0, 3, .48), inset 0 0 0 1px rgba(255, 214, 130, .25);
+  }
+  body.landing.fest-red .site-nav__links > a:hover { background: rgba(255, 220, 160, .12); }
+  body.landing.fest-red .site-nav__links > a.is-active { background: rgba(255, 220, 160, .16); color: #ffd98a; }
+}
+
+@media (max-width: 560px) {
+  /* 生活分享区手机端原本是「文字 + 下方插画带」，红色主题下改为纯文字，去掉预留插画高度 */
+  body.fest-red .life-hero { padding: 4px 2px 8px; min-height: 0; }
+  body.fest-red #page-news .card,
+  body.fest-red #page-life .card { border-color: rgba(241, 211, 170, .85); }
+}
+
+/* 减少动态效果：保留烟花（仅降低密度），去掉浮窗入场与印章旋转动画 */
+@media (prefers-reduced-motion: reduce) {
+  .fest-modal__mask,
+  .fest-modal__box { transition: none; }
+  .fest-modal__seal::before { animation: none; }
+  .fest-modal__close:hover { transform: none; }
+}
+
+/* 生活分享 / 班级反馈彩色互动卡片：红色主题日统一换成红金渐变 */
+body.fest-red .scard {
+  --sc-a: #ffe2a4 !important;
+  --sc-a2: #ffc35c !important;
+  --sc-ink: #fff8ea !important;
+  --sc-muted: rgba(255, 236, 210, .86) !important;
+  --sc-line: rgba(255, 222, 160, .34) !important;
+  --sc-chip: rgba(60, 0, 6, .30) !important;
+  background: linear-gradient(140deg, #8d1019 0%, #c5222c 56%, #e48a32 100%) !important;
+  border-color: rgba(255, 222, 160, .40) !important;
+  box-shadow: 0 10px 26px rgba(30, 0, 3, .38), inset 0 1px 0 rgba(255, 236, 200, .24) !important;
+}
+body.fest-red .scard::before { background: linear-gradient(180deg, #ffe9b8, #ff9d4d); }
+body.fest-red .scard::after { background: radial-gradient(circle, rgba(255, 228, 170, .22) 0%, rgba(255, 228, 170, 0) 70%); }
+body.fest-red .scard__pill { color: #ffe9c4; }
+body.fest-red .scard__pill--who { color: #fff8ea; }
+body.fest-red .scard__date { color: #ffe2a4; }
+body.fest-red .scard__more { color: #ffe2a4; }
+body.fest-red .scard__more:hover { background: rgba(255, 226, 160, .18); }
+body.fest-red .scard__social { background: rgba(50, 0, 4, .26); }
+body.fest-red .scard__act { color: #fff4e2; }
+body.fest-red .scard__act:hover { background: rgba(255, 226, 160, .22); }
+body.fest-red .scard__act--like.is-liked {
+  color: #7a0a12;
+  background: linear-gradient(135deg, #ffe9b8, #ffb347);
+  box-shadow: 0 5px 14px rgba(20, 0, 2, .4);
+}
+body.fest-red .scard__drawer { background: rgba(48, 0, 4, .30); }
+body.fest-red .scard__collapse { background: rgba(255, 226, 160, .16); color: #ffe2a4; }
+body.fest-red .scard__collapse:hover { background: rgba(255, 226, 160, .28); }
+body.fest-red .scard__avatar { color: #7a0a12; background: linear-gradient(135deg, #ffe9b8, #ffb347); }
+body.fest-red .scard__avatar.is-anon { color: #fff6e6; background: linear-gradient(135deg, #a33a2a, #d97757); }
+body.fest-red .scard__comment { border-color: rgba(255, 222, 160, .22); }
+body.fest-red .scard__cinput { background: rgba(255, 248, 235, .95); color: #3b0b0b; }
+body.fest-red .scard__cinput:focus { background: #fffaf2; border-color: #ffd98a; box-shadow: 0 0 0 3px rgba(255, 217, 138, .28); }
+body.fest-red .scard__csend { color: #7a0a12; background: linear-gradient(135deg, #ffe9b8, #ffb347); }
+body.fest-red .scard .item__edit { color: #ffe6b8; background: rgba(60, 0, 6, .26); }
+body.fest-red .scard .item__del { color: rgba(255, 236, 210, .82); }
+body.fest-red .scard .item__owner--other { color: rgba(255, 236, 210, .86); background: rgba(60, 0, 6, .22); }
+body.fest-red .scard--revoked {
+  background: #fff3e2 !important;
+  border-color: #e8c38c !important;
+}
+body.fest-red .scard--revoked .scard__author,
+body.fest-red .scard--revoked .scard__pill { color: #9a5a10 !important; }
+
+/* 班级新闻票券卡：红色主题日细节（日期块/头像用红金，按钮改深色底） */
+body.fest-red .ncard__datebox,
+body.fest-red .ncard__avatar {
+  color: #7a0a12;
+  background: linear-gradient(160deg, #ffe9b8, #ffb347);
+  box-shadow: 0 5px 12px rgba(20, 0, 2, .34), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+body.fest-red .ncard__badge { color: #fff6e6; background: rgba(60, 0, 6, .42); border-color: rgba(255, 226, 160, .38); }
+body.fest-red .ncard__watermark { color: rgba(255, 228, 170, .26); }
+body.fest-red .scard--ticket .scard__social::before,
+body.fest-red .scard--ticket .scard__social::after { border-color: rgba(255, 222, 160, .34); }
+body.fest-red .scard--ticket .scard__act { color: #fff4e2; background: rgba(60, 0, 6, .34); border-color: rgba(255, 222, 160, .38); }
+body.fest-red .scard--ticket .scard__act:hover { background: rgba(60, 0, 6, .48); }
+body.fest-red .scard--ticket .scard__more { color: #ffe2a4; background: rgba(60, 0, 6, .26); border-color: rgba(255, 222, 160, .3); }
+body.fest-red .scard--ticket .scard__more:hover { background: rgba(60, 0, 6, .4); }
+
+/* 20261224y：红主题覆盖生活「米黄星空」与日历「红色」专属页面主题（保持全站统一红金，并隐藏流星雨层） */
+body.fest-red.life-cream .main,
+body.fest-red.calendar-red .main { background: transparent; }
+body.fest-red .life-meteor { display: none; }
+body.fest-red.life-cream #page-life .card,
+body.fest-red.calendar-red #page-calendar .card {
+  background: var(--card);
+  border-color: rgba(241, 211, 170, .92);
+  box-shadow: 0 12px 30px rgba(40, 4, 4, .22);
+}
+
+/* 移动端性能（2026-12-24r）：红主题整页背景不再使用 background-attachment: fixed，避免滚动每帧重绘 */
+@media (max-width: 820px) {
+  body.fest-red, body.landing.fest-red { background-attachment: scroll; }
+}

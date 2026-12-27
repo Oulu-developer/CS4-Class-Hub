@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>25计科四班班务管理</title>
+  <meta name="description" content="25计科四班班务管理系统 - 班级新闻、竞赛管理、学习交流、班级反馈与优势展示" />
+  <link rel="icon" type="image/svg+xml" href="assets/class-badge.svg" />
+  <link rel="stylesheet" href="css/style.css?v=20261227n" />
+  <link rel="stylesheet" href="css/qa.css?v=20261227n" />
+  <link rel="stylesheet" href="css/qa-acts.css?v=20261227n" />
+  <link rel="stylesheet" href="css/festival.css?v=20261227n" />
+  <link rel="stylesheet" href="css/birthday.css?v=20261227n" />
+  <link rel="stylesheet" href="css/newyear.css?v=20261227n" />
+  <link rel="stylesheet" href="css/resume.css?v=20261227n" />
+  <link rel="stylesheet" href="css/card.css?v=20261227n" />
+  <link rel="stylesheet" href="css/idphoto.css?v=20261227n" />
+  <link rel="stylesheet" href="css/slogan.css?v=20261227n" />
+  <link rel="stylesheet" href="css/video.css?v=20261227n" />
+  <link rel="stylesheet" href="css/auth.css?v=20261227n" />
+  <!-- 自动检查新版本：微信等内置浏览器常把旧页面缓存在本地，发现线上版本更新就自动用新版本重新打开 -->
+  <script>
+  (function () {
+    var LOCAL_VER = '20261227n';
+    try {
+      fetch('version.json?ts=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (v) {
+          if (!v || !v.v || v.v === LOCAL_VER) return;
+          var u = new URL(location.href);
+          if (u.searchParams.get('_v') === v.v) return;
+          u.searchParams.set('_v', v.v);
+          location.replace(u.toString());
+        })
+        .catch(function () {});
+    } catch (e) {}
+  })();
+  </script>
+</head>
+<body class="dash-purple">
+  <!-- 侧边栏 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+      <img src="assets/class-badge.svg" alt="25计科四班班徽" class="brand__logo brand__logo--badge" />
+      <div class="brand__text">
+        <strong>25计科四班</strong>
+        <span>班务管理系统</span>
+      </div>
+    </div>
+
+    <nav class="sidebar__nav" id="nav">
+      <div class="nav__group-label">工作台</div>
+      <a href="#" class="nav__item active" data-page="dashboard">
+        <span class="nav__icon" data-icon="grid"></span>
+        <span>首页概览</span>
+      </a>
+      <a href="#" class="nav__item" data-page="news">
+        <span class="nav__icon" data-icon="news"></span>
+        <span>班级新闻</span>
+      </a>
+      <a href="#" class="nav__item" data-page="competition">
+        <span class="nav__icon" data-icon="trophy"></span>
+        <span>竞赛管理</span>
+      </a>
+      <a href="#" class="nav__item" data-page="chat">
+        <span class="nav__icon" data-icon="message"></span>
+        <span>日常聊天群</span>
+      </a>
+      <a href="#" class="nav__item" data-page="study">
+        <span class="nav__icon" data-icon="book"></span>
+        <span>学习交流区</span>
+      </a>
+      <a href="#" class="nav__item" data-page="feedback">
+        <span class="nav__icon" data-icon="chat"></span>
+        <span>班级反馈</span>
+      </a>
+      <a href="#" class="nav__item" data-page="strength">
+        <span class="nav__icon" data-icon="star"></span>
+        <span>优势展示区</span>
+      </a>
+      <a href="#" class="nav__item" data-page="life">
+        <span class="nav__icon" data-icon="heart"></span>
+        <span>生活分享区</span>
+      </a>
+      <a href="#" class="nav__item" data-page="calendar">
+        <span class="nav__icon" data-icon="calendar"></span>
+        <span>日历提醒帮手</span>
+      </a>
+      <a href="#" class="nav__item" data-page="resume">
+        <span class="nav__icon" data-icon="resume"></span>
+        <span>简历制作</span>
+      </a>
+      <a href="#" class="nav__item" data-page="card">
+        <span class="nav__icon" data-icon="card"></span>
+        <span>写贺卡</span>
+      </a>
+      <a href="#" class="nav__item" data-page="idphoto">
+        <span class="nav__icon" data-icon="idphoto"></span>
+        <span>证件照</span>
+      </a>
+
+      <div class="nav__group-label">系统</div>
+      <a href="#" class="nav__item" data-page="data">
+        <span class="nav__icon" data-icon="database"></span>
+        <span>数据备份</span>
+      </a>
+    </nav>
+
+    <div class="sidebar__footer">
+      <a class="sidebar__home" id="backHomeLink" href="index.html">← 返回班级首页</a>
+      <div class="motto">
+        <span class="motto__line"></span>
+        笃志诚朴 · 精工致远
+        <span class="motto__line"></span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 主内容区 -->
+  <div class="main" id="main">
+    <!-- 顶栏 -->
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开菜单">
+        <span class="nav__icon" data-icon="menu"></span>
+      </button>
+      <div class="topbar__title">
+        <h1 id="pageTitle">首页概览</h1>
+        <span id="pageSubtitle">欢迎回到班务管理系统</span>
+      </div>
+      <div class="topbar__actions">
+        <div class="topbar__date" id="todayDate" aria-live="polite">
+          <span class="topbar__date-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="5" width="17.6" height="15.5" rx="3.2"/><path d="M3.2 9.8h17.6M8 3.2v3.2M16 3.2v3.2"/><path d="M7.6 13.4h2M11 13.4h2M14.4 13.4h2M7.6 16.9h2M11 16.9h2"/></svg></span>
+          <span class="topbar__date-txt">
+            <b id="todayDateText"></b>
+            <span id="todayWeekText"></span>
+          </span>
+        </div>
+        <img class="topbar__badge" src="assets/class-badge.svg" alt="25计科四班班徽" title="25计科四班班务管理" />
+        <span class="topbar__partner" title="LT FLEET"><img src="assets/lt-fleet-logo-white.png?v=20261227n" alt="LT FLEET" /></span>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+      <!-- 本机模式提示：部署在非官方域名（如 Netlify）时显示 -->
+      <div class="local-notice" id="localModeNotice" hidden>
+        <strong>本机模式：</strong>当前网址无法连接班级云数据库，发布的内容只保存在这台设备，其他同学看不到。如需全班共享，请访问
+        <a href="https://cs4-class-hub.app.workbuddy.host/?sharecode=66Y7H2SHRP" target="_blank" rel="noopener">https://cs4-class-hub.app.workbuddy.host/</a>
+      </div>
+      <!-- ============ 首页概览 ============ -->
+      <section class="page active" id="page-dashboard">
+        <!-- 首页顶部：日历提醒实时倒计时动态浮窗（从右往左滚动；当天有提醒时醒目提示） -->
+        <div class="cal-ticker" id="calTicker" hidden>
+          <div class="cal-ticker__label" id="calTickerLabel"><span class="cal-ticker__bell">🔔</span> 日历提醒</div>
+          <div class="cal-ticker__viewport">
+            <div class="cal-ticker__track" id="calTickerTrack"></div>
+          </div>
+        </div>
+        <div class="top-stage">
+        <div class="rose-rain" id="roseRain" aria-hidden="true"></div>
+        <div class="hero">
+          <img src="assets/campus-banner.jpg" alt="长沙工业学院" class="hero__banner" />
+          <div class="hero__overlay"></div>
+          <div class="hero__content">
+            <img src="assets/logo.png" alt="长沙工业学院" class="hero__schoollogo" />
+            <span class="hero__badge">WELCOME TO CLASS 4</span>
+            <h2>25级计算机科学与技术四班</h2>
+            <p>凝心聚力 · 笃行致远 —— 让班级的每一份精彩都被看见</p>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="statsGrid">
+          <!-- 由 JS 渲染 -->
+        </div>
+        </div><!-- /top-stage -->
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card__head">
+              <h3><span class="dot"></span>最新班级新闻</h3>
+              <a href="#" class="link-more" data-goto="news">查看全部 →</a>
+            </div>
+            <div id="recentNews" class="news-grid news-grid--recent"></div>
+          </div>
+          <div class="card">
+            <div class="card__head">
+              <h3><span class="dot dot--gold"></span>近期竞赛动态</h3>
+              <a href="#" class="link-more" data-goto="competition">查看全部 →</a>
+            </div>
+            <div id="recentComp" class="mini-list"></div>
+          </div>
+        </div>
+
+        <div class="card quick-card">
+          <div class="card__head"><h3><span class="dot"></span>快捷发布</h3></div>
+          <div class="quick-actions">
+            <button class="quick-btn" data-goto="news"><span class="nav__icon" data-icon="news"></span>发布班级新闻</button>
+            <button class="quick-btn" data-goto="competition"><span class="nav__icon" data-icon="trophy"></span>发布竞赛消息</button>
+            <button class="quick-btn" data-goto="study"><span class="nav__icon" data-icon="book"></span>分享学习资料</button>
+            <button class="quick-btn" data-goto="feedback"><span class="nav__icon" data-icon="chat"></span>提交班级反馈</button>
+            <button class="quick-btn" data-goto="strength"><span class="nav__icon" data-icon="star"></span>展示个人优势</button>
+            <button class="quick-btn" data-goto="life"><span class="nav__icon" data-icon="heart"></span>分享生活日常</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 班级新闻 ============ -->
+      <section class="page" id="page-news">
+        <!-- 班级新闻页头：整页正式背景图（校园建筑剪影 + 吉祥物「小码同学」）由 #page-news 背景承载 -->
+        <div class="news-hero">
+          <div class="news-hero__content">
+            <span class="news-hero__kicker">CLASS NEWS · 25计科四班</span>
+            <h2>班级新闻</h2>
+            <p>发布班级动态、活动通知与重要事项，记录四班的精彩瞬间。</p>
+          </div>
+          <span class="news-hero__tag" aria-hidden="true">吉祥物 · 小哪吒</span>
+        </div>
+        <div class="two-col">
+          <div class="card form-card">
+            <div class="card__head"><h3><span class="dot"></span>发布新闻</h3></div>
+            <form id="newsForm" class="form">
+              <div class="form__row">
+                <label class="field"><span>新闻标题 <i>*</i></span><input type="text" name="title" placeholder="例如：四班荣获拔河比赛冠军" required /></label>
+              </div>
+              <div class="form__row form__row--2">
+                <label class="field"><span>发布者 <i>*</i></span><input type="text" name="publisher" placeholder="你的姓名" required /></label>
+                <label class="field"><span>发布者职位</span><input type="text" name="position" placeholder="例如：班长 / 学习委员" /></label>
+              </div>
+              <div class="form__row">
+                <label class="field"><span>发布时间 <i>*</i></span><input type="date" name="date" required /></label>
+              </div>
+              <div class="form__row">
+                <label class="field"><span>新闻内容</span><textarea name="content" rows="4" placeholder="填写新闻的详细内容……"></textarea></label>
+              </div>
+              <div class="form__row form__row--2">
+                <label class="field"><span>添加图片</span><input type="file" name="images" accept="image/*" multiple data-upload="images" /></label>
+                <label class="field"><span>添加文件</span><input type="file" name="files" multiple data-upload="files" /></label>
+              </div>
+              <div id="newsPreview" class="upload-preview"></div>
+              <p class="form__note form__note--inline">图片和文件均为选填，可任选其一或都不填直接发布；图片会自动压缩后上传（原图大小不限），单个文档/文件不超过 8MB，单条内容全部附件合计约 8MB</p>
+              <button type="submit" class="btn btn--primary">发布新闻</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card__head">
+              <h3><span class="dot"></span>新闻列表 <span class="count" id="newsCount">0</span></h3>
+              <span class="admin-longpress-tip" data-admin-tip hidden>管理员：长按同学发布的新闻可撤回</span>
+            </div>
+            <div id="newsList" class="social-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 竞赛管理 ============ -->
+      <section class="page" id="page-competition">
+        <div class="page-intro">
+          <div class="page-intro__icon" data-icon-big="trophy"></div>
+          <div>
+            <h2>竞赛管理</h2>
+            <p>发布竞赛消息、交流言论、寻找队友，一站式管理班级竞赛事务。</p>
+          </div>
+        </div>
+
+        <div class="tabs" id="compTabs">
+          <button class="tab active" data-tab="comp-info">竞赛资讯</button>
+          <button class="tab" data-tab="comp-talk">言论广场</button>
+          <button class="tab" data-tab="comp-team">组队广场</button>
+        </div>
+
+        <!-- 竞赛资讯 -->
+        <div class="tab-panel active" id="tab-comp-info">
+          <div class="two-col">
+            <div class="card form-card">
+              <div class="card__head"><h3><span class="dot"></span>发布竞赛消息</h3></div>
+              <form id="compForm" class="form">
+                <div class="form__row">
+                  <label class="field"><span>竞赛名称 <i>*</i></span><input type="text" name="title" placeholder="例如：全国大学生计算机设计大赛" required /></label>
+                </div>
+                <div class="form__row form__row--2">
+                  <label class="field"><span>发布者</span><input type="text" name="publisher" placeholder="你的姓名（可留空）" /></label>
+                  <label class="field"><span>发布时间 <i>*</i></span><input type="date" name="date" required /></label>
+                </div>
+                <div class="form__row">
+                  <label class="field"><span>竞赛官网链接</span><input type="url" name="link" placeholder="https://example.com" /></label>
+                </div>
+                <div class="form__row">
+                  <label class="field"><span>竞赛简介</span><textarea name="content" rows="3" placeholder="介绍竞赛信息、报名方式、时间节点等……"></textarea></label>
+                </div>
+                <div class="form__row form__row--2">
+                  <label class="field"><span>添加图片</span><input type="file" name="images" accept="image/*" multiple data-upload="cimages" /></label>
+                  <label class="field"><span>添加文件</span><input type="file" name="files" multiple data-upload="cfiles" /></label>
+                </div>
+                <div id="compPreview" class="upload-preview"></div>
+                <button type="submit" class="btn btn--primary">发布竞赛消息</button>
+              </form>
+            </div>
+            <div class="card">
+              <div class="card__head"><h3><span class="dot"></span>竞赛列表 <span class="count" id="compCount">0</span></h3></div>
+              <div id="compList" class="item-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 言论广场 -->
+        <div class="tab-panel" id="tab-comp-talk">
+          <div class="two-col">
+            <div class="card form-card">
+              <div class="card__head"><h3><span class="dot dot--gold"></span>发表言论</h3></div>
+              <form id="talkForm" class="form">
+                <div class="form__row">
+                  <label class="field"><span>发布方式</span>
+                    <select name="identity">
+                      <option value="real">真实姓名</option>
+                      <option value="anon">匿名发布</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="form__row" id="talkNameRow">
+                  <label class="field"><span>你的姓名 <i>*</i></span><input type="text" name="name" placeholder="输入你的真实姓名" /></label>
+                </div>
+                <div class="form__row">
+                  <label class="field"><span>言论内容 <i>*</i></span><textarea name="content" rows="5" placeholder="对竞赛、班级事务有什么想说的？畅所欲言……" required></textarea></label>
+                </div>
+                <div class="form__row form__row--2">
+                  <label class="field"><span>添加图片（可选）</span><input type="file" name="images" accept="image/*" multiple data-upload="tkimages" /></label>
+                  <label class="field"><span>添加文件（可选）</span><input type="file" name="files" multiple data-upload="tkfiles" /></label>
+                </div>
+                <div id="talkPreview" class="upload-preview"></div>
+                <button type="submit" class="btn btn--gold">发布言论</button>
+              </form>
+              <p class="form__note">匿名发布时，他人将看到“匿名用户”，不会显示你的姓名。</p>
+            </div>
+            <div class="card">
+              <div class="card__head"><h3><span class="dot dot--gold"></span>言论广场 <span class="count" id="talkCount">0</span></h3></div>
+              <div id="talkList" class="item-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 组队广场 -->
+        <div class="tab-panel" id="tab-comp-team">
+          <div class="two-col">
+            <div class="card form-card">
+              <div class="card__head"><h3><span class="dot"></span>发布组队消息</h3></div>
+              <form id="teamForm" class="form">
+                <div class="form__row">
+                  <label class="field"><span>竞赛名称 <i>*</i></span><input type="text" name="competition" placeholder="例如：蓝桥杯软件赛" required /></label>
+                </div>
+                <div class="form__row">
+                  <label class="field"><span>全队成员姓名 <i>*</i></span><textarea name="members" rows="3" placeholder="用逗号、空格或换行分隔，例如：张三,李四,王五" required></textarea></label>
+                </div>
+                <div class="form__row form__row--2">
+                  <label class="field"><span>组队人数 <i>*</i></span><input type="number" name="count" min="1" placeholder="例如：3" required /></label>
+                  <label class="field"><span>组队时间 <i>*</i></span><input type="date" name="date" required /></label>
+                </div>
+                <div class="form__row">
+                  <label class="field"><span>备注</span><input type="text" name="note" placeholder="例如：诚邀擅长算法的同学加入" /></label>
+                </div>
+                <div class="form__row form__row--2">
+                  <label class="field"><span>添加图片（可选）</span><input type="file" name="images" accept="image/*" multiple data-upload="tmimages" /></label>
+                  <label class="field"><span>添加文件（可选）</span><input type="file" name="files" multiple data-upload="tmfiles" /></label>
+                </div>
+                <div id="teamPreview" class="upload-preview"></div>
+                <button type="submit" class="btn btn--primary">发布组队消息</button>
+              </form>
+            </div>
+            <div class="card">
+              <div class="card__head"><h3><span class="dot"></span>组队列表 <span class="count" id="teamCount">0</span></h3></div>
+              <div id="teamList" class="item-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 日常聊天群 ============ -->
+      <section class="page" id="page-chat">
+        <div class="page-intro">
+          <div class="page-intro__icon" data-icon-big="message"></div>
+          <div>
+            <h2>日常聊天群</h2>
+            <p>匿名畅聊、互动交流，也可以分享图片和文件；每台设备固定一个匿名头像与昵称，点击其他同学头像即可发起私聊。</p>
+          </div>
+        </div>
+        <div class="card chat-card">
+          <div class="chat-head">
+            <div class="chat-head__title">
+              <span class="chat-head__dot"></span>
+              四班日常聊天群
+              <span class="count" id="chatCount">0</span>
+            </div>
+            <div class="chat-me" id="chatMe"></div>
+          </div>
+          <div class="chat-tip" id="chatTip">🌿 友善聊天、互相尊重；聊天记录已云端共享，所有设备可实时看到；一个设备固定一个匿名头像与昵称。点击其他同学的头像可以发起私聊；管理员长按任意消息可点击「撤回」。</div>
+          <div class="chat-list" id="chatList"></div>
+          <form class="chat-composer" id="chatForm">
+            <div class="chat-pending" id="chatPending" hidden></div>
+            <div class="chat-composer__row">
+              <textarea id="chatInput" rows="1" maxlength="1000" placeholder="说点什么吧…（Enter 发送，Shift+Enter 换行）"></textarea>
+              <div class="chat-composer__tools">
+                <button type="button" class="chat-tool" id="chatImgBtn" title="添加图片">🖼<span>图片</span></button>
+                <button type="button" class="chat-tool" id="chatFileBtn" title="添加文件">📎<span>文件</span></button>
+                <button type="button" class="chat-tool" id="chatVideoBtn" title="添加视频">🎬<span>视频</span></button>
+                <button type="submit" class="btn btn--primary chat-send">发送</button>
+              </div>
+            </div>
+            <input type="file" id="chatImageInput" accept="image/*" multiple hidden />
+            <input type="file" id="chatFileInput" multiple hidden />
+            <input type="file" id="chatVideoInput" accept="video/*" hidden />
+            <p class="form__note chat-note">图片会自动压缩后发送（原图大小不限）；支持发送视频：5MB 以内直接内嵌播放，较长视频（如手机相册里 10～20 分钟的视频）登录后原画质存云存储、点开即可在聊天里播放；单个文档/文件不超过 8MB，单条消息里的图片/文档合计约 8MB（视频单独存放，不占这个额度）。</p>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ 学习交流区 ============ -->
+      <section class="page" id="page-study">
+        <div class="page-intro">
+          <div class="page-intro__icon" data-icon-big="book"></div>
+          <div>
+            <h2>学习交流区</h2>
+            <p>匿名或实名分享学习资料、笔记与经验，全班同学均可查收下载。</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card form-card">
+            <div class="card__head"><h3><span class="dot"></span>分享学习资料</h3></div>
+            <form id="studyForm" class="form">
+              <div class="form__row">
+                <label class="field"><span>发布方式</span>
+                  <select name="identity">
+                    <option value="real">真实姓名</option>
+                    <option value="anon">匿名发布</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form__row" data-name-row>
+                <label class="field"><span>你的姓名 <i>*</i></span><input type="text" name="name" placeholder="输入你的真实姓名" /></label>
+              </div>
+              <div class="form__row">
+                <label class="field"><span>资料标题 <i>*</i></span><input type="text" name="title" placeholder="例如：数据结构期末复习笔记" required /></label>
+              </div>
+              <div class="form__row">
+                <label class="field"><span>资料简介</span><textarea name="content" rows="3" placeholder="简单介绍资料内容……"></textarea></label>
+              </div>
+              <div class="form__row form__row--2">
+                <label class="field"><span>添加图片</span><input type="file" name="images" accept="image/*" multiple data-upload="simages" /></label>
+                <label class="field"><span>上传资料文件</span><input type="file" name="files" multiple data-upload="sfiles" /></label>
+              </div>
+              <p class="form__note form__note--inline">图片会直接显示在资料卡片里（点击可放大），文件才提供预览与下载；均为选填，单个文件不超过 8MB。</p>
+              <div id="studyPreview" class="upload-preview"></div>
+              <button type="submit" class="btn btn--primary">发布资料</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card__head"><h3><span class="dot"></span>资料列表 <span class="count" id="studyCount">0</span></h3></div>
+            <div id="studyList" class="item-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 班级反馈 ============ -->
+      <section class="page" id="page-feedback">
+        <div class="page-intro">
+          <div class="page-intro__icon" data-icon-big="chat"></div>
+          <div>
+            <h2>班级反馈</h2>
+            <p>匿名或实名表达对班级事务、同学及改进建议的看法，让沟通更畅通。</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card form-card">
+            <div class="card__head"><h3><span class="dot dot--gold"></span>提交反馈</h3></div>
+            <form id="feedbackForm" class="form">
+              <div class="form__row">
+                <label class="field"><span>发布方式</span>
+                  <select name="identity">
+                    <option value="real">真实姓名</option>
+                    <option value="anon">匿名发布</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form__row" data-name-row>
+                <label class="field"><span>你的姓名 <i>*</i></span><input type="text" name="name" placeholder="输入你的真实姓名" /></label>
+              </div>
+              <div class="form__row">
+                <label class="field"><span>反馈类型</span>
+                  <select name="type">
+                    <option value="班级事务">班级事务</option>
+                    <option value="对同学的看法">对同学的看法</option>
+                    <option value="改进建议">改进建议</option>
+                    <option value="其他">其他</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form__row">
+                <label class="field"><span>反馈内容 <i>*</i></span><textarea name="content" rows="5" placeholder="写下你的想法、意见或建议……" required></textarea></label>
+              </div>
+              <div class="form__row form__row--2">
+                <label class="field"><span>添加图片（可选）</span><input type="file" name="images" accept="image/*" multiple data-upload="fbimages" /></label>
+                <label class="field"><span>添加文件（可选）</span><input type="file" name="files" multiple data-upload="fbfiles" /></label>
+              </div>
+              <div id="feedbackPreview" class="upload-preview"></div>
+              <button type="submit" class="btn btn--gold">提交反馈</button>
+            </form>
+            <p class="form__note">请理性、友善地表达。匿名发布不会显示你的姓名。</p>
+          </div>
+          <div class="card">
+            <div class="card__head">
+              <h3><span class="dot dot--gold"></span>反馈列表 <span class="count" id="feedbackCount">0</span></h3>
+              <span class="admin-longpress-tip" data-admin-tip hidden>管理员：长按同学发布的反馈可撤回</span>
+            </div>
+            <div id="feedbackList" class="social-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 优势展示区 ============ -->
+      <section class="page" id="page-strength">
+        <!-- 乘风破浪氛围层：太阳光晕 / 缓转光束 / 上升金尘（仅 body.strength-voyage 时可见，全部不拦截点击） -->
+        <div class="voyage-atmos" id="voyageAtmos" aria-hidden="true">
+          <span class="voyage-glint"></span>
+          <span class="voyage-glow"></span>
+          <span class="voyage-rays"></span>
+          <div class="voyage-motes">
+            <i class="voyage-mote" style="--x:6%; --s:1; --d:12s; --dl:-1.5s; --o:.85; --sw:26px"></i>
+            <i class="voyage-mote" style="--x:14%; --s:.7; --d:15s; --dl:-7s; --o:.64; --sw:-18px"></i>
+            <i class="voyage-mote" style="--x:22%; --s:1.2; --d:11s; --dl:-3.4s; --o:.8; --sw:22px"></i>
+            <i class="voyage-mote" style="--x:31%; --s:.8; --d:14s; --dl:-9.5s; --o:.7; --sw:-24px"></i>
+            <i class="voyage-mote" style="--x:39%; --s:1.4; --d:13s; --dl:-5.2s; --o:.9; --sw:18px"></i>
+            <i class="voyage-mote" style="--x:48%; --s:.9; --d:16s; --dl:-11s; --o:.68; --sw:-22px"></i>
+            <i class="voyage-mote" style="--x:57%; --s:1.1; --d:12.5s; --dl:-2.4s; --o:.82; --sw:28px"></i>
+            <i class="voyage-mote" style="--x:66%; --s:.75; --d:15.5s; --dl:-8.2s; --o:.7; --sw:-16px"></i>
+            <i class="voyage-mote" style="--x:76%; --s:1.3; --d:11.5s; --dl:-4.6s; --o:.88; --sw:24px"></i>
+            <i class="voyage-mote" style="--x:84%; --s:.85; --d:14.5s; --dl:-10.2s; --o:.72; --sw:-26px"></i>
+            <i class="voyage-mote" style="--x:92%; --s:1; --d:13.5s; --dl:-6.4s; --o:.78; --sw:20px"></i>
+          </div>
+        </div>
+        <div class="page-intro">
+          <div class="page-intro__icon" data-icon-big="star"></div>
+          <div>
+            <h2>个人优势展示区</h2>
+            <p>匿名或实名展示你的特长、技能与闪光点，发现身边同学更多的可能。</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card form-card">
+            <div class="card__head"><h3><span class="dot"></span>展示优势</h3></div>
+            <form id="strengthForm" class="form">
+              <div class="form__row">
+                <label class="field"><span>发布方式</span>
+                  <select name="identity">
+                    <option value="real">真实姓名</option>
+                    <option value="anon">匿名发布</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form__row" data-name-row>
+                <label class="field"><span>你的姓名 <i>*</i></span><input type="text" name="name" placeholder="输入你的真实姓名" /></label>
+              </div>
+              <div class="form__row">
+                <label class="field"><span>优势标题 <i>*</i></span><input type="text" name="title" placeholder="例如：擅长 Python 数据分析" required /></label>
+              </div>
+              <div class="form__row">
+                <label class="field"><span>详细描述</span><textarea name="content" rows="4" placeholder="介绍你的优势、经验或成果……"></textarea></label>
+              </div>
+              <div class="form__row form__row--2">
+                <label class="field"><span>添加图片（可选）</span><input type="file" name="images" accept="image/*" multiple data-upload="stimages" /></label>
+                <label class="field"><span>添加文件（可选）</span><input type="file" name="files" multiple data-upload="stfiles" /></label>
+              </div>
+              <div id="strengthPreview" class="upload-preview"></div>
+              <button type="submit" class="btn btn--primary">发布展示</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card__head"><h3><span class="dot"></span>展示列表 <span class="count" id="strengthCount">0</span></h3></div>
+            <div id="strengthList" class="item-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 生活分享区 ============ -->
+      <section class="page" id="page-life">
+        <!-- 生活分享区页头：整页治愈系背景图（暖阳、云朵、小屋、草地与小猫）由 #page-life 背景承载 -->
+        <div class="life-hero">
+          <div class="life-hero__content">
+            <span class="life-hero__kicker">DAILY LIFE · 25计科四班</span>
+            <h2>生活分享区</h2>
+            <p>记录并分享自己一天的生活：美食、风景、趣事与心情，全班同学都可以发布，留住四班同学的日常点滴。</p>
+          </div>
+          <span class="life-hero__tag" aria-hidden="true">慢慢生活 · 日日可爱</span>
+        </div>
+        <div class="two-col">
+          <div class="card form-card">
+            <div class="card__head"><h3><span class="dot dot--life"></span>发布生活分享</h3></div>
+            <form id="lifeForm" class="form">
+              <div class="form__row">
+                <label class="field"><span>分享标题 <i>*</i></span><input type="text" name="title" placeholder="例如：周末去橘子洲看焰火" required /></label>
+              </div>
+              <div class="form__row">
+                <label class="field"><span>发布者 <i>*</i></span><input type="text" name="publisher" placeholder="你的姓名" required /></label>
+              </div>
+              <div class="form__row">
+                <label class="field"><span>分享日期 <i>*</i></span><input type="date" name="date" required /></label>
+              </div>
+              <div class="form__row">
+                <label class="field"><span>分享内容</span><textarea name="content" rows="4" placeholder="写下今天的生活点滴……"></textarea></label>
+              </div>
+              <div class="form__row form__row--2">
+                <label class="field"><span>添加图片</span><input type="file" name="images" accept="image/*" multiple data-upload="limages" /></label>
+                <label class="field"><span>添加文件</span><input type="file" name="files" multiple data-upload="lfiles" /></label>
+              </div>
+              <div id="lifePreview" class="upload-preview"></div>
+              <p class="form__note form__note--inline">图片和文件均为选填，可任选其一或都不填直接发布；图片会自动压缩后上传（原图大小不限），单个文档/文件不超过 8MB，单条内容全部附件合计约 8MB</p>
+              <button type="submit" class="btn btn--primary">发布分享</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card__head">
+              <h3><span class="dot dot--life"></span>生活分享列表 <span class="count" id="lifeCount">0</span></h3>
+              <span class="admin-longpress-tip" data-admin-tip hidden>管理员：长按同学发布的生活分享可撤回</span>
+            </div>
+            <div id="lifeList" class="social-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 日历提醒 ============ -->
+      <section class="page" id="page-calendar">
+        <div class="page-intro">
+          <div class="page-intro__icon" data-icon-big="calendar"></div>
+          <div>
+            <h2>日历提醒帮手</h2>
+            <p>查看班级重要日期与个人日程：管理员设置班级提醒，全班同学都能看到；你也可以设置自己的提醒（只保存在当前浏览器，不会上传云端，其他同学和管理员都看不到），点击日历上的日期即可弹窗查看当天事务详情。</p>
+          </div>
+        </div>
+
+        <!-- 今日提醒横幅：日期到了在顶部醒目提示 -->
+        <div class="cal-today-banner" id="calTodayBanner" hidden></div>
+
+        <div class="cal-main">
+          <!-- 日历 -->
+          <div class="card cal-card">
+            <div class="cal-head">
+              <button type="button" class="cal-nav" id="calPrev" aria-label="上个月">‹</button>
+              <div class="cal-head__mid">
+                <div class="cal-title" id="calTitle">2026年12月</div>
+                <button type="button" class="cal-today-btn" id="calTodayBtn">回到今天</button>
+              </div>
+              <button type="button" class="cal-nav" id="calNext" aria-label="下个月">›</button>
+            </div>
+            <div class="cal-weekdays">
+              <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+            <div class="cal-legend">
+              <span><i class="cal-dot cal-dot--class"></i>班级提醒</span>
+              <span><i class="cal-dot cal-dot--mine"></i>我的提醒</span>
+              <span><i class="cal-dot cal-dot--today"></i>今天</span>
+              <span class="cal-legend__tip">点击日期查看当天事务详情</span>
+            </div>
+          </div>
+
+          <!-- 倒计时：班级提醒（管理员设置）在上，我的提醒（个人）在下 -->
+          <div class="cal-countdowns">
+            <div class="cal-countdown-panel cal-countdown-panel--class">
+              <div class="cal-cd-head">
+                <h3>🏫 班级提醒倒计时</h3>
+                <span>管理员设置的班级特殊日期</span>
+              </div>
+              <div class="cal-cd-list" id="calClassCountdown"></div>
+            </div>
+            <div class="cal-countdown-panel cal-countdown-panel--mine">
+              <div class="cal-cd-head">
+                <h3>⏰ 我的提醒倒计时</h3>
+                <span>你为自己设置的日程</span>
+              </div>
+              <div class="cal-cd-list" id="calMyCountdown"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col cal-setup">
+          <!-- 班级提醒设置（管理员） -->
+          <div class="card form-card">
+            <div class="card__head">
+              <h3><span class="dot dot--cal"></span>班级提醒设置 <span class="cal-admin-tag">管理员</span></h3>
+            </div>
+            <div class="cal-admin-locked" id="calAdminLocked">
+              <p>班级提醒由管理员设置，发布后会出现在日历和上方「班级提醒倒计时」中，全班同学都能看到，日期一到会醒目提醒。</p>
+              <button type="button" class="btn btn--gold" id="calAdminUnlock">验证管理员密码</button>
+            </div>
+            <div id="calAdminPanel" hidden>
+              <p class="cal-admin-on">🛡 管理员模式已开启，可设置或删除班级提醒</p>
+              <form id="calendarClassForm" class="form">
+                <div class="form__row form__row--2">
+                  <label class="field"><span>事务内容 <i>*</i></span><input type="text" name="title" placeholder="例如：期末考试" required maxlength="40" /></label>
+                  <label class="field"><span>提醒日期 <i>*</i></span><input type="date" name="date" required /></label>
+                </div>
+                <div class="form__row">
+                  <label class="field"><span>具体内容（选填）</span><textarea name="note" rows="3" placeholder="时间、地点、注意事项等，点击日期时可在弹窗中查看"></textarea></label>
+                </div>
+                <button type="submit" class="btn btn--gold">发布班级提醒</button>
+              </form>
+              <div id="calClassList" class="cal-rows cal-rows--pad"></div>
+            </div>
+          </div>
+          <!-- 我的日历提醒（个人） -->
+          <div class="card">
+            <div class="card__head">
+              <h3><span class="dot dot--cal"></span>我的日历提醒 <span class="count" id="calMineCount">0</span></h3>
+            </div>
+            <form id="calendarMineForm" class="form">
+              <div class="form__row form__row--2">
+                <label class="field"><span>事务内容 <i>*</i></span><input type="text" name="title" placeholder="例如：高数期末考试" required maxlength="40" /></label>
+                <label class="field"><span>提醒日期 <i>*</i></span><input type="date" name="date" required /></label>
+              </div>
+              <div class="form__row">
+                <label class="field"><span>具体内容（选填）</span><textarea name="note" rows="3" placeholder="时间、地点、要准备的东西等，点击日期时可在弹窗中查看"></textarea></label>
+              </div>
+              <button type="submit" class="btn btn--primary">添加我的提醒</button>
+            </form>
+            <div class="form__note form__note--inline" style="padding:0 22px 6px">我的提醒只保存在当前浏览器，<b>不会上传云端，也不会计入班级数据、备份导出或管理员面板，其他同学和管理员都看不到</b>；添加后会显示在日历和上方「我的提醒倒计时」中。若与别人共用同一台设备的浏览器，建议用完删除。</div>
+            <div id="calMineList" class="cal-rows"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 简历制作 ============ -->
+      <section class="page" id="page-resume">
+        <div class="page-intro">
+          <div class="page-intro__icon" data-icon-big="resume"></div>
+          <div>
+            <h2>简历制作</h2>
+            <p>下列内容全部为选填，可只填写想展示的部分；填写后点击「生成简历」即可得到排版好的简历图片：手机长按图片保存到相册，也可以下载 PNG 或导出可继续编辑的 Word 文件。所有内容只保存在当前浏览器，不会上传。</p>
+          </div>
+        </div>
+
+        <!-- 模板选择 -->
+        <div class="resume-tpl" role="group" aria-label="简历模板">
+          <span class="resume-tpl__label">简历模板</span>
+          <button type="button" class="resume-tpl__btn is-active" data-tpl="classic" aria-pressed="true"><i aria-hidden="true"></i>藏青经典 · 单栏</button>
+          <button type="button" class="resume-tpl__btn" data-tpl="sidebar" aria-pressed="false"><i aria-hidden="true"></i>深蓝侧栏 · 双栏</button>
+          <span class="resume-tpl__hint">切换模板会立即重新生成图片</span>
+        </div>
+
+        <datalist id="resumeSkillCats">
+          <option value="编程语言"></option>
+          <option value="前端开发"></option>
+          <option value="后端框架"></option>
+          <option value="数据库"></option>
+          <option value="开发工具"></option>
+          <option value="英语能力"></option>
+          <option value="办公软件"></option>
+        </datalist>
+
+        <div class="resume-layout">
+          <!-- 左：填写表单 -->
+          <form class="resume-form" id="resumeForm" autocomplete="off" novalidate>
+            <!-- 基本信息 -->
+            <div class="card resume-block">
+              <div class="resume-block__head">
+                <h3><span class="dot dot--resume"></span>基本信息</h3>
+                <div class="resume-block__tools">
+                  <button type="button" class="resume-mini" id="resumeSampleBtn">填入示例</button>
+                  <button type="button" class="resume-mini resume-mini--danger" id="resumeClearBtn">清空重填</button>
+                </div>
+              </div>
+              <div class="resume-block__body">
+                <!-- 照片（选填，可关闭） -->
+                <div class="resume-photo-row">
+                  <div class="resume-photo-preview" id="rsPhotoBox">
+                    <img id="rsPhotoImg" alt="证件照预览" hidden />
+                    <span id="rsPhotoPlaceholder" class="resume-photo-ph" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3.4"/><path d="M5.5 19.2c1.3-3 3.6-4.6 6.5-4.6s5.2 1.6 6.5 4.6"/></svg>
+                    </span>
+                  </div>
+                  <div class="resume-photo-ctrl">
+                    <div class="resume-photo-btns">
+                      <label class="resume-mini resume-photo-pick">上传证件照（选填）<input type="file" id="rsPhotoInput" accept="image/*" hidden /></label>
+                      <button type="button" class="resume-mini resume-mini--danger" id="rsPhotoRemove" hidden>移除证件照</button>
+                    </div>
+                    <label class="resume-photo-show"><input type="checkbox" id="rsShowPhoto" checked /> 在简历中显示证件照</label>
+                    <p class="resume-photo-tip">建议上传蓝底 / 红底证件照（一寸 5:7），自动居中裁切为竖版证件照并显示在简历右上角；只在本机压缩保存，不会上传，关闭开关即改用姓名首字圆徽。</p>
+                  </div>
+                </div>
+
+                <div class="form__row form__row--2">
+                  <label class="field"><span>姓名</span><input type="text" id="rsName" maxlength="20" placeholder="例如：张明（选填）" /></label>
+                  <label class="field"><span>求职意向</span><input type="text" id="rsTarget" maxlength="30" placeholder="如 Java 后端、前端、测试、数据分析" /></label>
+                </div>
+                <div class="form__row form__row--2">
+                  <label class="field"><span>手机</span><input type="text" id="rsPhone" maxlength="24" placeholder="例如：138 0000 1234" /></label>
+                  <label class="field"><span>邮箱</span><input type="text" id="rsEmail" maxlength="50" placeholder="例如：zhangming@example.com" /></label>
+                </div>
+                <div class="form__row form__row--2">
+                  <label class="field"><span>现居城市</span><input type="text" id="rsCity" maxlength="20" placeholder="例如：湖南 · 长沙" /></label>
+                  <label class="field"><span>届别 / 毕业时间</span><input type="text" id="rsGrad" maxlength="30" placeholder="例如：2029 届 · 2029 年 6 月毕业" /></label>
+                </div>
+                <div class="form__row form__row--2">
+                  <label class="field"><span>年龄（选填）</span><input type="text" id="rsAge" maxlength="6" inputmode="numeric" placeholder="例如：20" /></label>
+                  <label class="field"><span>政治面貌（选填）</span>
+                    <select id="rsPolitical">
+                      <option value="">不填</option>
+                      <option value="共青团员">共青团员</option>
+                      <option value="中共预备党员">中共预备党员</option>
+                      <option value="中共党员">中共党员</option>
+                      <option value="群众">群众</option>
+                      <option value="其他">其他</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="form__row">
+                  <label class="field"><span>个人主页 / GitHub（选填）</span><input type="text" id="rsLink" maxlength="60" placeholder="例如：github.com/zhangming" /></label>
+                </div>
+              </div>
+            </div>
+
+            <!-- 教育背景 -->
+            <div class="card resume-block">
+              <div class="resume-block__head">
+                <h3><span class="dot dot--resume"></span>教育背景</h3>
+              </div>
+              <div class="resume-block__body">
+                <div class="form__row form__row--2">
+                  <label class="field"><span>学校</span><input type="text" id="rsSchool" maxlength="40" placeholder="例如：长沙工业学院" /></label>
+                  <label class="field"><span>专业</span><input type="text" id="rsMajor" maxlength="40" placeholder="例如：计算机科学与技术" /></label>
+                </div>
+                <div class="form__row form__row--2">
+                  <label class="field"><span>学历</span>
+                    <select id="rsDegree">
+                      <option value="本科">本科</option>
+                      <option value="硕士">硕士</option>
+                      <option value="博士">博士</option>
+                      <option value="大专">大专</option>
+                      <option value="其他">其他</option>
+                    </select>
+                  </label>
+                  <label class="field"><span>起止时间</span><input type="text" id="rsEduTime" maxlength="30" placeholder="例如：2025.09 – 2029.06" /></label>
+                </div>
+                <div class="form__row form__row--2">
+                  <label class="field"><span>GPA / 排名（选填）</span><input type="text" id="rsGpa" maxlength="60" placeholder="例如：GPA 3.7/4.0 · 专业前 15%" /></label>
+                  <label class="field"><span>相关荣誉（选填）</span><input type="text" id="rsEduHonors" maxlength="80" placeholder="例如：校级三好学生、优秀学生干部" /></label>
+                </div>
+                <div class="form__row">
+                  <label class="field"><span>主修课程（选填）</span><input type="text" id="rsCourses" maxlength="120" placeholder="例如：数据结构、计算机网络、操作系统、数据库原理、Web 前端开发" /></label>
+                </div>
+              </div>
+            </div>
+
+            <!-- 专业技能 -->
+            <div class="card resume-block">
+              <div class="resume-block__head">
+                <h3><span class="dot dot--resume"></span>专业技能 <span class="resume-count" id="resumeSkillCount">0 项</span></h3>
+                <button type="button" class="resume-mini resume-mini--add" id="resumeAddSkillBtn">＋ 添加技能</button>
+              </div>
+              <div class="resume-list resume-skill-list" id="resumeSkillList"></div>
+              <div class="resume-block__tip">每项按 <b>分类 + 技能 + 熟练程度</b> 填写；同分类会自动合并成一行，例如「编程语言：Java（熟练）、Python（熟悉）」。</div>
+            </div>
+
+            <!-- 项目 / 实习经历 -->
+            <div class="card resume-block">
+              <div class="resume-block__head">
+                <h3><span class="dot dot--resume"></span>项目经历 / 实习经历 <span class="resume-count" id="resumeProjCount">0 段</span></h3>
+              </div>
+              <div class="resume-exp-list" id="resumeProjList"></div>
+              <div class="resume-add-row">
+                <button type="button" class="resume-mini resume-mini--add" id="resumeAddProjBtn">＋ 添加项目 / 实习经历</button>
+              </div>
+              <div class="resume-block__tip">可添加多段，用 ↑ ↓ 调整顺序。每段 2～4 条要点，写清 <b>做了什么 + 用了什么技术 + 可量化成果</b>（例如「把接口耗时从 800ms 降到 120ms」）。</div>
+            </div>
+
+            <!-- 校园经历 -->
+            <div class="card resume-block">
+              <div class="resume-block__head">
+                <h3><span class="dot dot--resume"></span>校园经历 <span class="resume-count" id="resumeCampusCount">0 段</span></h3>
+              </div>
+              <div class="resume-exp-list" id="resumeCampusList"></div>
+              <div class="resume-add-row">
+                <button type="button" class="resume-mini resume-mini--add" id="resumeAddCampusBtn">＋ 添加校园经历</button>
+              </div>
+              <div class="resume-block__tip">班委、社团、志愿活动、组织经历都可以写：<b>组织 / 活动名称、担任职务、时间、职责与成果</b>，同样支持多条与上下调整顺序。</div>
+            </div>
+
+            <!-- 荣誉奖项与证书 -->
+            <div class="card resume-block">
+              <div class="resume-block__head">
+                <h3><span class="dot dot--resume"></span>荣誉奖项与证书 <span class="resume-count" id="resumeHonorCount">0 项</span></h3>
+                <button type="button" class="resume-mini resume-mini--add" id="resumeAddHonorBtn">＋ 添加奖项</button>
+              </div>
+              <div class="resume-list resume-honor-list" id="resumeHonorList"></div>
+              <div class="resume-block__tip">逐项填写 <b>名称 + 级别 + 时间</b>；建议按含金量从高到低排列，奖学金、竞赛、证书都可以写。</div>
+            </div>
+
+            <!-- 自我评价 -->
+            <div class="card resume-block">
+              <div class="resume-block__head">
+                <h3><span class="dot dot--resume"></span>自我评价 / 个人优势</h3>
+                <span class="resume-count" id="rsAboutCount">0 / 240</span>
+              </div>
+              <div class="resume-block__body">
+                <div class="form__row">
+                  <label class="field"><span>控制在 3～4 行，写具体能力与做事方式（选填）</span>
+                    <textarea id="rsAbout" rows="3" maxlength="240" placeholder="例如：具备扎实的计算机基础与前端开发实践，习惯用文档和测试保证交付质量；乐于沟通协作，能快速上手新工具，希望在实习一线持续打磨工程能力。"></textarea>
+                  </label>
+                </div>
+              </div>
+              <div class="resume-tpl-hint">
+                <div class="resume-tpl-hint__head">
+                  <span>句式参考（避免空话）</span>
+                  <button type="button" class="resume-mini" id="rsAboutTplBtn">套用句式</button>
+                </div>
+                <p>具备 <b>____</b> 基础与 <b>____</b> 实践，习惯 <b>____</b>；乐于 <b>____</b>，能 <b>____</b>，希望在 <b>____</b> 持续成长。</p>
+              </div>
+            </div>
+
+            <!-- 生成 -->
+            <div class="card resume-actions">
+              <button type="submit" class="btn btn--primary resume-generate" id="resumeGenerateBtn">
+                <span class="nav__icon" data-icon="resume"></span><span id="resumeGenerateTxt">生成简历</span>
+              </button>
+              <p class="resume-actions__hint">全部内容均为选填，可只填想展示的部分，留空不会报错；内容会自动保存在本机浏览器，下次打开还在。</p>
+            </div>
+
+            <!-- 模板：项目 / 实习经历 -->
+            <template id="resumeProjTpl">
+              <div class="resume-exp">
+                <div class="resume-exp__bar">
+                  <span class="resume-exp__idx">项目 / 实习 <b>1</b></span>
+                  <div class="resume-exp__tools">
+                    <button type="button" class="resume-mini resume-mini--move resume-exp__up" aria-label="上移" title="上移">↑</button>
+                    <button type="button" class="resume-mini resume-mini--move resume-exp__down" aria-label="下移" title="下移">↓</button>
+                    <button type="button" class="resume-mini resume-mini--danger resume-exp__del">删除</button>
+                  </div>
+                </div>
+                <div class="form__row form__row--2">
+                  <label class="field"><span>项目 / 单位名称</span><input type="text" data-k="name" maxlength="40" placeholder="例如：班级学风建设线上平台" /></label>
+                  <label class="field"><span>担任角色</span><input type="text" data-k="role" maxlength="20" placeholder="例如：前端开发" /></label>
+                </div>
+                <div class="form__row form__row--2">
+                  <label class="field"><span>时间</span><input type="text" data-k="time" maxlength="30" placeholder="例如：2025.10 – 2025.12" /></label>
+                  <label class="field"><span>技术栈 / 规模</span><input type="text" data-k="stack" maxlength="50" placeholder="例如：Vue 3、Spring Boot · 6 人团队" /></label>
+                </div>
+                <div class="form__row">
+                  <label class="field"><span>内容要点（每行一条：做了什么 + 可量化成果）</span><textarea data-k="desc" rows="4" placeholder="例如：&#10;负责学习资料共享页开发，使用 Vue 3 + Vite 搭建前端工程；&#10;把资料列表接口耗时从 800ms 降到 120ms，首屏加载由 2.1s 优化到 1.2s；&#10;上线后班级累计上传资料 300+ 份，覆盖全班 45 名同学。"></textarea></label>
+                </div>
+              </div>
+            </template>
+
+            <!-- 模板：校园经历 -->
+            <template id="resumeCampusTpl">
+              <div class="resume-exp">
+                <div class="resume-exp__bar">
+                  <span class="resume-exp__idx">校园经历 <b>1</b></span>
+                  <div class="resume-exp__tools">
+                    <button type="button" class="resume-mini resume-mini--move resume-exp__up" aria-label="上移" title="上移">↑</button>
+                    <button type="button" class="resume-mini resume-mini--move resume-exp__down" aria-label="下移" title="下移">↓</button>
+                    <button type="button" class="resume-mini resume-mini--danger resume-exp__del">删除</button>
+                  </div>
+                </div>
+                <div class="form__row form__row--2">
+                  <label class="field"><span>组织 / 活动名称</span><input type="text" data-k="name" maxlength="40" placeholder="例如：25计科四班班委会" /></label>
+                  <label class="field"><span>担任职务</span><input type="text" data-k="role" maxlength="20" placeholder="例如：学习委员" /></label>
+                </div>
+                <div class="form__row">
+                  <label class="field"><span>时间</span><input type="text" data-k="time" maxlength="30" placeholder="例如：2025.09 – 至今" /></label>
+                </div>
+                <div class="form__row">
+                  <label class="field"><span>职责与成果（每行一条）</span><textarea data-k="desc" rows="3" placeholder="例如：&#10;负责班级学习资料整理与作业提醒，建立共享资料库，累计整理课程笔记 40+ 份；&#10;组织 6 次考前互助复习，班级期末平均成绩较上学期提升 8.6 分。"></textarea></label>
+                </div>
+              </div>
+            </template>
+
+            <!-- 模板：技能行 -->
+            <template id="resumeSkillTpl">
+              <div class="resume-skill-row">
+                <input type="text" data-k="cat" maxlength="12" list="resumeSkillCats" placeholder="分类，如 编程语言" aria-label="技能分类" />
+                <input type="text" data-k="name" maxlength="26" placeholder="技能，如 Java" aria-label="技能名称" />
+                <select data-k="level" aria-label="熟练程度">
+                  <option value="了解">了解</option>
+                  <option value="熟悉" selected>熟悉</option>
+                  <option value="熟练">熟练</option>
+                </select>
+                <button type="button" class="resume-mini resume-mini--danger resume-skill-del" aria-label="删除这项技能" title="删除">删</button>
+              </div>
+            </template>
+
+            <!-- 模板：荣誉行 -->
+            <template id="resumeHonorTpl">
+              <div class="resume-honor-row">
+                <input type="text" data-k="name" maxlength="40" placeholder="奖项 / 证书名称，如 校级一等奖学金" aria-label="奖项名称" />
+                <select data-k="level" aria-label="级别">
+                  <option value="校级">校级</option>
+                  <option value="国家级">国家级</option>
+                  <option value="省级">省级</option>
+                  <option value="市级">市级</option>
+                  <option value="院级">院级</option>
+                  <option value="其他">其他</option>
+                </select>
+                <input type="text" data-k="time" maxlength="16" placeholder="时间，如 2025.10" aria-label="获奖时间" />
+                <button type="button" class="resume-mini resume-mini--danger resume-honor-del" aria-label="删除这项荣誉" title="删除">删</button>
+              </div>
+            </template>
+          </form>
+
+          <!-- 右：预览与下载 -->
+          <aside class="resume-preview" id="resumePreview" aria-label="简历预览与导出">
+            <div class="card resume-result">
+              <div class="resume-result__head">
+                <h3><span class="dot dot--resume"></span>简历预览</h3>
+                <span class="resume-result__badge" id="resumeStatus">待生成</span>
+              </div>
+              <div class="resume-result__body">
+                <div class="resume-empty" id="resumeEmpty">
+                  <div class="resume-empty__art" aria-hidden="true">
+                    <svg viewBox="0 0 112 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="14" y="8" width="84" height="118" rx="9" fill="#ffffff" stroke="#cddbea" stroke-width="2"/>
+                      <rect x="24" y="20" width="64" height="9" rx="4.5" fill="#14304f"/>
+                      <rect x="24" y="35" width="36" height="5" rx="2.5" fill="#c8a24a"/>
+                      <rect x="24" y="51" width="12" height="4" rx="2" fill="#b48433"/>
+                      <rect x="24" y="59" width="64" height="4" rx="2" fill="#dbe5f0"/>
+                      <rect x="24" y="67" width="52" height="4" rx="2" fill="#dbe5f0"/>
+                      <rect x="24" y="80" width="12" height="4" rx="2" fill="#b48433"/>
+                      <rect x="24" y="88" width="64" height="4" rx="2" fill="#dbe5f0"/>
+                      <rect x="24" y="96" width="58" height="4" rx="2" fill="#dbe5f0"/>
+                      <rect x="24" y="104" width="44" height="4" rx="2" fill="#dbe5f0"/>
+                      <circle cx="84" cy="112" r="15" fill="#1b5fa8"/>
+                      <path d="M84 104v16M78 112h12" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <p class="resume-empty__title">还没有生成简历</p>
+                  <p class="resume-empty__sub">填好左侧信息后，点击 <b>「生成简历」</b><br>这里会出现可长按保存的简历图片</p>
+                </div>
+                <div class="resume-output" id="resumeOutput" hidden>
+                  <p class="resume-stale" id="resumeStale" hidden>内容有改动，点击「生成简历」更新图片</p>
+                  <div class="resume-shot" id="resumeShot">
+                    <img id="resumeImg" alt="生成的简历图片" />
+                    <button type="button" class="resume-shot__avatar" id="resumeShotAvatarBtn" aria-label="点击添加照片" title="点击添加照片">
+                      <span class="resume-shot__avatar-mask" aria-hidden="true"><span class="nav__icon" data-icon="camera"></span></span>
+                      <span class="resume-shot__avatar-badge" aria-hidden="true"><span class="nav__icon" data-icon="camera"></span></span>
+                    </button>
+                  </div>
+                  <p class="resume-tip">手机 <b>长按图片</b> 即可保存到相册</p>
+                  <p class="resume-meta" id="resumeMeta"></p>
+                  <p class="resume-warn" id="resumeWarn" hidden></p>
+                  <details class="resume-more">
+                    <summary>怎么保存图片和可编辑的 Word？</summary>
+                    <div class="resume-more__body">
+                      <b>保存图片：</b>手机长按上方简历图片选择「保存图片」即可；电脑点下方「下载图片 PNG」。<br>
+                      <b>可编辑文件：</b>点「导出 Word」，得到 `.docx` 文件，可在 Word / WPS 里继续修改文字、调整顺序；微信内保存文件如受限，会弹出操作指引。<br>
+                      <b>照片说明：</b>证件照只出现在简历图片版中（自动按 5:7 竖版裁切显示在右上角），Word 版保留全部文字内容（可在 Word 里自行插入证件照）。
+                    </div>
+                  </details>
+                </div>
+              </div>
+              <div class="resume-result__foot" id="resumeFoot" hidden>
+                <button type="button" class="btn btn--primary" id="resumeDownloadBtn"><span class="nav__icon" data-icon="download"></span>下载图片 PNG</button>
+                <button type="button" class="btn resume-btn-word" id="resumeWordBtn"><span class="nav__icon" data-icon="file"></span>导出 Word（可编辑）</button>
+              </div>
+            </div>
+            <p class="resume-privacy">简历内容只保存在这台设备的浏览器里，不会出现在班级列表，也不会上传云端；导出的图片和 Word 文件也只保存在你自己的设备上。</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ 写贺卡 ============ -->
+      <section class="page" id="page-card">
+        <div class="page-intro card-intro">
+          <div class="page-intro__icon" data-icon-big="card"></div>
+          <div class="card-intro__text">
+            <h2>写贺卡</h2>
+            <p>选一张喜欢的贺卡模板，写下想说的话，一键生成贺卡图片：手机长按图片保存到相册，电脑可下载 PNG。支持亲人、同学、老师、朋友、闺蜜、兄弟、情人 7 种关系，共 15 款模板，祝福语完全可以自己写；内容只保存在当前浏览器，不会上传。</p>
+          </div>
+          <span class="card-intro__art" aria-hidden="true"></span>
+        </div>
+
+        <!-- 关系 + 模板选择 -->
+        <div class="card card-picker">
+          <div class="card-picker__head">
+            <div>
+              <h3><span class="dot dot--card"></span>送给谁</h3>
+              <p class="card-picker__sub" id="cardRelTip">家人闲坐，灯火可亲</p>
+            </div>
+            <span class="card-picker__hint">先选关系，会自动推荐合适的模板；也可以任选其他模板</span>
+          </div>
+          <div class="card-rels" id="cardRels" role="group" aria-label="选择收卡人关系"></div>
+          <div class="card-tpl-head">
+            <h3>贺卡模板</h3>
+            <span class="card-tpl-cur" id="cardTplCur">当前：给家人的烟花贺卡</span>
+          </div>
+          <div class="card-tpl-group-label"><span>图片同款</span><i>按参考图绘制 · 9 款</i></div>
+          <div class="card-tpl-grid" id="cardTplRef" role="group" aria-label="图片同款贺卡模板"></div>
+          <div class="card-tpl-group-label"><span>更多风格</span><i>额外新增 · 6 款</i></div>
+          <div class="card-tpl-grid" id="cardTplExtra" role="group" aria-label="更多风格贺卡模板"></div>
+        </div>
+
+        <div class="card-layout">
+          <!-- 左：填写内容 -->
+          <form class="card-form" id="cardForm" autocomplete="off" novalidate>
+            <div class="card card-block">
+              <div class="card-block__head">
+                <h3><span class="dot dot--card"></span>贺卡内容</h3>
+                <div class="card-block__tools">
+                  <button type="button" class="card-mini" id="cardShuffleBtn">换一句祝福语</button>
+                  <button type="button" class="card-mini card-mini--danger" id="cardClearBtn">清空重写</button>
+                </div>
+              </div>
+              <div class="card-block__body">
+                <div class="form__row form__row--2">
+                  <label class="field"><span>收卡人称呼 <i>*</i></span><input type="text" id="cardTo" maxlength="16" placeholder="如：爸爸妈妈 / 王老师 / 阿宁" /></label>
+                  <label class="field"><span>落款署名</span><input type="text" id="cardFrom" maxlength="16" placeholder="如：小禾（选填）" /></label>
+                </div>
+                <div class="form__row card-msg-field">
+                  <label class="field"><span>祝福语 / 想说的话 <i>*</i> <em class="card-count" id="cardMsgCount">0 / 120</em></span>
+                    <textarea id="cardMsg" rows="5" maxlength="120" placeholder="写下想对 TA 说的话…"></textarea>
+                  </label>
+                  <p class="card-tip">完全自己写，或从下方点一句再改成自己的话；建议 2～4 行，排版最好看。</p>
+                </div>
+                <div class="card-suggest-wrap">
+                  <div class="card-suggest-head"><span>祝福语参考</span><i>点一下即可填入，可继续修改</i></div>
+                  <div class="card-suggest" id="cardSuggest"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-actions">
+              <button type="submit" class="btn btn--primary card-generate" id="cardGenerateBtn">
+                <span class="card-generate__ico" aria-hidden="true"><span class="nav__icon" data-icon="card"></span></span>
+                <span><b>一键生成贺卡</b><small>生成后手机长按图片即可保存到相册</small></span>
+              </button>
+              <p class="card-actions__hint">生成的贺卡为高清图片（1800 × 2400），内容会自动保存在本机浏览器，下次打开还在。</p>
+            </div>
+          </form>
+
+          <!-- 右：预览与保存 -->
+          <aside class="card-preview" id="cardPreview" aria-label="贺卡预览与保存">
+            <div class="card card-result">
+              <div class="card-result__head">
+                <h3><span class="dot dot--card"></span>贺卡预览</h3>
+                <span class="card-result__badge" id="cardStatus">实时预览</span>
+              </div>
+              <div class="card-result__body">
+                <div class="card-shot" id="cardShot">
+                  <img id="cardImg" alt="生成的贺卡图片" draggable="false" />
+                </div>
+                <p class="card-save-tip" id="cardSavedTip" hidden><b>长按上方贺卡图片</b>，选择「保存图片」即可保存到相册</p>
+                <p class="card-preview-tip">手机 <b>长按图片</b> 保存到相册；电脑点下方按钮下载 PNG。</p>
+                <details class="card-more">
+                  <summary>怎么保存或发给别人？</summary>
+                  <div class="card-more__body">
+                    <b>手机：</b>点击「一键生成贺卡」后长按上方图片（微信里长按图片也可直接转发给好友），选择「保存图片」或「转发」。<br>
+                    <b>电脑：</b>点下方「下载图片 PNG」，得到 1800 × 2400 的高清图片，再通过微信 / QQ 等发送。<br>
+                    <b>修改：</b>换模板、改称呼或祝福语后，再点一次「一键生成贺卡」即可更新图片。
+                  </div>
+                </details>
+              </div>
+              <div class="card-result__foot">
+                <button type="button" class="btn btn--primary" id="cardDownloadBtn"><span class="nav__icon" data-icon="download"></span>下载图片 PNG</button>
+              </div>
+            </div>
+            <p class="card-privacy">贺卡里的称呼、祝福语和所选模板只保存在当前浏览器，不会上传班级云端，也不进入班级数据或备份。</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ 证件照 ============ -->
+      <section class="page" id="page-idphoto">
+        <div class="page-intro">
+          <div class="page-intro__icon" data-icon-big="idphoto"></div>
+          <div>
+            <h2>证件照</h2>
+            <p>上传一张正面头像照，自动抠图并换上标准蓝底 / 红底（也可选白底），一键生成一寸 / 二寸高清证件照：手机长按图片保存到相册，电脑可下载 PNG。抠图模型已内置在网站里，照片只在本机浏览器处理，不会上传服务器，也不会保存到班级数据。</p>
+          </div>
+        </div>
+
+        <div class="idp-note" role="note">
+          <span class="idp-note__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/></svg></span>
+          <div><b>证件照生成可能存在瑕疵，目前还不能做得完美噢～</b><span>如果抠图边缘不干净（比如耳朵旁的头发、衣领、背景杂物没抠掉），可以用下面的「擦除 / 恢复」画笔手动修一修，或者换一张背景更简洁、光线更均匀的正面照再试。</span></div>
+        </div>
+
+        <div class="idp-layout">
+          <!-- 左：上传 + 说明 -->
+          <div class="idp-col idp-col--side">
+            <div class="card idp-block idp-upload-card">
+              <div class="idp-block__head">
+                <h3><span class="dot dot--idp"></span>上传照片</h3>
+                <span class="idp-block__hint">建议正面免冠、光线均匀</span>
+              </div>
+              <div class="idp-upload" id="idpDrop">
+                <input type="file" id="idpFile" accept="image/*" hidden />
+                <div class="idp-upload__empty" id="idpUploadEmpty">
+                  <div class="idp-upload__ico nav__icon" data-icon="idphoto"></div>
+                  <b>点击选择照片</b>
+                  <span>也可以把照片拖到这里，或直接 Ctrl / ⌘ + V 粘贴</span>
+                  <button type="button" class="btn btn--primary" id="idpPickBtn"><span class="nav__icon" data-icon="upload"></span>选择照片</button>
+                  <small>支持 JPG / PNG / WebP · 不超过 25MB · 横图、竖图都可以</small>
+                </div>
+                <div class="idp-upload__done" id="idpUploadDone" hidden>
+                  <div class="idp-upload__thumb"><img id="idpThumb" alt="已上传的照片" /></div>
+                  <div class="idp-upload__meta">
+                    <b id="idpFileName">照片</b>
+                    <span id="idpFileMeta"></span>
+                    <div class="idp-upload__ops">
+                      <button type="button" class="idp-mini" id="idpReplaceBtn">换一张</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="idp-busy" id="idpBusy" hidden>
+                  <span class="idp-spinner" aria-hidden="true"></span>
+                  <b id="idpBusyText">正在智能抠图…</b>
+                  <small>照片只在本机处理，不会上传</small>
+                </div>
+              </div>
+              <ul class="idp-shoot-tips">
+                <li>正面免冠、双眼平视镜头，露出眉毛与双耳</li>
+                <li>光线均匀，脸上不要有阴影；背景越简洁抠图越干净</li>
+                <li>穿深色或与底色区分明显的衣服，效果更像照相馆</li>
+              </ul>
+            </div>
+
+            <div class="card idp-help">
+              <details class="idp-more">
+                <summary>怎么保存或发给别人？</summary>
+                <div class="idp-more__body">
+                  <b>手机：</b>点击「一键生成证件照」后，在预览区长按图片，选择「保存图片」或「转发」即可。<br>
+                  <b>微信里：</b>长按图片也可以直接发给好友或收藏；若长按没反应，点「下载图片 PNG」再按提示长按保存。<br>
+                  <b>电脑：</b>点「下载图片 PNG」，得到原尺寸高清图片（一寸 590 × 826 / 二寸 826 × 1158）。<br>
+                  <b>抠图有瑕疵：</b>在预览区的工具栏切到「擦除」擦掉多余背景、或「恢复」补回头发与耳朵，再用「调整位置」里的滑杆和拖动微调，满意后重新点「一键生成证件照」。
+                </div>
+              </details>
+              <p class="idp-privacy">照片与抠图全部在本机浏览器完成，不会上传服务器、不进入班级数据或备份；刷新或关闭页面后照片不会保留（只记住你选择的底色、规格和画笔大小）。</p>
+            </div>
+          </div>
+
+          <!-- 右：预览与调整 -->
+          <div class="idp-col idp-col--main">
+            <div class="card idp-result">
+              <div class="idp-result__head">
+                <h3><span class="dot dot--idp"></span>证件照预览</h3>
+                <span class="idp-badge" id="idpStatus">等待上传</span>
+              </div>
+              <div class="idp-result__body">
+                <div class="idp-stage" id="idpStage">
+                  <canvas id="idpPreview" width="540" height="756" aria-label="证件照预览，可拖动调整人物位置"></canvas>
+                  <div class="idp-guide" id="idpGuide" aria-hidden="true" hidden>
+                    <svg viewBox="0 0 100 140" preserveAspectRatio="none">
+                      <ellipse cx="50" cy="47" rx="27" ry="33" />
+                      <path d="M12 140 C14 112 30 97 50 97 C70 97 86 112 88 140" />
+                      <line x1="0" y1="13" x2="100" y2="13" />
+                    </svg>
+                  </div>
+                  <div class="idp-empty" id="idpEmpty">
+                    <div class="idp-empty__ico nav__icon" data-icon="idphoto"></div>
+                    <b>上传照片后在这里预览</b>
+                    <span>支持蓝底 / 红底 / 白底，可拖动、缩放与修补</span>
+                  </div>
+                  <div class="idp-shot" id="idpShot" hidden>
+                    <img id="idpImg" alt="生成的证件照" draggable="false" />
+                  </div>
+                  <div class="idp-stage__busy" id="idpStageBusy" hidden>
+                    <span class="idp-spinner" aria-hidden="true"></span>
+                    <span id="idpStageBusyText">正在智能抠图…</span>
+                  </div>
+                </div>
+
+                <p class="idp-save-tip" id="idpSavedTip" hidden><b>长按上方证件照图片</b>，选择「保存图片」即可保存到相册</p>
+                <button type="button" class="idp-readjust" id="idpReadjust" hidden>← 返回继续调整</button>
+
+                <div class="idp-edit" id="idpEdit" hidden>
+                  <div class="idp-modes" id="idpModes" role="group" aria-label="调整方式">
+                    <button type="button" class="idp-mode is-active" data-mode="move">调整位置</button>
+                    <button type="button" class="idp-mode" data-mode="erase">擦除</button>
+                    <button type="button" class="idp-mode" data-mode="restore">恢复</button>
+                  </div>
+                  <p class="idp-edit__tip" id="idpEditTip">在预览图上按住拖动可移动人物；拖不动时先用「人物大小」放大一点，或点「恢复默认构图」。</p>
+
+                  <div class="idp-row" id="idpMoveRow">
+                    <label class="idp-slider"><span>人物大小</span><input type="range" id="idpZoom" min="100" max="220" step="1" value="100" /><em id="idpZoomVal">100%</em></label>
+                    <button type="button" class="idp-mini" id="idpResetFrameBtn">恢复默认构图</button>
+                  </div>
+                  <div class="idp-row" id="idpBrushRow" hidden>
+                    <label class="idp-slider"><span>画笔大小</span><input type="range" id="idpBrush" min="2" max="16" step="1" value="6" /><em id="idpBrushVal">6%</em></label>
+                    <button type="button" class="idp-mini" id="idpUndoBtn" disabled>撤销一步</button>
+                    <button type="button" class="idp-mini idp-mini--danger" id="idpClearRetouchBtn" disabled>清除修补</button>
+                  </div>
+                </div>
+
+                <div class="idp-picks">
+                  <div class="idp-picks__group">
+                    <div class="idp-picks__label"><span>背景颜色</span><i id="idpBgCur">标准蓝底 #438EDB</i></div>
+                    <div class="idp-bgs" id="idpBgs" role="group" aria-label="背景颜色">
+                      <button type="button" class="idp-bg is-active" data-bg="blue"><span class="idp-bg__dot" style="--dot:#438EDB"></span>蓝底</button>
+                      <button type="button" class="idp-bg" data-bg="red"><span class="idp-bg__dot" style="--dot:#D9001B"></span>红底</button>
+                      <button type="button" class="idp-bg" data-bg="white"><span class="idp-bg__dot" style="--dot:#FFFFFF"></span>白底</button>
+                    </div>
+                  </div>
+                  <div class="idp-picks__group">
+                    <div class="idp-picks__label"><span>证件照规格</span><i id="idpSizeCur">一寸 · 25 × 35 mm</i></div>
+                    <div class="idp-sizes" id="idpSizes" role="group" aria-label="证件照规格">
+                      <button type="button" class="idp-size is-active" data-size="one"><b>一寸</b><span>25 × 35 mm</span><small>学生证 / 简历 / 报名表</small></button>
+                      <button type="button" class="idp-size" data-size="two"><b>二寸</b><span>35 × 49 mm</span><small>证书 / 求职 / 档案</small></button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="idp-gen">
+                  <button type="button" class="idp-generate" id="idpGenerateBtn">
+                    <span class="idp-generate__ico nav__icon" data-icon="idphoto" aria-hidden="true"></span>
+                    <span><b>一键生成证件照</b><small>生成后手机长按图片即可保存到相册</small></span>
+                  </button>
+                  <p class="idp-actions__hint" id="idpGenHint">生成高清 PNG：一寸 590 × 826（25 × 35 mm，2 倍高清输出）；手机长按图片即可保存。</p>
+                </div>
+
+                <p class="idp-preview-tip">手机 <b>长按图片</b> 保存到相册；电脑点下方按钮下载 PNG。</p>
+              </div>
+              <div class="idp-result__foot">
+                <button type="button" class="btn btn--primary" id="idpDownloadBtn" disabled><span class="nav__icon" data-icon="download"></span>下载图片 PNG</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 数据备份 ============ -->
+      <section class="page" id="page-data">
+        <div class="page-intro">
+          <div class="page-intro__icon" data-icon-big="database"></div>
+          <div>
+            <h2>数据备份</h2>
+            <p>将所有班级数据导出为文件保存，或从备份文件恢复数据。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__head"><h3><span class="dot"></span>数据管理</h3></div>
+          <div class="data-panel">
+            <div class="admin-bar" id="adminBar" hidden>
+              <span class="admin-bar__badge">🛡 管理员模式已开启</span>
+              <span class="admin-bar__hint">可编辑或删除所有人发布的内容（关闭标签页后自动失效）</span>
+              <button class="admin-bar__exit" id="adminExitBtn" type="button">退出管理员</button>
+            </div>
+            <div class="data-stat" id="dataStat"></div>
+            <div class="data-actions">
+              <button class="btn btn--primary" id="exportBtn"><span class="nav__icon" data-icon="download"></span>导出备份文件</button>
+              <label class="btn btn--ghost"><span class="nav__icon" data-icon="upload"></span>导入备份文件<input type="file" id="importFile" accept=".json" hidden /></label>
+              <button class="btn btn--danger" id="clearBtn"><span class="nav__icon" data-icon="trash"></span>清空所有数据</button>
+            </div>
+            <p class="form__note">数据保存在当前浏览器中。更换设备或浏览器前，请先导出备份；导入备份会覆盖当前数据。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 访问人数（页面底部，公共显示：左侧累计 / 右侧 6 天周期） ============ -->
+      <footer class="site-footer">
+        <div class="visitor-box">
+          <div class="visitor-stat">
+            <div class="visitor-stat__head">
+              <span class="visitor-stat__icon" aria-hidden="true">👥</span>
+              <span class="visitor-stat__label">本站访问人数</span>
+            </div>
+            <div class="visitor-stat__num" id="visitorCount">—</div>
+            <div class="visitor-stat__status" id="visitorStatus">正在连接…</div>
+          </div>
+          <div class="visitor-stat visitor-stat--cycle">
+            <div class="visitor-stat__head">
+              <span class="visitor-stat__icon" aria-hidden="true">📅</span>
+              <span class="visitor-stat__label">本期访问人数</span>
+            </div>
+            <div class="visitor-stat__num" id="cycleVisitorCount">—</div>
+            <div class="visitor-stat__status" id="cycleVisitorStatus">每 6 天从 0 重计</div>
+          </div>
+        </div>
+        <div class="site-footer__copy">© 2025 计科四班班务管理 · 长沙工业学院</div>
+        <div class="site-footer__ver">版本 2026-12-27n</div>
+
+        <!-- 页脚艺术字 ·「你我同行，逐梦星河」（逗号处换行；动态版：星点呼吸 / 流星掠过 / 流光沿弧滑行 / 金粉上浮 / 光带扫过 / 朱印脉动） -->
+        <div class="footer-slogan" role="img" aria-label="你我同行，逐梦星河">
+          <span class="footer-slogan__aura" aria-hidden="true"></span>
+          <svg class="footer-slogan__sky" viewBox="0 0 760 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="fsTrail" x1="70" y1="228" x2="668" y2="122" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#ffd98a" stop-opacity="0"/>
+                <stop offset=".5" stop-color="#ffd98a" stop-opacity=".42"/>
+                <stop offset="1" stop-color="#fff6d8" stop-opacity=".95"/>
+              </linearGradient>
+              <linearGradient id="fsComet" x1="70" y1="228" x2="668" y2="122" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+                <stop offset=".45" stop-color="#ffe2a0" stop-opacity=".78"/>
+                <stop offset="1" stop-color="#ffffff" stop-opacity="1"/>
+              </linearGradient>
+              <linearGradient id="fsShoot" x1="0" y1="0" x2="-72" y2="29" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#fff8e2" stop-opacity=".95"/>
+                <stop offset=".35" stop-color="#ffd98a" stop-opacity=".55"/>
+                <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="fsStarGlow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#fff8e0" stop-opacity=".95"/>
+                <stop offset=".38" stop-color="#ffd77e" stop-opacity=".62"/>
+                <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+              </radialGradient>
+              <path id="fsSpark" d="M0 -7 Q1 -1 7 0 Q1 1 0 7 Q-1 1 -7 0 Q-1 -1 0 -7Z"/>
+            </defs>
+            <!-- 细碎星点：呼吸闪烁 -->
+            <g fill="#ffe9c2">
+              <circle class="footer-slogan__dot" style="animation-delay:-.4s" cx="40" cy="72" r="1.1"/>
+              <circle class="footer-slogan__dot" style="animation-delay:-1.3s" cx="132" cy="20" r="1.1"/>
+              <circle class="footer-slogan__dot" style="animation-delay:-2.1s" cx="164" cy="64" r=".9"/>
+              <circle class="footer-slogan__dot" style="animation-delay:-.8s" cx="248" cy="14" r=".9"/>
+              <circle class="footer-slogan__dot" style="animation-delay:-2.9s" cx="430" cy="16" r="1"/>
+              <circle class="footer-slogan__dot" style="animation-delay:-1.6s" cx="558" cy="48" r=".9"/>
+              <circle class="footer-slogan__dot" style="animation-delay:-3.3s" cx="632" cy="72" r=".9"/>
+              <circle class="footer-slogan__dot" style="animation-delay:-.2s" cx="716" cy="88" r="1.1"/>
+              <circle class="footer-slogan__dot" style="animation-delay:-2.5s" cx="732" cy="196" r="1"/>
+              <circle class="footer-slogan__dot" style="animation-delay:-1.1s" cx="686" cy="226" r=".9"/>
+              <circle class="footer-slogan__dot" style="animation-delay:-2.7s" cx="560" cy="238" r=".9"/>
+              <circle class="footer-slogan__dot" style="animation-delay:-.6s" cx="122" cy="166" r=".9"/>
+              <circle class="footer-slogan__dot" style="animation-delay:-1.9s" cx="70" cy="196" r=".9"/>
+              <circle class="footer-slogan__dot" style="animation-delay:-3.0s" cx="286" cy="58" r=".8"/>
+              <circle class="footer-slogan__dot" style="animation-delay:-.9s" cx="508" cy="216" r=".9"/>
+            </g>
+            <!-- 四角星芒：九颗轮流明灭 -->
+            <g fill="#ffdf9c">
+              <g transform="translate(196 26) scale(.55)"><use href="#fsSpark" class="footer-slogan__twinkle" style="animation-delay:-.5s"/></g>
+              <g transform="translate(598 26) scale(.5)"><use href="#fsSpark" class="footer-slogan__twinkle" style="animation-delay:-2.3s"/></g>
+              <g transform="translate(52 138) scale(.6)"><use href="#fsSpark" class="footer-slogan__twinkle" style="animation-delay:-1.4s"/></g>
+              <g transform="translate(724 160) scale(.55)"><use href="#fsSpark" class="footer-slogan__twinkle" style="animation-delay:-3.1s"/></g>
+              <g transform="translate(330 236) scale(.46)"><use href="#fsSpark" class="footer-slogan__twinkle" style="animation-delay:-2.0s"/></g>
+              <g transform="translate(470 36) scale(.4)"><use href="#fsSpark" class="footer-slogan__twinkle" style="animation-delay:-.9s"/></g>
+              <g transform="translate(92 46)"><use href="#fsSpark" class="footer-slogan__twinkle" style="animation-delay:-.2s"/></g>
+              <g transform="translate(688 44) scale(.8)"><use href="#fsSpark" class="footer-slogan__twinkle" style="animation-delay:-1.8s"/></g>
+              <g transform="translate(656 204) scale(.72)"><use href="#fsSpark" class="footer-slogan__twinkle" style="animation-delay:-2.7s"/></g>
+            </g>
+            <!-- 静态星轨 -->
+            <path d="M70 228 C 240 250 470 234 668 122" fill="none" stroke="url(#fsTrail)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M152 218 C 330 236 520 202 660 128" fill="none" stroke="url(#fsTrail)" stroke-width="1" opacity=".55" stroke-linecap="round"/>
+            <!-- 沿星轨反复滑行的两道流光 -->
+            <path class="footer-slogan__comet" pathLength="100" d="M70 228 C 240 250 470 234 668 122" fill="none" stroke="url(#fsComet)" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="16 84"/>
+            <path class="footer-slogan__comet footer-slogan__comet--b" pathLength="100" d="M152 218 C 330 236 520 202 660 128" fill="none" stroke="url(#fsComet)" stroke-width="2" stroke-linecap="round" stroke-dasharray="11 89"/>
+            <!-- 星轨末端大星芒：呼吸发光 -->
+            <g transform="translate(672 120)">
+              <g class="footer-slogan__starhead">
+                <circle r="16" fill="url(#fsStarGlow)"/>
+                <use href="#fsSpark" transform="scale(1.25)" fill="#fff5d6"/>
+              </g>
+            </g>
+            <!-- 两颗掠过的流星：由左下向右上划过 -->
+            <g class="footer-slogan__shoot footer-slogan__shoot--1">
+              <line x1="0" y1="0" x2="-72" y2="29" stroke="url(#fsShoot)" stroke-width="2" stroke-linecap="round"/>
+              <use href="#fsSpark" transform="scale(.6)" fill="#fff8e4"/>
+            </g>
+            <g class="footer-slogan__shoot footer-slogan__shoot--2">
+              <line x1="0" y1="0" x2="-56" y2="23" stroke="url(#fsShoot)" stroke-width="1.5" stroke-linecap="round"/>
+              <use href="#fsSpark" transform="scale(.46)" fill="#fff2d0"/>
+            </g>
+            <!-- 缓缓上浮的金粉 -->
+            <g fill="#ffe6ad">
+              <circle class="footer-slogan__dust" style="animation-delay:-.6s;animation-duration:6.6s" cx="112" cy="198" r="1.3"/>
+              <circle class="footer-slogan__dust" style="animation-delay:-2.2s;animation-duration:7.4s" cx="204" cy="186" r="1.1"/>
+              <circle class="footer-slogan__dust" style="animation-delay:-1.4s;animation-duration:8s" cx="318" cy="206" r="1.2"/>
+              <circle class="footer-slogan__dust" style="animation-delay:-3.0s;animation-duration:7s" cx="446" cy="196" r="1"/>
+              <circle class="footer-slogan__dust" style="animation-delay:-.9s;animation-duration:8.4s" cx="566" cy="186" r="1.2"/>
+              <circle class="footer-slogan__dust" style="animation-delay:-2.6s;animation-duration:6.8s" cx="648" cy="206" r="1"/>
+            </g>
+          </svg>
+          <div class="footer-slogan__art" aria-hidden="true">
+            <div class="footer-slogan__row footer-slogan__row--1">
+              <span class="footer-slogan__line" data-text="你我同行">你我同行</span>
+            </div>
+            <div class="footer-slogan__row footer-slogan__row--2">
+              <span class="footer-slogan__line" data-text="逐梦星河">逐梦星河</span>
+              <span class="footer-slogan__seal"><span>逐梦</span></span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 提示消息 -->
+  <div class="toast" id="toast"></div>
+
+  <!-- 班级新闻 · 枫叶雨（整屏 fixed 飘落层，仅当 body 带 .news-autumn 时显示） -->
+  <div class="maple-rain" id="mapleRain" aria-hidden="true"></div>
+  <div class="life-meteor" id="lifeMeteor" aria-hidden="true"></div>
+
+  <!-- 图片预览弹窗（支持多图左右滑动 / 键盘方向键切换 / 双指放大缩小、双击放大） -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="关闭图片预览" title="关闭">&times;</button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="上一张" title="上一张">‹</button>
+    <div class="lightbox__stage" id="lightboxStage">
+      <img id="lightboxImg" src="" alt="预览" draggable="false" />
+    </div>
+    <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="下一张" title="下一张">›</button>
+    <div class="lightbox__meta">
+      <div class="lightbox__dots" id="lightboxDots" aria-hidden="true"></div>
+      <span class="lightbox__counter" id="lightboxCounter"></span>
+      <span class="lightbox__hint" id="lightboxHint"></span>
+    </div>
+  </div>
+
+  <!-- 聊天消息长按菜单 -->
+  <div class="chat-menu" id="chatMenu" hidden role="menu">
+    <button type="button" class="chat-menu__item chat-menu__item--danger" id="chatWithdrawBtn" role="menuitem">撤回该消息</button>
+    <button type="button" class="chat-menu__item" id="chatMenuCancel" role="menuitem">取消</button>
+  </div>
+
+  <!-- 日常聊天群 · 私聊弹窗 -->
+  <div class="modal modal--dm" id="dmModal" role="dialog" aria-modal="true" aria-labelledby="dmTitle">
+    <div class="modal__mask" id="dmMask"></div>
+    <div class="modal__box dm-box">
+      <div class="dm-head">
+        <div class="dm-head__peer">
+          <span class="dm-head__avatar" id="dmPeerAvatar">🙂</span>
+          <div class="dm-head__txt">
+            <span class="modal__kicker">私聊 · 仅你与对方可见</span>
+            <h3 id="dmTitle">匿名同学</h3>
+          </div>
+        </div>
+        <button class="dm-close" id="dmClose" type="button" aria-label="关闭私聊">&times;</button>
+      </div>
+      <div class="dm-body" id="dmBody"></div>
+      <form class="dm-composer" id="dmForm" autocomplete="off">
+        <div class="chat-pending dm-pending" id="dmPending" hidden></div>
+        <div class="chat-composer__row">
+          <textarea id="dmInput" rows="1" maxlength="1000" placeholder="发私聊消息…（Enter 发送，Shift+Enter 换行）"></textarea>
+          <div class="chat-composer__tools">
+            <button type="button" class="chat-tool" id="dmImgBtn" title="添加图片">🖼<span>图片</span></button>
+            <button type="button" class="chat-tool" id="dmFileBtn" title="添加文件">📎<span>文件</span></button>
+            <button type="button" class="chat-tool" id="dmVideoBtn" title="添加视频">🎬<span>视频</span></button>
+            <button type="submit" class="btn btn--primary chat-send dm-send">发送</button>
+          </div>
+        </div>
+        <input type="file" id="dmImageInput" accept="image/*" multiple hidden />
+        <input type="file" id="dmFileInput" multiple hidden />
+        <input type="file" id="dmVideoInput" accept="video/*" hidden />
+        <p class="form__note dm-note">私聊消息不会出现在日常聊天群里，只有你和对方能看到，其他同学和管理员都看不到。同样支持图片、视频（5MB 以内直接播放；较长视频登录后原画质存云存储）和文件，单个文件不超过 8MB。</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- 密码验证弹窗 -->
+  <div class="modal" id="pwdModal">
+    <div class="modal__mask" id="pwdModalMask"></div>
+    <div class="modal__box modal__box--pwd">
+      <div class="modal__head">
+        <div>
+          <span class="modal__kicker">安全验证</span>
+          <h3 id="pwdModalTitle">请输入访问密码</h3>
+        </div>
+        <button class="modal__close" id="pwdModalClose" aria-label="关闭">&times;</button>
+      </div>
+      <form class="pwd-form" id="pwdForm">
+        <p class="pwd-form__desc" id="pwdDesc">数据备份为敏感功能，请输入密码后继续。</p>
+        <input type="password" id="pwdInput" class="pwd-form__input" placeholder="请输入密码" autocomplete="off" inputmode="numeric" maxlength="6" />
+        <p class="pwd-form__error" id="pwdError"></p>
+        <button type="submit" class="btn btn--primary pwd-form__submit">确 认</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 编辑弹窗（仅本人内容） -->
+  <div class="modal" id="editModal">
+    <div class="modal__mask" id="editModalMask"></div>
+    <div class="modal__box modal__box--wide">
+      <div class="modal__head">
+        <div>
+          <span class="modal__kicker">修改我发布的内容</span>
+          <h3 id="editModalTitle">编辑</h3>
+        </div>
+        <button class="modal__close" id="editModalClose" aria-label="关闭">&times;</button>
+      </div>
+      <form class="edit-form" id="editForm">
+        <div class="modal__body" id="editModalBody"></div>
+        <div class="edit-form__foot">
+          <button type="button" class="btn btn--ghost" id="editCancel">取消</button>
+          <button type="submit" class="btn btn--primary">保存修改</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 新闻详情弹窗 -->
+  <div class="modal" id="newsModal">
+    <div class="modal__mask" id="newsModalMask"></div>
+    <div class="modal__box modal__box--wide">
+      <div class="modal__head">
+        <div>
+          <span class="modal__kicker">班级新闻</span>
+          <h3 id="newsModalTitle">新闻标题</h3>
+        </div>
+        <button class="modal__close" id="newsModalClose" aria-label="关闭">&times;</button>
+      </div>
+      <div class="modal__body" id="newsModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 生活分享详情弹窗 -->
+  <div class="modal" id="lifeModal">
+    <div class="modal__mask" id="lifeModalMask"></div>
+    <div class="modal__box modal__box--wide">
+      <div class="modal__head">
+        <div>
+          <span class="modal__kicker">生活分享</span>
+          <h3 id="lifeModalTitle">分享标题</h3>
+        </div>
+        <button class="modal__close" id="lifeModalClose" aria-label="关闭">&times;</button>
+      </div>
+      <div class="modal__body" id="lifeModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 日历某天事务详情弹窗 -->
+  <div class="modal" id="calDayModal">
+    <div class="modal__mask" id="calDayModalMask"></div>
+    <div class="modal__box modal__box--cal">
+      <div class="modal__head">
+        <div>
+          <span class="modal__kicker">日历提醒帮手 · 当天事务</span>
+          <h3 id="calDayModalTitle">12月25日</h3>
+        </div>
+        <button class="modal__close" id="calDayModalClose" aria-label="关闭">&times;</button>
+      </div>
+      <div class="modal__body cal-day-modal__body" id="calDayModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 附件预览弹窗（PDF / 图片 / 文本 / 音视频） -->
+  <div class="modal" id="fileModal">
+    <div class="modal__mask" id="fileModalMask"></div>
+    <div class="modal__box modal__box--file">
+      <div class="modal__head">
+        <div>
+          <span class="modal__kicker">附件预览</span>
+          <h3 id="fileModalTitle">文件</h3>
+        </div>
+        <button class="modal__close" id="fileModalClose" aria-label="关闭">&times;</button>
+      </div>
+      <div class="modal__body file-modal__body" id="fileModalBody"></div>
+      <div class="file-modal__foot" id="fileModalFoot"></div>
+    </div>
+  </div>
+
+  <!-- 微信内保存文件指引 -->
+  <div class="modal" id="saveGuideModal">
+    <div class="modal__mask" id="saveGuideMask"></div>
+    <div class="modal__box modal__box--pwd">
+      <div class="modal__head">
+        <div>
+          <span class="modal__kicker">保存文件</span>
+          <h3>微信内无法直接保存文件</h3>
+        </div>
+        <button class="modal__close" id="saveGuideClose" aria-label="关闭">&times;</button>
+      </div>
+      <div class="pwd-form">
+        <p class="save-guide__name" id="saveGuideName"></p>
+        <ol class="save-guide__steps">
+          <li>点击右上角 <b>「···」</b></li>
+          <li>选择 <b>「在浏览器打开」</b></li>
+          <li>在浏览器里回到本页，再点一次 <b>「下载」</b>，文件就会保存到手机</li>
+        </ol>
+        <p class="save-guide__alt">如果只是想看内容，直接点「预览」即可，在微信里也能正常查看 PDF、Word、Excel 和图片。</p>
+        <button class="btn btn--primary pwd-form__submit" id="saveGuideOk" type="button">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右下角悬浮音频按钮：随页面滚动始终显示 -->
+  <audio id="classAudio" preload="auto" playsinline src="assets/one-person-to-the-end.mp3"></audio>
+  <!-- 音频按钮上方：访问学校创业网（夹在「官网」与音频按钮中间） -->
+  <a class="site-fab site-fab--cxcy" id="cxcyFab" href="https://cxcy.ccsut.edu.cn/#" target="_blank" rel="noopener"
+     aria-label="访问长沙工业学院创业网" title="访问长沙工业学院创业网">
+    <span class="site-fab__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/>
+        <path d="M9.5 19h5M10 21h4"/>
+      </svg>
+    </span>
+    <span class="site-fab__txt" aria-hidden="true">创业</span>
+  </a>
+  <!-- 创业网按钮上方：访问学校官网 -->
+  <a class="site-fab" id="siteFab" href="https://www.ccsut.edu.cn/" target="_blank" rel="noopener"
+     aria-label="访问长沙工业学院官网" title="访问长沙工业学院官网">
+    <span class="site-fab__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.6 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.6-3.9-9s1.3-6.5 3.9-9z"/>
+      </svg>
+    </span>
+    <span class="site-fab__txt" aria-hidden="true">官网</span>
+  </a>
+  <button class="audio-fab" id="audioFab" type="button"
+          aria-label="播放歌曲《一个人走到终点》" title="播放《一个人走到终点》">
+    <span class="audio-fab__ring" aria-hidden="true"></span>
+    <span class="audio-fab__icon audio-fab__play" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+      </svg>
+    </span>
+    <span class="audio-fab__icon audio-fab__stop" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+    </span>
+  </button>
+
+
+  <!-- 卡通问答助手：喜庆小羊「开泰」（点击打开问答，支持语音/打字，可收起；会自己走动，牌子抛起再接住，耳朵鞭炮摇摆炸响） -->
+  <div class="qa-widget" id="qaWidget">
+    <button class="qa-launcher" id="qaLauncher" type="button" aria-expanded="false" aria-controls="qaPanel"
+            aria-label="打开班级问答助手：小羊开泰" title="点我问班级的事">
+      <span class="qa-launcher__glow" aria-hidden="true"></span>
+      <span class="qa-launcher__stage" aria-hidden="true">
+        <img class="qa-launcher__body" src="assets/cs4-sheep-body.webp" alt="" draggable="false" />
+        <img class="qa-launcher__fw qa-launcher__fw--left" src="assets/cs4-sheep-fw-left.webp" alt="" draggable="false" />
+        <img class="qa-launcher__fw qa-launcher__fw--right" src="assets/cs4-sheep-fw-right.webp" alt="" draggable="false" />
+        <span class="qa-fw-spark qa-fw-spark--left"></span>
+        <span class="qa-fw-spark qa-fw-spark--right"></span>
+        <img class="qa-launcher__sign" src="assets/cs4-sheep-sign.webp" alt="" draggable="false" />
+      </span>
+      <img class="qa-launcher__static" src="assets/cs4-sheep-mascot.webp" alt="" draggable="false" />
+      <span class="qa-launcher__hint">点我问班级的事～</span>
+    </button>
+
+    <section class="qa-panel" id="qaPanel" role="dialog" aria-modal="false" aria-labelledby="qaTitle" hidden>
+      <header class="qa-head">
+        <div class="qa-head__id">
+          <span class="qa-head__avatar" aria-hidden="true"><img src="assets/cs4-sheep-mascot.webp" alt="" draggable="false" /></span>
+          <div class="qa-head__txt">
+            <span class="qa-head__kicker">25计科四班 · 班级问答助手</span>
+            <h3 id="qaTitle">小羊「开泰」</h3>
+            <span class="qa-head__status"><i class="qa-status-dot" aria-hidden="true"></i><span id="qaStatusText">在线 · 打字 / 语音都能问</span></span>
+          </div>
+        </div>
+        <button class="qa-collapse" id="qaCollapse" type="button" aria-label="收起问答面板" title="收起">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          <span>收起</span>
+        </button>
+      </header>
+      <div class="qa-body" id="qaBody" aria-live="polite"></div>
+      <div class="qa-chips" id="qaChips" aria-label="快捷提问"></div>
+      <form class="qa-composer" id="qaForm" autocomplete="off">
+        <button class="qa-mic" id="qaMic" type="button" aria-label="语音输入" aria-pressed="false" title="点一下开始说话">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+        </button>
+        <input class="qa-input" id="qaInput" type="text" maxlength="120" placeholder="打字问我，或点左边麦克风说话…" enterkeyhint="send" aria-label="输入你的问题" />
+        <button class="qa-send" id="qaSend" type="submit" aria-label="发送问题" title="发送">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12 20 4.5l-4 15.5-4.4-5.8L4.5 12z"/><path d="m11.6 14.2 3.2-3.4"/></svg>
+        </button>
+      </form>
+      <p class="qa-footnote">语音需允许麦克风权限（推荐 Chrome / Edge），不支持时直接打字就好～</p>
+    </section>
+
+    <!-- 小羊开泰的表演舞台：点动作按钮或打字说「跳个舞」「写福字」「堆雪人」「踢球」「闪身步」等，小羊就在这里表演 -->
+    <div class="qa-stage" id="qaStage" hidden>
+      <div class="qa-stage__card" role="region" aria-label="小羊开泰的表演舞台">
+        <div class="qa-stage__bar">
+          <span class="qa-stage__title" id="qaStageTitle">开泰 · 表演中</span>
+          <button class="qa-stage__close" id="qaStageClose" type="button" aria-label="收起表演" title="收起表演">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="qa-stage__scene" id="qaStageScene" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+  <script src="js/app.js?v=20261227n"></script>
+  <script src="js/qa-kb.js?v=20261227n"></script>
+  <script src="js/qa.js?v=20261227n"></script>
+  <script src="js/festival.js?v=20261227n"></script>
+  <script src="js/birthday.js?v=20261227n"></script>
+  <script src="js/newyear.js?v=20261227n"></script>
+  <script src="js/resume.js?v=20261227n"></script>
+  <script src="js/card.js?v=20261227n"></script>
+  <script src="js/idphoto.js?v=20261227n"></script>
+  <script src="js/video.js?v=20261227n"></script>
+  <script src="js/auth.js?v=20261227n"></script>
+</body>
+</html>

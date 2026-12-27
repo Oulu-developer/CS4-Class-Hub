@@ -1,0 +1,396 @@
+/* =========================================================
+   20261226b 全站发布板块通用视频能力
+   - .vstage：视频舞台（卡片 / 列表 / 详情弹窗 / 聊天消息内，点击即可播放）
+   - .video-upload：发布表单里的视频选择器（由 js/video.js 自动注入到所有发布表单）
+   - .edit-video：编辑弹窗里的视频管理（查看 / 更换 / 移除）
+   ========================================================= */
+
+/* ---------- 视频舞台 ---------- */
+.vstage {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #05070d;
+  box-shadow: 0 8px 20px rgba(8, 15, 30, .24);
+  isolation: isolate;
+}
+.vstage__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #05070d;
+}
+.vstage:not(.is-started) .vstage__video { cursor: pointer; }
+.vstage__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: #fff;
+  z-index: 3;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .48), rgba(255, 255, 255, .06) 52%),
+    linear-gradient(135deg, #3b82f6, #1e40af);
+  box-shadow: 0 10px 24px rgba(4, 12, 30, .52), 0 0 0 6px rgba(255, 255, 255, .18);
+  transition: transform .18s ease, opacity .18s ease, box-shadow .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.vstage__play svg { width: 50%; height: 50%; margin-left: 9%; display: block; }
+.vstage__play:hover,
+.vstage__play:focus-visible {
+  box-shadow: 0 12px 28px rgba(4, 12, 30, .58), 0 0 0 8px rgba(255, 255, 255, .24);
+  outline: none;
+}
+.vstage__play:active { transform: translate(-50%, -50%) scale(.94); }
+.vstage.is-playing .vstage__play {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(.76);
+}
+.vstage.is-ended .vstage__play { opacity: 1; pointer-events: auto; }
+
+.vstage__badge {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px 3px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  color: #f4f8ff;
+  background: rgba(6, 12, 26, .62);
+  border: 1px solid rgba(255, 255, 255, .16);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+.vstage__badge svg { width: 13px; height: 13px; display: block; }
+.vstage.is-started .vstage__badge { opacity: 0; }
+/* 云端长视频标识（登录后播放） */
+.vstage__badge--cloud {
+  background: linear-gradient(135deg, rgba(9, 52, 104, .82), rgba(13, 116, 144, .76));
+  border-color: rgba(125, 211, 252, .38);
+  color: #e6f7ff;
+}
+.vstage--cloud:not(.is-started) .vstage__play {
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .48), rgba(255, 255, 255, .06) 52%),
+    linear-gradient(135deg, #0ea5e9, #1d4ed8);
+}
+/* 点击云端视频后：签名取地址 / 起播中的加载遮罩 */
+.vstage__loading {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(5, 8, 16, .5);
+  color: #eaf2ff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  pointer-events: none;
+}
+.vstage__loading i {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, .26);
+  border-top-color: #7dd3fc;
+  animation: vstageSpin .8s linear infinite;
+}
+.vstage__loading b { font-weight: 600; }
+.vstage.is-loading .vstage__loading { display: flex; }
+.vstage.is-loading .vstage__play { opacity: 0; pointer-events: none; }
+@keyframes vstageSpin { to { transform: rotate(360deg); } }
+
+.vstage__dur {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #f4f8ff;
+  background: rgba(6, 12, 26, .68);
+  border: 1px solid rgba(255, 255, 255, .14);
+  pointer-events: none;
+  transition: opacity .2s ease, top .2s ease, bottom .2s ease;
+}
+/* 开始播放后控制条出现在底部：时长移到右上角，避免遮挡 */
+.vstage.is-started .vstage__dur { top: 10px; bottom: auto; }
+.vstage.is-playing .vstage__dur { opacity: 0; }
+.vstage.is-started .vstage__video::-webkit-media-controls-panel { background: linear-gradient(180deg, rgba(5, 8, 16, 0), rgba(5, 8, 16, .72)); }
+
+/* 不同容器里的尺寸 */
+.scard .vstage { border-radius: 10px; margin: 2px 0 8px; box-shadow: 0 6px 16px rgba(8, 15, 30, .2); }
+.scard--compact .vstage { display: none; }
+.item .vstage { margin-top: 10px; max-width: 460px; }
+.team-card .vstage { margin-top: 10px; }
+.modal .vstage { margin-top: 14px; max-height: 54vh; }
+.modal .vstage__play { width: 64px; height: 64px; }
+.chat-msg__bubble .vstage,
+.dm-msg__bubble .vstage {
+  width: min(300px, 100%);
+  margin-top: 6px;
+  border-radius: 11px;
+  box-shadow: 0 5px 14px rgba(8, 15, 30, .2);
+}
+.chat-msg__bubble .vstage__play,
+.dm-msg__bubble .vstage__play { width: 46px; height: 46px; }
+.chat-msg__bubble .vstage__badge,
+.dm-msg__bubble .vstage__badge { left: 7px; top: 7px; font-size: 10px; padding: 2px 7px 2px 6px; }
+.chat-msg__bubble .vstage__dur,
+.dm-msg__bubble .vstage__dur { right: 7px; bottom: 7px; font-size: 10px; }
+.chat-msg__bubble .vstage.is-started .vstage__dur,
+.dm-msg__bubble .vstage.is-started .vstage__dur { top: 7px; bottom: auto; }
+.chat-msg__bubble .vstage + .item__files,
+.chat-msg__bubble .item__files + .vstage,
+.dm-msg__bubble .vstage + .item__files { margin-top: 6px; }
+.chat-files--docs { margin-top: 6px; }
+
+/* ---------- 发布表单：视频选择器 ---------- */
+.video-upload { margin-bottom: 14px; }
+.video-upload__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.video-upload__label { font-size: 12px; font-weight: 700; color: var(--ink-700); }
+.video-upload__tip { font-size: 11px; color: var(--ink-400); }
+.video-upload__drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 13px 12px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(27, 95, 168, .34);
+  background: rgba(27, 95, 168, .045);
+  text-align: center;
+  transition: border-color .18s ease, background .18s ease;
+}
+.video-upload__drop.is-drag { border-color: var(--blue-500); background: rgba(27, 95, 168, .11); }
+.video-upload__choose {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(27, 95, 168, .34);
+  background: #fff;
+  color: var(--blue-600);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(20, 50, 96, .08);
+  transition: background .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+.video-upload__choose svg { width: 15px; height: 15px; display: block; }
+.video-upload__choose:hover { background: #f2f8ff; box-shadow: 0 5px 12px rgba(20, 50, 96, .14); }
+.video-upload__choose:active { transform: scale(.97); }
+.video-upload__hint { font-size: 11px; line-height: 1.5; color: var(--ink-400); }
+
+.video-upload__stage {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #05070d;
+  box-shadow: 0 8px 20px rgba(8, 15, 30, .24);
+}
+.video-upload__stage[hidden],
+.video-upload__drop[hidden],
+.video-upload__busy[hidden] { display: none !important; }
+.video-upload__stage video {
+  display: block;
+  width: 100%;
+  max-height: 230px;
+  background: #05070d;
+  object-fit: contain;
+}
+.video-upload__rm {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: rgba(6, 12, 26, .68);
+  color: #ffe9e9;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.video-upload__rm:hover { background: rgba(178, 34, 34, .82); }
+.video-upload__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 10px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #dbe6ff;
+  background: #0b1222;
+  word-break: break-all;
+}
+.video-upload__meta b { color: #fff; font-weight: 700; }
+.video-upload__meta span { color: rgba(214, 226, 255, .74); }
+
+.video-upload__busy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 14px 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  color: #eaf2ff;
+  text-align: center;
+  background:
+    radial-gradient(260px 120px at 50% 0%, rgba(96, 165, 250, .28), transparent 72%),
+    linear-gradient(150deg, #101b33 0%, #0a1224 100%);
+  border: 1px solid rgba(120, 160, 255, .22);
+}
+.video-upload__busy[hidden] { display: none !important; }
+.video-upload__busy-ico { font-size: 22px; line-height: 1; animation: videoReel 1.6s linear infinite; }
+.video-upload__busy strong { font-size: 13px; font-weight: 700; }
+.video-upload__busy em { font-style: normal; font-size: 11px; color: rgba(206, 222, 255, .82); }
+.video-upload__busy-sub { font-size: 11px; line-height: 1.55; color: rgba(198, 214, 248, .68); }
+.video-upload__progress {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .12);
+  overflow: hidden;
+}
+.video-upload__progress i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #60a5fa, #22d3ee);
+  transition: width .18s linear;
+}
+/* 上传到云存储阶段：不知道服务端进度，进度条来回流动表示正在上传 */
+.video-upload__busy.is-uploading .video-upload__progress i {
+  width: 42% !important;
+  opacity: .95;
+  animation: uploadSlide 1.25s ease-in-out infinite;
+}
+.video-upload__busy.is-uploading em { color: #ffd98a; }
+@keyframes uploadSlide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(260%); }
+}
+@keyframes videoReel {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ---------- 编辑弹窗：视频管理 ---------- */
+.edit-video {
+  margin-top: 12px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px dashed rgba(27, 95, 168, .3);
+  background: rgba(27, 95, 168, .04);
+}
+.edit-video__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-700);
+}
+.edit-video__head small { font-weight: 500; font-size: 11px; color: var(--ink-400); }
+.edit-video__empty { font-size: 12px; color: var(--ink-400); margin-bottom: 8px; }
+.edit-video .vstage { max-width: 280px; margin: 0 0 8px; border-radius: 10px; }
+.edit-video .vstage__play { width: 44px; height: 44px; }
+.edit-video__acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.edit-video__btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(27, 95, 168, .32);
+  background: #fff;
+  color: var(--blue-600);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.edit-video__btn:hover { background: #f2f8ff; }
+.edit-video__btn--rm { color: #b42318; border-color: #f0c2bd; }
+.edit-video__btn--rm:hover { background: #fdf1f0; }
+.edit-video__busy { font-size: 11.5px; color: var(--ink-600, #4a5a6a); }
+.edit-video__bar {
+  height: 5px;
+  margin-top: 7px;
+  border-radius: 999px;
+  background: rgba(27, 95, 168, .14);
+  overflow: hidden;
+}
+.edit-video__bar i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #60a5fa, #22d3ee);
+  transition: width .18s linear;
+}
+
+/* ---------- 聊天 / 私聊的待发送视频标识 ---------- */
+.chat-pending__file.is-video { background: #e8f1ff; color: #1d4ed8; }
+body.chat-ambient .chat-pending__file.is-video { background: rgba(96, 165, 250, .18); color: #cfe0ff; }
+
+/* 手机适配 */
+@media (max-width: 520px) {
+  .vstage__play { width: 46px; height: 46px; box-shadow: 0 8px 18px rgba(4, 12, 30, .5), 0 0 0 5px rgba(255, 255, 255, .16); }
+  .modal .vstage__play { width: 52px; height: 52px; }
+  .item .vstage { max-width: none; }
+  .video-upload__stage video { max-height: 200px; }
+  .video-upload__tip { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vstage__play, .vstage__badge, .vstage__dur, .video-upload__progress i { transition: none; }
+  .video-upload__busy-ico { animation: none; }
+  .video-upload__busy.is-uploading .video-upload__progress i { animation: none; width: 72% !important; }
+  .vstage__loading i { animation-duration: 2.4s; }
+}

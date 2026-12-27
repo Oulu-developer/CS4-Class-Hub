@@ -1,0 +1,297 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="班级新闻整页背景（秋日枫景版）：暖金逆光下的校园建筑线稿与红色吉祥物小哪吒">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a0d08"/>
+      <stop offset="0.5" stop-color="#6b2510"/>
+      <stop offset="1" stop-color="#a64a1b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8e4a8"/>
+      <stop offset="0.5" stop-color="#d9b964"/>
+      <stop offset="1" stop-color="#b98d3c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd27e" stop-opacity="0.50"/>
+      <stop offset="0.6" stop-color="#ffae52" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffae52" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRed" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff6a5c" stop-opacity="0.44"/>
+      <stop offset="0.55" stop-color="#ff5a4c" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ff5a4c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="redJacket" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5147"/>
+      <stop offset="0.55" stop-color="#e12f34"/>
+      <stop offset="1" stop-color="#b81d28"/>
+    </linearGradient>
+    <linearGradient id="redPant" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c2232c"/>
+      <stop offset="1" stop-color="#961722"/>
+    </linearGradient>
+    <linearGradient id="redSash" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff5a4e"/>
+      <stop offset="0.5" stop-color="#e32e35"/>
+      <stop offset="1" stop-color="#b81c26"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffeeda"/>
+      <stop offset="1" stop-color="#ffdcbb"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2520"/>
+      <stop offset="1" stop-color="#1f120f"/>
+    </linearGradient>
+    <linearGradient id="wheel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5a46"/>
+      <stop offset="1" stop-color="#a81822"/>
+    </linearGradient>
+    <radialGradient id="fireGrad" cx="0.5" cy="0.7" r="0.6">
+      <stop offset="0" stop-color="#ffe28a"/>
+      <stop offset="0.5" stop-color="#ff9a3d"/>
+      <stop offset="1" stop-color="#e8352f"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ffd9a6" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- 底色与细腻网格 -->
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <rect width="1200" height="300" fill="url(#grid)"/>
+
+  <!-- 柔和光晕与斜向光束 -->
+  <circle cx="870" cy="40" r="190" fill="url(#glow)" opacity="0.55"/>
+  <circle cx="1038" cy="156" r="178" fill="url(#glowRed)"/>
+  <g fill="#ffe2b8" opacity="0.07">
+    <polygon points="600,-10 690,-10 400,310 300,310"/>
+    <polygon points="750,-10 815,-10 545,310 465,310"/>
+    <polygon points="880,-10 928,-10 685,310 625,310"/>
+  </g>
+
+  <!-- ===== 庄重的校园建筑线稿 ===== -->
+  <g stroke="url(#gold)" stroke-opacity="0.34" stroke-width="1.3" fill="#37100b" fill-opacity="0.62">
+    <rect x="292" y="224" width="138" height="68"/>
+    <rect x="730" y="224" width="138" height="68"/>
+    <rect x="430" y="198" width="300" height="94"/>
+    <polygon points="412,198 580,142 748,198" fill-opacity="0.5"/>
+  </g>
+  <!-- 翼楼窗户 -->
+  <g fill="url(#gold)" fill-opacity="0.24">
+    <rect x="310" y="238" width="12" height="16"/>
+    <rect x="334" y="238" width="12" height="16"/>
+    <rect x="358" y="238" width="12" height="16"/>
+    <rect x="382" y="238" width="12" height="16"/>
+    <rect x="406" y="238" width="12" height="16"/>
+    <rect x="748" y="238" width="12" height="16"/>
+    <rect x="772" y="238" width="12" height="16"/>
+    <rect x="796" y="238" width="12" height="16"/>
+    <rect x="820" y="238" width="12" height="16"/>
+    <rect x="844" y="238" width="12" height="16"/>
+  </g>
+  <!-- 柱廊与门廊 -->
+  <g fill="url(#gold)" fill-opacity="0.26">
+    <rect x="446" y="206" width="14" height="76"/>
+    <rect x="486" y="206" width="14" height="76"/>
+    <rect x="526" y="206" width="14" height="76"/>
+    <rect x="620" y="206" width="14" height="76"/>
+    <rect x="660" y="206" width="14" height="76"/>
+    <rect x="700" y="206" width="14" height="76"/>
+  </g>
+  <rect x="550" y="206" width="72" height="86" fill="#4a160e" fill-opacity="0.88" stroke="url(#gold)" stroke-opacity="0.36" stroke-width="1.2"/>
+  <rect x="561" y="223" width="50" height="69" rx="2" fill="#2b0c08" fill-opacity="0.85"/>
+  <path d="M548 206H624M544 214H628" fill="none" stroke="url(#gold)" stroke-opacity="0.34" stroke-width="1.2"/>
+  <!-- 山花徽章 -->
+  <circle cx="580" cy="180" r="10" fill="url(#gold)" fill-opacity="0.88"/>
+  <path d="M580 173.5l2 4.3 4.7.6-3.5 3.2.9 4.6-4.1-2.3-4.1 2.3.9-4.6-3.5-3.2 4.7-.6z" fill="#3c120b"/>
+  <!-- 台阶 -->
+  <path d="M486 292H674M474 298H686" fill="none" stroke="url(#gold)" stroke-opacity="0.36" stroke-width="1.4"/>
+  <!-- 钟楼 -->
+  <g stroke="url(#gold)" stroke-opacity="0.38" stroke-width="1.2" fill="#37100b" fill-opacity="0.74">
+    <rect x="800" y="172" width="38" height="60"/>
+    <polygon points="796,172 819,136 842,172"/>
+    <line x1="819" y1="116" x2="819" y2="136" stroke-opacity="0.5" stroke-width="1.6"/>
+    <circle cx="819" cy="196" r="11" fill="#4d170d"/>
+    <path d="M819 187V196L825 199" fill="none" stroke-opacity="0.8" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <!-- 旗杆 -->
+  <line x1="320" y1="130" x2="320" y2="292" stroke="url(#gold)" stroke-opacity="0.5" stroke-width="2"/>
+  <path d="M320 134L354 142L320 152Z" fill="#e04a4a" fill-opacity="0.9"/>
+  <!-- 低矮绿篱 -->
+  <g fill="#280a07" fill-opacity="0.78">
+    <rect x="220" y="286" width="660" height="8" rx="4"/>
+    <ellipse cx="896" cy="286" rx="40" ry="12"/>
+  </g>
+
+  <!-- 底部简洁金色饰带 -->
+  <rect x="0" y="290" width="1200" height="10" fill="url(#gold)" opacity="0.92"/>
+  <path d="M0 285H1200" fill="none" stroke="#f8e4a8" stroke-opacity="0.46" stroke-width="1.2"/>
+
+  <!-- 顶部金色饰线与细双线边框 -->
+  <rect x="0" y="0" width="1200" height="5" fill="url(#gold)"/>
+  <rect x="8" y="12" width="1184" height="282" fill="none" stroke="url(#gold)" stroke-opacity="0.26" stroke-width="1"/>
+  <g fill="none" stroke="url(#gold)" stroke-width="1.8" stroke-opacity="0.7" stroke-linecap="round">
+    <path d="M22 30V54M22 30H48"/>
+    <path d="M1178 30V54M1178 30H1152"/>
+  </g>
+
+  <!-- 星光点缀 -->
+  <g fill="#ffe9a8">
+    <circle cx="528" cy="86" r="1.6" opacity="0.6"/>
+    <circle cx="676" cy="56" r="1.3" opacity="0.5"/>
+    <circle cx="762" cy="104" r="1.8" opacity="0.56"/>
+    <circle cx="856" cy="64" r="1.4" opacity="0.5"/>
+    <circle cx="478" cy="118" r="1.2" opacity="0.42"/>
+    <path d="M884 82l2.6 6.2 6.2 2.6-6.2 2.6-2.6 6.2-2.6-6.2-6.2-2.6 6.2-2.6z" opacity="0.72"/>
+  </g>
+
+  <!-- 祥云纹样 -->
+  <g fill="none" stroke="url(#gold)" stroke-opacity="0.42" stroke-width="2" stroke-linecap="round">
+    <path d="M866 236c-8 0-14-5-14-12 0-6 5-11 11-11 2-7 9-12 17-12 8 0 15 5 17 12 7 0 12 5 12 11 0 7-6 12-14 12h-29z"/>
+    <path d="M876 236c5-4 12-4 17 0"/>
+  </g>
+  <g fill="none" stroke="url(#gold)" stroke-opacity="0.32" stroke-width="1.8" stroke-linecap="round">
+    <path d="M1160 92c-5 0-8-3-8-7 0-3 3-6 6-6 1-4 5-7 9-7 4 0 8 3 9 7 4 0 7 3 7 6 0 4-3 7-8 7h-15z"/>
+  </g>
+
+  <!-- ===== 班级吉祥物「小哪吒」：双丸子头、红肚兜、混天绫、乾坤圈、风火轮 ===== -->
+  <g>
+    <!-- 地面投影 -->
+    <ellipse cx="1040" cy="280" rx="68" ry="7" fill="#220806" opacity="0.58"/>
+
+    <!-- 混天绫：自肩后飘向左侧 -->
+    <path d="M1006 150C964 144 926 126 894 102" fill="none" stroke="url(#redSash)" stroke-width="13" stroke-linecap="round"/>
+    <path d="M1008 152C968 152 934 140 906 122" fill="none" stroke="#ffd98a" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M1008 160C972 172 938 170 906 184" fill="none" stroke="url(#redSash)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M908 184q-12 2-18 10" fill="none" stroke="url(#redSash)" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- 风火轮（左、右） -->
+    <g>
+      <!-- 火焰 -->
+      <path d="M990 250c-8-6-12-14-8-22 4 6 8 6 10 2 0 6 4 8 8 6-2 6-4 10-10 14z" fill="url(#fireGrad)" opacity="0.95"/>
+      <path d="M1092 250c8-6 12-14 8-22-4 6-8 6-10 2 0 6-4 8-8 6 2 6 4 10 10 14z" fill="url(#fireGrad)" opacity="0.95"/>
+      <!-- 轮身 -->
+      <circle cx="1012" cy="252" r="19" fill="url(#wheel)" stroke="url(#gold)" stroke-width="4.5"/>
+      <circle cx="1012" cy="252" r="8" fill="url(#gold)"/>
+      <path d="M1012 241v22M1001 252h22M1004 244l16 16M1020 244l-16 16" stroke="url(#gold)" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="1068" cy="252" r="19" fill="url(#wheel)" stroke="url(#gold)" stroke-width="4.5"/>
+      <circle cx="1068" cy="252" r="8" fill="url(#gold)"/>
+      <path d="M1068 241v22M1057 252h22M1060 244l16 16M1076 244l-16 16" stroke="url(#gold)" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- 双腿与赤足 -->
+    <rect x="1000" y="206" width="24" height="26" rx="10" fill="url(#skin)"/>
+    <rect x="1056" y="206" width="24" height="26" rx="10" fill="url(#skin)"/>
+    <ellipse cx="1010" cy="230" rx="10" ry="4.5" fill="none" stroke="url(#gold)" stroke-width="4"/>
+    <ellipse cx="1070" cy="230" rx="10" ry="4.5" fill="none" stroke="url(#gold)" stroke-width="4"/>
+    <ellipse cx="1012" cy="236" rx="13.5" ry="7.5" fill="url(#skin)" stroke="#eab98e" stroke-width="1.4"/>
+    <ellipse cx="1068" cy="236" rx="13.5" ry="7.5" fill="url(#skin)" stroke="#eab98e" stroke-width="1.4"/>
+
+    <!-- 红色短裤 -->
+    <rect x="992" y="188" width="96" height="30" rx="14" fill="url(#redPant)"/>
+    <path d="M998 214h84" stroke="url(#gold)" stroke-opacity="0.68" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M1040 202v12" stroke="#7c111a" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- 上身 -->
+    <rect x="994" y="142" width="92" height="54" rx="25" fill="url(#skin)"/>
+    <!-- 脖颈 -->
+    <rect x="1026" y="134" width="26" height="16" rx="8" fill="url(#skin)"/>
+
+    <!-- 左臂：挥手 -->
+    <path d="M998 158Q968 142 958 122" fill="none" stroke="url(#skin)" stroke-width="14" stroke-linecap="round"/>
+    <ellipse cx="960" cy="124" rx="9" ry="5.5" transform="rotate(-52 960 124)" fill="none" stroke="url(#gold)" stroke-width="4"/>
+    <circle cx="950" cy="112" r="11.5" fill="url(#skin)" stroke="#eab98e" stroke-width="1.6"/>
+    <path d="M941 110l-2 6M947 107l0 7M954 109l2 6" stroke="#e0a37c" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+
+    <!-- 右臂：举乾坤圈 -->
+    <path d="M1082 158Q1102 158 1112 148" fill="none" stroke="url(#skin)" stroke-width="14" stroke-linecap="round"/>
+    <ellipse cx="1107" cy="152" rx="9" ry="5.5" transform="rotate(28 1107 152)" fill="none" stroke="url(#gold)" stroke-width="4"/>
+    <circle cx="1118" cy="138" r="11" fill="url(#skin)" stroke="#eab98e" stroke-width="1.6"/>
+    <!-- 乾坤圈 -->
+    <circle cx="1126" cy="110" r="26" fill="none" stroke="url(#gold)" stroke-width="7"/>
+    <path d="M1108 96a24 24 0 0 1 26-8" fill="none" stroke="#fff3c9" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- 红肚兜 -->
+    <path d="M1010 146Q1039 158 1068 146L1081 173Q1078 195 1039 200Q1000 195 997 173Z" fill="url(#redJacket)" stroke="url(#gold)" stroke-width="2.4"/>
+    <path d="M1014 148L1024 138M1064 148L1054 138" fill="none" stroke="url(#gold)" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M1002 176Q1039 190 1076 176" fill="none" stroke="#ffd98a" stroke-opacity="0.55" stroke-width="1.6"/>
+    <text x="1039" y="188" text-anchor="middle" font-family="'Arial Black','Arial','PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="900" fill="#ffe9a8" letter-spacing="1">CS4</text>
+
+    <!-- 混天绫绕腰 -->
+    <path d="M994 190Q1039 206 1084 190" fill="none" stroke="url(#redSash)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M997 188Q1039 202 1081 188" fill="none" stroke="#ffd98a" stroke-opacity="0.5" stroke-width="1.4" stroke-linecap="round"/>
+
+    <!-- 头部（整体上移 4px） -->
+    <g transform="translate(0,-6)">
+      <!-- 双丸子头与红头绳 -->
+      <circle cx="977" cy="66" r="21" fill="url(#hair)"/>
+      <circle cx="1099" cy="66" r="21" fill="url(#hair)"/>
+      <g fill="#e8343a">
+        <path d="M966 82q-16-12-20 2 12 8 20-2z"/>
+        <path d="M968 88q-10 12-2 18 8-6 6-16z"/>
+        <path d="M990 82q16-12 20 2-12 8-20-2z"/>
+        <path d="M988 88q10 12 2 18-8-6-6-16z"/>
+        <path d="M1088 82q-16-12-20 2 12 8 20-2z"/>
+        <path d="M1086 88q-10 12-2 18 8-6 6-16z"/>
+        <path d="M1112 82q16-12 20 2-12 8-20-2z"/>
+        <path d="M1114 88q10 12 2 18-8-6-6-16z"/>
+      </g>
+      <circle cx="978" cy="85" r="5" fill="url(#gold)"/>
+      <circle cx="1100" cy="85" r="5" fill="url(#gold)"/>
+
+      <!-- 后发 -->
+      <ellipse cx="1039" cy="102" rx="54" ry="50" fill="url(#hair)"/>
+
+      <!-- 耳朵与红耳坠 -->
+      <circle cx="991" cy="116" r="9" fill="#ffe4c7" stroke="#eab98e" stroke-width="1.4"/>
+      <circle cx="1087" cy="116" r="9" fill="#ffe4c7" stroke="#eab98e" stroke-width="1.4"/>
+      <circle cx="989" cy="128" r="4" fill="#e8343a"/>
+      <circle cx="1089" cy="128" r="4" fill="#e8343a"/>
+
+      <!-- 脸 -->
+      <ellipse cx="1039" cy="110" rx="45" ry="42" fill="url(#skin)"/>
+      <!-- 刘海 -->
+      <path d="M994 104Q998 72 1039 70Q1080 72 1084 104Q1066 86 1039 88Q1012 86 994 104Z" fill="url(#hair)"/>
+      <path d="M1010 84Q1022 78 1032 86" fill="none" stroke="#4a312a" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+      <!-- 鬓角碎发 -->
+      <path d="M997 96Q986 114 994 136" fill="none" stroke="url(#hair)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M1081 96Q1092 114 1084 136" fill="none" stroke="url(#hair)" stroke-width="6" stroke-linecap="round"/>
+
+      <!-- 额间火焰纹 -->
+      <g fill="#e8343a">
+        <path d="M1039 80c3 4 4 8 1 12-3-4-4-8-1-12z"/>
+        <path d="M1032 85c2 2 2.4 4.6.6 7-1.8-2.4-2.2-5-.6-7z" opacity="0.85"/>
+        <path d="M1046 85c-2 2-2.4 4.6-.6 7 1.8-2.4 2.2-5 .6-7z" opacity="0.85"/>
+        <circle cx="1039" cy="95" r="1.8"/>
+      </g>
+
+      <!-- 眉毛 -->
+      <path d="M1008 98Q1020 92 1030 97" fill="none" stroke="#5b3d30" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M1048 97Q1058 92 1070 98" fill="none" stroke="#5b3d30" stroke-width="2.8" stroke-linecap="round"/>
+
+      <!-- 红眼影 -->
+      <path d="M1010 104Q1002 102 998 96" fill="none" stroke="#e8343a" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+      <path d="M1068 104Q1076 102 1080 96" fill="none" stroke="#e8343a" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+
+      <!-- 大眼睛 -->
+      <circle cx="1021" cy="112" r="9.8" fill="#2b1511"/>
+      <circle cx="1057" cy="112" r="9.8" fill="#2b1511"/>
+      <circle cx="1017.4" cy="108.2" r="3.3" fill="#ffffff"/>
+      <circle cx="1053.4" cy="108.2" r="3.3" fill="#ffffff"/>
+      <circle cx="1024.6" cy="115" r="1.7" fill="#ffffff" opacity="0.85"/>
+      <circle cx="1060.6" cy="115" r="1.7" fill="#ffffff" opacity="0.85"/>
+
+      <!-- 腮红 -->
+      <ellipse cx="1008" cy="128" rx="8.6" ry="5.2" fill="#ff8b8b" opacity="0.55"/>
+      <ellipse cx="1070" cy="128" rx="8.6" ry="5.2" fill="#ff8b8b" opacity="0.55"/>
+
+      <!-- 小鼻子 -->
+      <ellipse cx="1039" cy="123" rx="2.4" ry="1.7" fill="#e2a37e"/>
+
+      <!-- 笑口 -->
+      <path d="M1025 130Q1039 147 1053 130Q1039 136 1025 130Z" fill="#8f1822"/>
+      <path d="M1029 132.5Q1039 137 1049 132.5L1048 136Q1039 139 1030 136Z" fill="#fffaf0"/>
+      <ellipse cx="1039" cy="140.5" rx="6.2" ry="3.2" fill="#ff8f8f"/>
+    </g>
+  </g>
+</svg>

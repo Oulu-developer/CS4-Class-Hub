@@ -1,0 +1,514 @@
+/* ============ 页脚艺术字 ·「你我同行，逐梦星河」(20261227i 动态版) ============
+   位置：页脚最底部（访问人数卡 → 版权 → 版本号之后）
+   字形：志莽行书（Zhi Mang Xing，SIL OFL 1.1），仅子集化「你 我 同 行 逐 梦 星 河」8 字，约 3KB
+   风格：洒脱飘逸的毛笔行书 + 烫金渐变 + 加粗飞白描边 + 金字流光；
+         两行错落排布（上行略小、逆时针上扬，下行更大、向右上扬起），右下钤朱红「逐梦」小印；
+         底衬一方深靛紫「星空」牌匾，内嵌星轨、流星与细碎星芒，任何页面主题下都清晰、有气势。
+   动态：① 星点 / 九颗四角星芒轮流闪烁  ② 两道流光滑过弧形星轨、末端星芒呼应爆亮
+         ③ 两颗小流星周期性由左下向右上划过  ④ 金粉缓缓上浮
+         ⑤ 星云紫橙极光缓慢漂移  ⑥ 一道斜向高光带周期性扫过牌匾
+         ⑦ 两行金字轻微浮动 + 斜向白金高光逐字扫过 + 竖向烫金流光
+         ⑧ 朱红「逐梦」印轻轻脉动；减弱动态时全部静止，保留静态烫金层次。 */
+
+@font-face {
+  font-family: "CS4 Slogan Script";
+  src: url("../assets/fonts/zhimangxing-slogan.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.footer-slogan {
+  position: relative;
+  width: min(100%, 760px);
+  margin: 18px auto 0;
+  padding: 24px 20px 28px;
+  border-radius: 24px;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+  background:
+    radial-gradient(120% 130% at 10% 0%, rgba(126, 87, 255, .36) 0%, rgba(126, 87, 255, 0) 56%),
+    radial-gradient(90% 120% at 94% 100%, rgba(255, 122, 84, .24) 0%, rgba(255, 122, 84, 0) 58%),
+    linear-gradient(150deg, #110a2a 0%, #1c0f42 44%, #2a1157 72%, #140a2f 100%);
+  border: 1px solid rgba(255, 214, 140, .26);
+  box-shadow:
+    0 18px 40px rgba(8, 3, 24, .40),
+    0 0 0 1px rgba(255, 255, 255, .03) inset,
+    0 1px 0 rgba(255, 240, 214, .14) inset;
+}
+.footer-slogan::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 220, 156, .14);
+  pointer-events: none;
+  z-index: 0;
+}
+/* 斜向高光带：周期性从左扫到右，像灯拂过鎏金牌匾 */
+.footer-slogan::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 34%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg,
+    rgba(255, 238, 196, 0) 0%,
+    rgba(255, 238, 196, .05) 34%,
+    rgba(255, 244, 214, .20) 50%,
+    rgba(255, 238, 196, .05) 66%,
+    rgba(255, 238, 196, 0) 100%);
+  transform: translateX(-130%) skewX(-18deg);
+  -webkit-animation: fsSheen 9s ease-in-out infinite;
+  animation: fsSheen 9s ease-in-out infinite;
+}
+/* 星云极光层：缓慢漂移的紫 / 橙柔光 */
+.footer-slogan__aura {
+  position: absolute;
+  inset: -42%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 44% at 28% 36%, rgba(150, 110, 255, .42) 0%, rgba(150, 110, 255, 0) 70%),
+    radial-gradient(34% 40% at 76% 66%, rgba(255, 140, 90, .26) 0%, rgba(255, 140, 90, 0) 72%);
+  -webkit-animation: fsAura 17s ease-in-out infinite alternate;
+  animation: fsAura 17s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.footer-slogan__sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.footer-slogan__art {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2px 0 4px;
+}
+
+.footer-slogan__row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  transform-origin: 50% 50%;
+}
+.footer-slogan__row--1 {
+  font-size: clamp(44px, 11.2vw, 90px);
+  transform: rotate(-5.5deg) translate(-5%, 2%);
+  -webkit-animation: fsFloat1 6.8s ease-in-out infinite;
+  animation: fsFloat1 6.8s ease-in-out infinite;
+  will-change: transform;
+}
+.footer-slogan__row--2 {
+  font-size: clamp(52px, 13.4vw, 110px);
+  margin-top: -.07em;
+  transform: rotate(2deg) translate(4%, -1%);
+  -webkit-animation: fsFloat2 7.8s ease-in-out infinite;
+  animation: fsFloat2 7.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.footer-slogan__line {
+  position: relative;
+  display: inline-block;
+  font-family: "CS4 Slogan Script", "STXingkai", "FZShuTi", "STKaiti", "KaiTi", cursive;
+  font-weight: 400;
+  line-height: .98;
+  letter-spacing: .015em;
+  white-space: nowrap;
+  /* 向右前方微倾 5°：让行书像迎风疾书，更有昂扬向前的冲劲 */
+  transform: skewX(-5deg);
+  transform-origin: 50% 92%;
+  background-image: linear-gradient(180deg,
+    #fffbe8 0%, #ffe9a6 7%, #ffc15a 15%, #ff8f3f 23%, #ff613d 31%,
+    #ff7a3c 39%, #ffb24c 48%, #ffe08a 56%, #fff6d2 63%,
+    #ffd77e 71%, #ff9f40 80%, #ff6a3c 90%, #ffb455 100%);
+  background-size: 100% 260%;
+  background-position: 50% 30%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter:
+    drop-shadow(0 0 11px rgba(255, 160, 66, .45))
+    drop-shadow(0 5px 1px rgba(34, 8, 26, .6));
+  -webkit-animation: fsGoldFlow 7.5s ease-in-out infinite;
+  animation: fsGoldFlow 7.5s ease-in-out infinite;
+}
+/* 烫金加粗描边：垫在渐变字下方，让细瘦的行书笔画更饱满、更有豪迈劲道 */
+.footer-slogan__line::before {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: .045em #ffd27a;
+  text-shadow: none;
+  pointer-events: none;
+}
+/* 斜向白金高光：周期性从左到右扫过字面，像金箔反光 */
+.footer-slogan__line::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(104deg,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 246, 214, .55) 46%,
+    rgba(255, 255, 255, .96) 50%,
+    rgba(255, 246, 214, .55) 54%,
+    rgba(255, 255, 255, 0) 60%);
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  pointer-events: none;
+  -webkit-animation: fsGlint 6.2s ease-in-out infinite;
+  animation: fsGlint 6.2s ease-in-out infinite;
+}
+.footer-slogan__row--2 .footer-slogan__line::after {
+  -webkit-animation-delay: 1.6s;
+  animation-delay: 1.6s;
+}
+
+@-webkit-keyframes fsGoldFlow {
+  0%, 100% { background-position: 50% 0%; }
+  50% { background-position: 50% 100%; }
+}
+@keyframes fsGoldFlow {
+  0%, 100% { background-position: 50% 0%; }
+  50% { background-position: 50% 100%; }
+}
+@-webkit-keyframes fsGlint {
+  0% { background-position: 170% 0; }
+  46%, 100% { background-position: -70% 0; }
+}
+@keyframes fsGlint {
+  0% { background-position: 170% 0; }
+  46%, 100% { background-position: -70% 0; }
+}
+@-webkit-keyframes fsFloat1 {
+  0%, 100% { transform: rotate(-5.5deg) translate(-5%, 2%); }
+  50% { transform: rotate(-4.9deg) translate(-5%, .6%); }
+}
+@keyframes fsFloat1 {
+  0%, 100% { transform: rotate(-5.5deg) translate(-5%, 2%); }
+  50% { transform: rotate(-4.9deg) translate(-5%, .6%); }
+}
+@-webkit-keyframes fsFloat2 {
+  0%, 100% { transform: rotate(2deg) translate(4%, -1%); }
+  50% { transform: rotate(2.6deg) translate(4%, -2.2%); }
+}
+@keyframes fsFloat2 {
+  0%, 100% { transform: rotate(2deg) translate(4%, -1%); }
+  50% { transform: rotate(2.6deg) translate(4%, -2.2%); }
+}
+
+/* 朱红小印「逐梦」：落在第二行右下角，像书法落款；轻轻脉动发光 */
+.footer-slogan__seal {
+  position: absolute;
+  left: calc(50% + 2.02em);
+  bottom: .04em;
+  width: clamp(19px, .3em, 33px);
+  height: clamp(36px, .58em, 62px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: .32em;
+  background: linear-gradient(150deg, #d8352a 0%, #b21c1b 55%, #8f1216 100%);
+  box-shadow:
+    inset 0 0 0 clamp(1px, .058em, 2.5px) rgba(255, 232, 205, .62),
+    0 4px 10px rgba(10, 0, 0, .42),
+    0 0 14px rgba(255, 70, 50, .28);
+  transform: rotate(4deg);
+  pointer-events: none;
+  -webkit-animation: fsSeal 4.6s ease-in-out infinite;
+  animation: fsSeal 4.6s ease-in-out infinite;
+}
+.footer-slogan__seal span {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: "STKaiti", "KaiTi", "Kaiti SC", "Songti SC", "SimSun", serif;
+  font-size: clamp(11px, .19em, 21px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .06em;
+  color: #fff1dc;
+  text-shadow: 0 0 4px rgba(255, 190, 150, .35);
+}
+@-webkit-keyframes fsSeal {
+  0%, 100% {
+    transform: rotate(4deg) scale(1);
+    box-shadow:
+      inset 0 0 0 clamp(1px, .058em, 2.5px) rgba(255, 232, 205, .62),
+      0 4px 10px rgba(10, 0, 0, .42),
+      0 0 14px rgba(255, 70, 50, .28);
+  }
+  50% {
+    transform: rotate(4.6deg) scale(1.06);
+    box-shadow:
+      inset 0 0 0 clamp(1px, .058em, 2.5px) rgba(255, 236, 212, .78),
+      0 4px 12px rgba(10, 0, 0, .42),
+      0 0 24px rgba(255, 92, 62, .58);
+  }
+}
+@keyframes fsSeal {
+  0%, 100% {
+    transform: rotate(4deg) scale(1);
+    box-shadow:
+      inset 0 0 0 clamp(1px, .058em, 2.5px) rgba(255, 232, 205, .62),
+      0 4px 10px rgba(10, 0, 0, .42),
+      0 0 14px rgba(255, 70, 50, .28);
+  }
+  50% {
+    transform: rotate(4.6deg) scale(1.06);
+    box-shadow:
+      inset 0 0 0 clamp(1px, .058em, 2.5px) rgba(255, 236, 212, .78),
+      0 4px 12px rgba(10, 0, 0, .42),
+      0 0 24px rgba(255, 92, 62, .58);
+  }
+}
+
+/* ---------- 牌匾动态元素 ---------- */
+
+/* 星点呼吸 */
+.footer-slogan__dot {
+  -webkit-animation: fsStarDot 4.2s ease-in-out infinite;
+  animation: fsStarDot 4.2s ease-in-out infinite;
+}
+@-webkit-keyframes fsStarDot {
+  0%, 100% { opacity: .26; }
+  50% { opacity: 1; }
+}
+@keyframes fsStarDot {
+  0%, 100% { opacity: .26; }
+  50% { opacity: 1; }
+}
+
+/* 四角星芒闪烁 */
+.footer-slogan__twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  -webkit-animation: fsTwinkle 3.8s ease-in-out infinite;
+  animation: fsTwinkle 3.8s ease-in-out infinite;
+}
+@-webkit-keyframes fsTwinkle {
+  0%, 100% { opacity: .22; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+@keyframes fsTwinkle {
+  0%, 100% { opacity: .22; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* 沿星轨滑行的流光（stroke-dashoffset 从 0 走到 -100，正好走完一整条 pathLength=100 的弧线） */
+.footer-slogan__comet {
+  -webkit-animation: fsComet 6.4s linear infinite;
+  animation: fsComet 6.4s linear infinite;
+}
+.footer-slogan__comet--b {
+  -webkit-animation-duration: 6.4s;
+  animation-duration: 6.4s;
+  -webkit-animation-delay: -3.2s;
+  animation-delay: -3.2s;
+}
+@-webkit-keyframes fsComet {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -100; }
+}
+@keyframes fsComet {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -100; }
+}
+
+/* 星轨末端大星芒：流光抵达（约 80%）时爆亮一下，随后回落 */
+.footer-slogan__starhead {
+  transform-box: fill-box;
+  transform-origin: center;
+  -webkit-animation: fsHead 6.4s ease-in-out infinite;
+  animation: fsHead 6.4s ease-in-out infinite;
+}
+@-webkit-keyframes fsHead {
+  0%, 62%, 100% { opacity: .82; transform: scale(.92); }
+  80% { opacity: 1; transform: scale(1.38); }
+  88% { opacity: 1; transform: scale(1.1); }
+}
+@keyframes fsHead {
+  0%, 62%, 100% { opacity: .82; transform: scale(.92); }
+  80% { opacity: 1; transform: scale(1.38); }
+  88% { opacity: 1; transform: scale(1.1); }
+}
+
+/* 两颗小流星：左下 → 右上，其余时间隐藏 */
+.footer-slogan__shoot {
+  opacity: 0;
+}
+.footer-slogan__shoot--1 {
+  -webkit-animation: fsShootA 7.8s ease-out infinite;
+  animation: fsShootA 7.8s ease-out infinite;
+}
+.footer-slogan__shoot--2 {
+  -webkit-animation: fsShootB 9.6s ease-out infinite;
+  animation: fsShootB 9.6s ease-out infinite;
+  -webkit-animation-delay: -4.6s;
+  animation-delay: -4.6s;
+}
+@-webkit-keyframes fsShootA {
+  0%, 58% { transform: translate(46px, 212px); opacity: 0; }
+  61% { opacity: 1; }
+  72% { transform: translate(318px, 102px); opacity: .95; }
+  76%, 100% { transform: translate(352px, 88px); opacity: 0; }
+}
+@keyframes fsShootA {
+  0%, 58% { transform: translate(46px, 212px); opacity: 0; }
+  61% { opacity: 1; }
+  72% { transform: translate(318px, 102px); opacity: .95; }
+  76%, 100% { transform: translate(352px, 88px); opacity: 0; }
+}
+@-webkit-keyframes fsShootB {
+  0%, 64% { transform: translate(438px, 142px); opacity: 0; }
+  67% { opacity: .95; }
+  78% { transform: translate(648px, 56px); opacity: .9; }
+  82%, 100% { transform: translate(682px, 42px); opacity: 0; }
+}
+@keyframes fsShootB {
+  0%, 64% { transform: translate(438px, 142px); opacity: 0; }
+  67% { opacity: .95; }
+  78% { transform: translate(648px, 56px); opacity: .9; }
+  82%, 100% { transform: translate(682px, 42px); opacity: 0; }
+}
+
+/* 缓缓上浮的金粉 */
+.footer-slogan__dust {
+  opacity: 0;
+  -webkit-animation: fsDust 7s ease-in-out infinite;
+  animation: fsDust 7s ease-in-out infinite;
+}
+@-webkit-keyframes fsDust {
+  0% { transform: translateY(10px) scale(.7); opacity: 0; }
+  22% { opacity: .9; }
+  62% { opacity: .55; }
+  100% { transform: translateY(-30px) scale(1.08); opacity: 0; }
+}
+@keyframes fsDust {
+  0% { transform: translateY(10px) scale(.7); opacity: 0; }
+  22% { opacity: .9; }
+  62% { opacity: .55; }
+  100% { transform: translateY(-30px) scale(1.08); opacity: 0; }
+}
+
+/* 牌匾高光带与极光 */
+@-webkit-keyframes fsSheen {
+  0%, 54% { transform: translateX(-130%) skewX(-18deg); opacity: 0; }
+  58% { opacity: 1; }
+  88% { transform: translateX(430%) skewX(-18deg); opacity: .85; }
+  92%, 100% { transform: translateX(430%) skewX(-18deg); opacity: 0; }
+}
+@keyframes fsSheen {
+  0%, 54% { transform: translateX(-130%) skewX(-18deg); opacity: 0; }
+  58% { opacity: 1; }
+  88% { transform: translateX(430%) skewX(-18deg); opacity: .85; }
+  92%, 100% { transform: translateX(430%) skewX(-18deg); opacity: 0; }
+}
+@-webkit-keyframes fsAura {
+  0% { transform: translate3d(-2.5%, -2%, 0) scale(1); }
+  100% { transform: translate3d(2.5%, 2%, 0) scale(1.08); }
+}
+@keyframes fsAura {
+  0% { transform: translate3d(-2.5%, -2%, 0) scale(1); }
+  100% { transform: translate3d(2.5%, 2%, 0) scale(1.08); }
+}
+
+/* 平板 / 小笔记本（821~1160px）：页脚的牌匾会伸到左下吉祥物与右下悬浮按钮的区域，
+   沿用全站小屏约定给内容区留 240px 底部空白，滚到底时牌匾整体位于悬浮件上方，不被遮挡。 */
+@media (max-width: 1160px) {
+  .main .content { padding-bottom: 240px; }
+}
+
+/* 红色 / 暖棕主题：牌匾换成同色系「绛紫夜空」，与页面红金气质相融 */
+body.calendar-red .footer-slogan,
+body.fest-red .footer-slogan,
+body.news-autumn .footer-slogan {
+  background:
+    radial-gradient(120% 130% at 10% 0%, rgba(255, 196, 110, .20) 0%, rgba(255, 196, 110, 0) 56%),
+    radial-gradient(90% 120% at 94% 100%, rgba(255, 110, 72, .24) 0%, rgba(255, 110, 72, 0) 58%),
+    linear-gradient(150deg, #260609 0%, #430a13 46%, #5a0d16 72%, #28070b 100%);
+  border-color: rgba(255, 222, 160, .30);
+}
+body.fest-red .footer-slogan::before,
+body.calendar-red .footer-slogan::before,
+body.news-autumn .footer-slogan::before { border-color: rgba(255, 224, 170, .16); }
+body.calendar-red .footer-slogan__aura,
+body.fest-red .footer-slogan__aura,
+body.news-autumn .footer-slogan__aura {
+  background:
+    radial-gradient(38% 44% at 28% 36%, rgba(255, 170, 96, .30) 0%, rgba(255, 170, 96, 0) 70%),
+    radial-gradient(34% 40% at 76% 66%, rgba(255, 110, 72, .26) 0%, rgba(255, 110, 72, 0) 72%);
+}
+
+@media (max-width: 640px) {
+  .footer-slogan {
+    margin-top: 16px;
+    padding: 18px 12px 20px;
+    border-radius: 20px;
+  }
+  .footer-slogan::before { inset: 5px; border-radius: 15px; }
+  .footer-slogan__row--1 { font-size: clamp(42px, 11.8vw, 62px); }
+  .footer-slogan__row--2 { font-size: clamp(50px, 14vw, 76px); }
+}
+
+@media (max-width: 360px) {
+  .footer-slogan { padding: 16px 8px 18px; }
+  .footer-slogan__row--1 { font-size: 40px; }
+  .footer-slogan__row--2 { font-size: 48px; }
+}
+
+/* 牌匾未滚入视野时暂停全部动画（由 app.js 的 IntersectionObserver 切换 .is-live） */
+.footer-slogan:not(.is-live)::after,
+.footer-slogan:not(.is-live) *,
+.footer-slogan:not(.is-live) .footer-slogan__line::after {
+  -webkit-animation-play-state: paused !important;
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-slogan::after,
+  .footer-slogan__aura,
+  .footer-slogan__row,
+  .footer-slogan__line,
+  .footer-slogan__line::after,
+  .footer-slogan__seal,
+  .footer-slogan__dot,
+  .footer-slogan__twinkle,
+  .footer-slogan__comet,
+  .footer-slogan__starhead,
+  .footer-slogan__shoot,
+  .footer-slogan__dust {
+    -webkit-animation: none !important;
+    animation: none !important;
+  }
+  .footer-slogan::after,
+  .footer-slogan__line::after,
+  .footer-slogan__comet,
+  .footer-slogan__shoot,
+  .footer-slogan__dust { opacity: 0; }
+  .footer-slogan__line { background-position: 50% 34%; }
+}

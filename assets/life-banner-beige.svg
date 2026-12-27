@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="生活分享区米黄星空背景：金色星芒、暖阳、云朵、热气球、暖金小屋与小猫">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff9ec"/>
+      <stop offset="0.42" stop-color="#fdf2dc"/>
+      <stop offset="0.78" stop-color="#f8e6c4"/>
+      <stop offset="1" stop-color="#f2e6c8"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe6a8" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#ffe2a0" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efe0b8"/>
+      <stop offset="1" stop-color="#e6d4a8"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8e9c8"/>
+      <stop offset="1" stop-color="#f0dcb2"/>
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9c98f"/>
+      <stop offset="1" stop-color="#cab878"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dea35a"/>
+      <stop offset="1" stop-color="#c68a43"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 暖色天空 -->
+  <rect width="1200" height="300" fill="url(#sky)"/>
+
+  <!-- 暖阳光晕 -->
+  <circle cx="952" cy="86" r="150" fill="url(#sunGlow)"/>
+  <circle cx="952" cy="86" r="42" fill="#ffdf9e"/>
+  <circle cx="952" cy="86" r="30" fill="#ffecbe"/>
+
+  <!-- 云朵 -->
+  <g fill="#ffffff">
+    <g opacity="0.86">
+      <ellipse cx="196" cy="62" rx="38" ry="16"/>
+      <ellipse cx="228" cy="54" rx="28" ry="14"/>
+      <ellipse cx="166" cy="56" rx="24" ry="11"/>
+      <ellipse cx="212" cy="50" rx="18" ry="10"/>
+    </g>
+    <g opacity="0.8">
+      <ellipse cx="512" cy="48" rx="42" ry="15"/>
+      <ellipse cx="548" cy="42" rx="28" ry="13"/>
+      <ellipse cx="480" cy="42" rx="24" ry="10"/>
+    </g>
+    <g opacity="0.72">
+      <ellipse cx="712" cy="92" rx="34" ry="13"/>
+      <ellipse cx="740" cy="86" rx="24" ry="11"/>
+      <ellipse cx="686" cy="86" rx="20" ry="9"/>
+    </g>
+    <g opacity="0.78">
+      <ellipse cx="1108" cy="50" rx="36" ry="14"/>
+      <ellipse cx="1140" cy="44" rx="24" ry="12"/>
+      <ellipse cx="1082" cy="44" rx="20" ry="9"/>
+    </g>
+    <g opacity="0.6">
+      <ellipse cx="86" cy="112" rx="28" ry="10"/>
+      <ellipse cx="110" cy="106" rx="18" ry="9"/>
+    </g>
+  </g>
+
+  <!-- 小鸟 -->
+  <g fill="none" stroke="#b39a6c" stroke-width="2" stroke-linecap="round" opacity="0.8">
+    <path d="M600 72q7-7 14 0q7-7 14 0"/>
+    <path d="M648 60q5-5 10 0q5-5 10 0"/>
+    <path d="M420 88q5-5 10 0q5-5 10 0"/>
+  </g>
+
+  <!-- 热气球 -->
+  <g>
+    <path d="M796 112l6 16M820 112l-6 16" stroke="#c29a62" stroke-width="1.4"/>
+    <ellipse cx="808" cy="86" rx="23" ry="27" fill="#f2b765"/>
+    <path d="M808 59c-9 8-9 46 0 54c9-8 9-46 0-54z" fill="#fff7e6" opacity="0.9"/>
+    <path d="M787 79q21-7 42 0M788 94q20 7 40 0" fill="none" stroke="#eac47e" stroke-width="1.6" opacity="0.85"/>
+    <rect x="801" y="112" width="14" height="10" rx="2.5" fill="#cf9f5a"/>
+    <path d="M803 122v5M813 122v5" stroke="#b98a48" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- 远山 -->
+  <path d="M0 218Q180 172 400 204T820 196T1200 208V300H0Z" fill="url(#hillBack)"/>
+  <path d="M0 240Q250 202 520 232T1010 226T1200 232V300H0Z" fill="url(#hillMid)"/>
+  <path d="M0 264Q300 238 620 262T1200 252V300H0Z" fill="url(#hillFront)"/>
+
+  <!-- 远景小树（后排） -->
+  <g opacity="0.85">
+    <rect x="120" y="206" width="5" height="20" rx="2" fill="#b98b4e"/>
+    <circle cx="122" cy="200" r="16" fill="#c9b271"/>
+    <circle cx="136" cy="206" r="11" fill="#d8c58a"/>
+    <rect x="418" y="196" width="5" height="20" rx="2" fill="#b98b4e"/>
+    <circle cx="420" cy="190" r="15" fill="#c2a968"/>
+    <circle cx="406" cy="196" r="10" fill="#d2bd80"/>
+    <rect x="1142" y="198" width="5" height="22" rx="2" fill="#b98b4e"/>
+    <circle cx="1144" cy="192" r="16" fill="#cbb473"/>
+    <circle cx="1129" cy="198" r="11" fill="#d9c78e"/>
+  </g>
+
+  <!-- 弯曲小路 -->
+  <path d="M690 300C712 284 744 272 778 264C748 280 730 290 720 300Z" fill="#fff8e8" opacity="0.92"/>
+
+  <!-- 温暖的小屋 -->
+  <g>
+    <!-- 烟囱与炊烟 -->
+    <g fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.85">
+      <path d="M844 174q-8-8 0-16q8-8 0-16"/>
+      <path d="M852 168q-6-6 0-12q6-6 0-12" opacity="0.6"/>
+    </g>
+    <rect x="838" y="180" width="13" height="28" rx="2" fill="#c88c4a"/>
+    <!-- 屋顶 -->
+    <polygon points="750,208 804,170 858,208" fill="url(#roof)"/>
+    <polygon points="750,208 804,170 858,208" fill="#ffffff" opacity="0.12"/>
+    <path d="M750 208h108" stroke="#c07f3f" stroke-width="3" stroke-linecap="round"/>
+    <!-- 墙体 -->
+    <rect x="766" y="208" width="76" height="52" rx="5" fill="#fffaf0" stroke="#e2c48e" stroke-width="1.6"/>
+    <!-- 门 -->
+    <rect x="796" y="234" width="17" height="26" rx="8" fill="#b9823f"/>
+    <circle cx="808" cy="248" r="1.8" fill="#fff8e8"/>
+    <!-- 窗 -->
+    <circle cx="826" cy="222" r="8.5" fill="#ffe08a" stroke="#ffffff" stroke-width="2.4"/>
+    <path d="M826 214v16M818 222h16" stroke="#ffffff" stroke-width="1.6"/>
+    <!-- 小盆栽 -->
+    <rect x="770" y="244" width="12" height="10" rx="3" fill="#d29a58"/>
+    <circle cx="776" cy="240" r="6" fill="#b89b55"/>
+    <circle cx="771" cy="243" r="4" fill="#c9b271"/>
+  </g>
+
+  <!-- 近景大树 -->
+  <g>
+    <rect x="706" y="226" width="9" height="32" rx="4" fill="#ab7c3f"/>
+    <circle cx="710" cy="212" r="24" fill="#bfa25c"/>
+    <circle cx="690" cy="222" r="15" fill="#cdb672"/>
+    <circle cx="730" cy="222" r="16" fill="#c6ab66"/>
+    <circle cx="702" cy="200" r="12" fill="#d6c183" opacity="0.8"/>
+  </g>
+  <g>
+    <rect x="1054" y="222" width="9" height="34" rx="4" fill="#ab7c3f"/>
+    <circle cx="1058" cy="208" r="23" fill="#c8b171"/>
+    <circle cx="1080" cy="218" r="15" fill="#d5c287"/>
+    <circle cx="1040" cy="218" r="14" fill="#bfa25c"/>
+    <circle cx="1050" cy="197" r="11" fill="#e6d4a8" opacity="0.85"/>
+  </g>
+
+  <!-- 灌木 -->
+  <g fill="#c9b271">
+    <ellipse cx="300" cy="270" rx="36" ry="14"/>
+    <ellipse cx="332" cy="274" rx="24" ry="10" fill="#d9c78e"/>
+    <ellipse cx="960" cy="276" rx="30" ry="12"/>
+    <ellipse cx="988" cy="279" rx="20" ry="9" fill="#d9c78e"/>
+  </g>
+
+  <!-- 草地上的小花 -->
+  <g>
+    <g stroke="#b39a58" stroke-width="1.6" stroke-linecap="round">
+      <path d="M72 276v10"/><path d="M402 272v10"/><path d="M548 284v9"/><path d="M642 276v10"/><path d="M1018 266v10"/><path d="M888 286v8"/><path d="M174 284v8"/>
+    </g>
+    <g>
+      <circle cx="72" cy="272" r="4.4" fill="#f0a54e"/><circle cx="66" cy="275" r="3.2" fill="#f8c67c"/><circle cx="78" cy="275" r="3.2" fill="#f8c67c"/>
+      <circle cx="402" cy="268" r="4.4" fill="#ffe08a"/><circle cx="396" cy="271" r="3.2" fill="#ffecb8"/><circle cx="408" cy="271" r="3.2" fill="#ffecb8"/>
+      <circle cx="548" cy="280" r="4.4" fill="#ffffff"/><circle cx="542" cy="283" r="3.2" fill="#fff7e6"/><circle cx="554" cy="283" r="3.2" fill="#fff7e6"/>
+      <circle cx="642" cy="272" r="4.4" fill="#f0a54e"/><circle cx="636" cy="275" r="3.2" fill="#f8c67c"/><circle cx="648" cy="275" r="3.2" fill="#f8c67c"/>
+      <circle cx="1018" cy="262" r="4.4" fill="#ffe08a"/><circle cx="1012" cy="265" r="3.2" fill="#ffecb8"/><circle cx="1024" cy="265" r="3.2" fill="#ffecb8"/>
+      <circle cx="888" cy="282" r="4" fill="#f0a54e"/><circle cx="882" cy="285" r="3" fill="#f8c67c"/><circle cx="894" cy="285" r="3" fill="#f8c67c"/>
+      <circle cx="174" cy="280" r="4" fill="#ffffff"/><circle cx="168" cy="283" r="3" fill="#fff7e6"/><circle cx="180" cy="283" r="3" fill="#fff7e6"/>
+    </g>
+    <g fill="#ffe08a">
+      <circle cx="230" cy="286" r="2.2"/><circle cx="486" cy="290" r="2.2"/><circle cx="730" cy="286" r="2.2"/><circle cx="1108" cy="280" r="2.2"/><circle cx="1132" cy="288" r="2"/>
+    </g>
+  </g>
+
+  <!-- 治愈的小猫（坐在草地上） -->
+  <g>
+    <ellipse cx="922" cy="276" rx="22" ry="5" fill="#a88b52" opacity="0.35"/>
+    <!-- 尾巴 -->
+    <path d="M936 262q15 0 13-15q-1-7-7-5" fill="none" stroke="#e0bd83" stroke-width="5" stroke-linecap="round"/>
+    <!-- 身体 -->
+    <ellipse cx="922" cy="259" rx="17" ry="15" fill="#fff9ec" stroke="#e5cb9b" stroke-width="1.6"/>
+    <!-- 前爪 -->
+    <ellipse cx="914" cy="270" rx="5.5" ry="3.6" fill="#fff9ec" stroke="#e5cb9b" stroke-width="1.2"/>
+    <ellipse cx="929" cy="270" rx="5.5" ry="3.6" fill="#fff9ec" stroke="#e5cb9b" stroke-width="1.2"/>
+    <!-- 头 -->
+    <circle cx="922" cy="238" r="13" fill="#fff9ec" stroke="#e5cb9b" stroke-width="1.6"/>
+    <!-- 耳朵 -->
+    <polygon points="911,230 915,218 922,228" fill="#fff9ec" stroke="#e5cb9b" stroke-width="1.4"/>
+    <polygon points="933,230 929,218 922,228" fill="#fff9ec" stroke="#e5cb9b" stroke-width="1.4"/>
+    <polygon points="913.5,228 916,221 920,227" fill="#f5c17a"/>
+    <polygon points="930.5,228 928,221 924,227" fill="#f5c17a"/>
+    <!-- 额头小斑纹 -->
+    <path d="M917 227q2 3 5 0M922 225v4M927 227q-2 3-5 0" fill="none" stroke="#f0c9a4" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- 眼睛（眯眼笑） -->
+    <path d="M914 239q3.4-4.6 6.8 0M923.2 239q3.4-4.6 6.8 0" fill="none" stroke="#6b4a24" stroke-width="2" stroke-linecap="round"/>
+    <!-- 鼻子与嘴 -->
+    <path d="M920.4 243.4h3.2l-1.6 1.8z" fill="#e8955a"/>
+    <path d="M919 246q3 2.4 6 0" fill="none" stroke="#a37640" stroke-width="1.4" stroke-linecap="round"/>
+    <!-- 腮红与胡须 -->
+    <ellipse cx="911" cy="244" rx="3.2" ry="2" fill="#f3b96f" opacity="0.8"/>
+    <ellipse cx="933" cy="244" rx="3.2" ry="2" fill="#f3b96f" opacity="0.8"/>
+    <path d="M908 242l-7-1.5M908 246l-7 1.2M936 242l7-1.5M936 246l7 1.2" stroke="#c4a274" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- 蝴蝶 -->
+  <g>
+    <ellipse cx="606" cy="186" rx="6" ry="4.4" fill="#f2b25e" transform="rotate(-24 606 186)"/>
+    <ellipse cx="615" cy="184" rx="6" ry="4.4" fill="#f8c67c" transform="rotate(24 615 184)"/>
+    <path d="M610.5 185v8" stroke="#b38950" stroke-width="1.4" stroke-linecap="round"/>
+    <ellipse cx="1002" cy="152" rx="5" ry="3.8" fill="#ffe08a" transform="rotate(-24 1002 152)"/>
+    <ellipse cx="1010" cy="150" rx="5" ry="3.8" fill="#ffecb8" transform="rotate(24 1010 150)"/>
+    <path d="M1006 151v7" stroke="#b38950" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- 前景柔光薄雾 -->
+  <rect x="0" y="256" width="1200" height="44" fill="url(#mist)"/>
+
+  <!-- 细碎光点 -->
+  <g fill="#ffffff" opacity="0.7">
+    <circle cx="350" cy="130" r="2.2"/><circle cx="464" cy="112" r="1.6"/>
+    <circle cx="880" cy="140" r="2"/><circle cx="1042" cy="120" r="1.8"/>
+    <circle cx="270" cy="168" r="1.6"/><circle cx="1160" cy="176" r="1.8"/>
+  </g>
+
+  <!-- 金色星芒（米黄主题星空氛围） -->
+  <g fill="#ffcf6e">
+    <path d="M0 -8Q.9 -1.4 8 0Q.9 1.4 0 8Q-.9 1.4 -8 0Q-.9 -1.4 0 -8Z" transform="translate(322 66) scale(1.05)" opacity="0.92"/>
+    <path d="M0 -8Q.9 -1.4 8 0Q.9 1.4 0 8Q-.9 1.4 -8 0Q-.9 -1.4 0 -8Z" transform="translate(566 108) scale(.72)" opacity="0.8"/>
+    <path d="M0 -8Q.9 -1.4 8 0Q.9 1.4 0 8Q-.9 1.4 -8 0Q-.9 -1.4 0 -8Z" transform="translate(738 40) scale(.86)" opacity="0.86"/>
+    <path d="M0 -8Q.9 -1.4 8 0Q.9 1.4 0 8Q-.9 1.4 -8 0Q-.9 -1.4 0 -8Z" transform="translate(902 152) scale(.6)" opacity="0.78"/>
+    <path d="M0 -8Q.9 -1.4 8 0Q.9 1.4 0 8Q-.9 1.4 -8 0Q-.9 -1.4 0 -8Z" transform="translate(1118 104) scale(.9)" opacity="0.88"/>
+    <path d="M0 -8Q.9 -1.4 8 0Q.9 1.4 0 8Q-.9 1.4 -8 0Q-.9 -1.4 0 -8Z" transform="translate(438 132) scale(.52)" opacity="0.72"/>
+    <path d="M0 -8Q.9 -1.4 8 0Q.9 1.4 0 8Q-.9 1.4 -8 0Q-.9 -1.4 0 -8Z" transform="translate(1162 178) scale(.5)" opacity="0.7"/>
+  </g>
+  <g fill="#ffe6ac" opacity="0.85">
+    <circle cx="268" cy="104" r="2.6"/><circle cx="486" cy="62" r="2.2"/><circle cx="648" cy="126" r="2.4"/>
+    <circle cx="840" cy="42" r="2.2"/><circle cx="1040" cy="58" r="2.6"/><circle cx="1168" cy="52" r="2"/>
+    <circle cx="392" cy="42" r="1.8"/><circle cx="742" cy="120" r="2"/><circle cx="926" cy="46" r="1.8"/>
+  </g>
+</svg>

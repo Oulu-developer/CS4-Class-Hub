@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f66b4"/>
+      <stop offset="0.55" stop-color="#0e3f7c"/>
+      <stop offset="1" stop-color="#082a56"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8e7ae"/>
+      <stop offset="0.5" stop-color="#d7b25b"/>
+      <stop offset="1" stop-color="#b2862c"/>
+    </linearGradient>
+    <path id="arcTop" d="M 34 132 A 94 94 0 0 1 222 132"/>
+    <path id="arcBottom" d="M 34 132 A 94 94 0 0 0 222 132"/>
+  </defs>
+  <circle cx="128" cy="128" r="125" fill="url(#bg)" stroke="url(#gold)" stroke-width="4"/>
+  <circle cx="128" cy="128" r="107" fill="none" stroke="url(#gold)" stroke-width="1.5" opacity="0.7"/>
+  <circle cx="128" cy="128" r="101" fill="none" stroke="url(#gold)" stroke-width="0.7" opacity="0.35"/>
+  <circle cx="128" cy="132" r="88" fill="none" stroke="#ffffff" stroke-width="0.5" opacity="0.12"/>
+  <text font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="25" font-weight="700" letter-spacing="2" fill="url(#gold)" text-anchor="middle">
+    <textPath xlink:href="#arcTop" href="#arcTop" startOffset="50%">25计科四班</textPath>
+  </text>
+  <text x="128" y="112" font-family="Arial,'Microsoft YaHei',sans-serif" font-size="22" font-weight="900" fill="url(#gold)" text-anchor="middle" letter-spacing="0.5">2025.9-2029.6</text>
+  <g transform="translate(0,2)" fill="none" stroke="url(#gold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 128 136 C 112 126, 92 126, 74 133 L 74 168 C 92 161, 112 161, 128 171 C 144 161, 164 161, 182 168 L 182 133 C 164 126, 144 126, 128 136 Z" fill="#ffffff" fill-opacity="0.08"/>
+    <path d="M 128 136 L 128 171"/>
+    <path d="M 82 142 C 94 139, 106 140, 120 145" stroke-width="1.6" opacity="0.75"/>
+    <path d="M 136 145 C 150 140, 162 139, 174 142" stroke-width="1.6" opacity="0.75"/>
+  </g>
+  <text font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="21" font-weight="700" letter-spacing="5" fill="url(#gold)" text-anchor="middle">
+    <textPath xlink:href="#arcBottom" href="#arcBottom" startOffset="50%">班务管理系统</textPath>
+  </text>
+  <circle cx="52" cy="128" r="3" fill="url(#gold)"/>
+  <circle cx="204" cy="128" r="3" fill="url(#gold)"/>
+</svg>

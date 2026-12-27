@@ -1,0 +1,708 @@
+/* =========================================================
+   卡通问答助手 · 喜庆小羊「开泰」
+   点击弹出问答面板；牌子会向上抛出、旋转再接住；可收起
+   ========================================================= */
+
+/* ---------- 悬浮入口（左下角，避开左侧 252px 导航栏） ---------- */
+.qa-widget {
+  position: fixed;
+  left: calc(var(--sidebar-w, 252px) + 24px);
+  bottom: 22px;
+  z-index: 560;
+  font-family: var(--font, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 小羊打开的弹窗 / 私聊弹窗出现时自动让位，避免挡住弹窗按钮 */
+body.dm-open .qa-widget,
+body:has(.modal.show) .qa-widget {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.qa-launcher {
+  position: relative;
+  display: block;
+  width: 92px;
+  height: 108px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 10px 14px rgba(92, 22, 14, .26));
+  transition: transform .2s ease, filter .2s ease;
+}
+.qa-launcher:hover { transform: translateY(-3px) scale(1.03); filter: drop-shadow(0 14px 18px rgba(92, 22, 14, .32)); }
+.qa-launcher:active { transform: translateY(0) scale(.98); }
+.qa-launcher:focus-visible { outline: 3px solid #ffb15a; outline-offset: 4px; border-radius: 20px; }
+
+/* 底部柔光，让红色小羊在浅色/深色背景上都更醒目 */
+.qa-launcher__glow {
+  position: absolute;
+  left: 4px; right: 4px; bottom: 0;
+  height: 84px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 55%, rgba(255, 248, 235, .96) 0 42%, rgba(255, 224, 204, .72) 62%, rgba(255, 200, 180, 0) 76%);
+  box-shadow: 0 10px 26px rgba(255, 160, 120, .28);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.qa-launcher__stage {
+  position: absolute;
+  inset: 0;
+  display: block;
+  z-index: 1;
+  pointer-events: none;
+}
+.qa-launcher__body {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+/* 牌子独立图层：按原图比例定位（原图 640×750，牌子位于 191,453，尺寸 281×124） */
+.qa-launcher__sign {
+  position: absolute;
+  left: 29.84375%;
+  top: 60.4%;
+  width: 43.90625%;
+  height: 16.53333%;
+  display: block;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  animation: qaSignToss 3.4s cubic-bezier(.45, .05, .55, .95) infinite;
+  filter: drop-shadow(0 1px 2px rgba(95, 8, 4, .38));
+}
+/* 抛牌 → 空中旋转 → 接住 → 回弹 → 停顿展示（整体 3.4s 循环） */
+@keyframes qaSignToss {
+  0%, 8.82% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  14.71% {
+    transform: translate(0, 12.9%) rotate(-5deg) scale(.985);
+  }
+  24.12% {
+    transform: translate(0, -233.87%) rotate(115deg) scale(.965);
+  }
+  32.94% {
+    transform: translate(0, -454.84%) rotate(215deg) scale(.935);
+  }
+  41.76% {
+    transform: translate(0, -266.13%) rotate(300deg) scale(.965);
+  }
+  50.59% {
+    transform: translate(0, 14.52%) rotate(362deg) scale(1);
+  }
+  56.47% {
+    transform: translate(0, -7.26%) rotate(360deg) scale(1.02);
+  }
+  62.94%, 100% {
+    transform: translate(0, 0) rotate(360deg) scale(1);
+  }
+}
+
+/* 静态整图：默认隐藏，仅在减少动态效果偏好下显示 */
+.qa-launcher__static {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 1;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* 入口旁的小气泡提示 */
+.qa-launcher__hint {
+  position: absolute;
+  left: calc(100% + 4px);
+  bottom: 26px;
+  z-index: 2;
+  padding: 7px 11px;
+  border-radius: 14px 14px 14px 4px;
+  background: #fff;
+  border: 1px solid #ffd4c2;
+  color: #98281f;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(120, 32, 18, .16);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  animation: qaHintBob 2.6s ease-in-out infinite;
+}
+.qa-launcher__hint::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  bottom: 7px;
+  width: 9px;
+  height: 9px;
+  background: #fff;
+  border-left: 1px solid #ffd4c2;
+  border-bottom: 1px solid #ffd4c2;
+  transform: rotate(45deg);
+}
+.qa-widget.is-open .qa-launcher__hint,
+.qa-widget.is-chatted .qa-launcher__hint {
+  opacity: 0;
+  transform: translateX(-6px);
+  animation: none;
+}
+@keyframes qaHintBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* ---------- 问答面板 ---------- */
+.qa-panel {
+  position: fixed;
+  left: calc(var(--sidebar-w, 252px) + 26px);
+  bottom: 138px;
+  width: min(388px, calc(100vw - 40px));
+  height: min(568px, calc(100vh - 174px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fffaf6;
+  border: 1px solid rgba(255, 208, 186, .95);
+  border-radius: 22px;
+  box-shadow: 0 26px 64px rgba(84, 20, 12, .26), 0 6px 16px rgba(84, 20, 12, .12);
+  z-index: 559;
+  animation: qaPanelIn .24s cubic-bezier(.2, .9, .3, 1.08);
+  transform-origin: 20% 100%;
+}
+.qa-panel[hidden] { display: none; }
+@keyframes qaPanelIn {
+  from { opacity: 0; transform: translateY(14px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 头部：红金喜庆风，与红羊配色呼应 */
+.qa-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 13px 12px 14px;
+  color: #fff;
+  background:
+    radial-gradient(300px 130px at 92% -40%, rgba(255, 222, 140, .55), transparent 70%),
+    linear-gradient(120deg, #8c1320 0%, #bf1d2a 48%, #e94b35 100%);
+  border-bottom: 1px solid rgba(255, 226, 175, .3);
+}
+.qa-head__id { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.qa-head__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex: 0 0 auto;
+  background: radial-gradient(circle at 50% 34%, #fffaf0, #ffe1cf);
+  border: 2px solid rgba(255, 226, 162, .92);
+  box-shadow: 0 4px 12px rgba(74, 6, 4, .3);
+}
+.qa-head__avatar img {
+  width: 160%;
+  height: auto;
+  margin: -14% 0 0 -30%;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.qa-head__txt { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.qa-head__kicker {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: rgba(255, 236, 198, .9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.qa-head__txt h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: .3px;
+  line-height: 1.25;
+  text-shadow: 0 1px 4px rgba(80, 0, 0, .28);
+}
+.qa-head__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  color: #ffe9c4;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.qa-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7dff9e;
+  box-shadow: 0 0 0 3px rgba(125, 255, 158, .22);
+  flex: 0 0 auto;
+  animation: qaStatusPulse 2s ease-in-out infinite;
+}
+.qa-widget.is-listening .qa-status-dot { background: #ffe066; box-shadow: 0 0 0 3px rgba(255, 224, 102, .26); animation-duration: .9s; }
+.qa-widget.is-listening .qa-head__status { color: #fff3c9; font-weight: 700; }
+@keyframes qaStatusPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .55; transform: scale(.82); }
+}
+
+.qa-collapse {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 10px 6px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 232, 195, .55);
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .18s ease, transform .18s ease, border-color .18s ease;
+}
+.qa-collapse svg { width: 14px; height: 14px; }
+.qa-collapse:hover { background: rgba(255, 255, 255, .26); border-color: rgba(255, 238, 210, .85); }
+.qa-collapse:active { transform: scale(.95); }
+.qa-collapse:focus-visible { outline: 2px solid #ffe2a6; outline-offset: 2px; }
+
+/* 对话区 */
+.qa-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 13px 8px;
+  background:
+    radial-gradient(300px 150px at 100% 0%, rgba(255, 206, 180, .22), transparent 70%),
+    radial-gradient(260px 140px at 0% 100%, rgba(255, 226, 176, .2), transparent 72%),
+    #fffaf6;
+  scrollbar-width: thin;
+  scrollbar-color: #f0bfae transparent;
+  overscroll-behavior: contain;
+}
+.qa-body::-webkit-scrollbar { width: 6px; }
+.qa-body::-webkit-scrollbar-thumb { background: #f0c3b4; border-radius: 999px; }
+
+.qa-msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+  animation: qaMsgIn .2s ease;
+}
+.qa-msg--me { flex-direction: row-reverse; }
+.qa-msg__avatar {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 34%, #fffaf0, #ffe1cf);
+  border: 1.5px solid #ffc8b4;
+  box-shadow: 0 3px 8px rgba(120, 30, 14, .12);
+}
+.qa-msg__avatar img { width: 150%; height: auto; display: block; margin: -10% 0 0 -25%; }
+.qa-msg__bubble {
+  max-width: 80%;
+  padding: 10px 13px;
+  border-radius: 16px 16px 16px 5px;
+  background: #fff;
+  border: 1px solid #ffe0d2;
+  color: #3b2722;
+  font-size: 13px;
+  line-height: 1.68;
+  word-break: break-word;
+  white-space: pre-wrap;
+  box-shadow: 0 4px 14px rgba(140, 58, 30, .07);
+}
+.qa-msg--me .qa-msg__bubble {
+  border-radius: 16px 16px 5px 16px;
+  border-color: transparent;
+  color: #fff;
+  background: linear-gradient(135deg, #bf1d2a 0%, #e24434 58%, #f57a4d 100%);
+  box-shadow: 0 6px 16px rgba(190, 32, 40, .24);
+}
+.qa-msg--typing .qa-msg__bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 13px 15px;
+}
+.qa-typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d6503c;
+  opacity: .45;
+  animation: qaTyping 1s ease-in-out infinite;
+}
+.qa-typing-dot:nth-child(2) { animation-delay: .15s; }
+.qa-typing-dot:nth-child(3) { animation-delay: .3s; }
+@keyframes qaTyping {
+  0%, 80%, 100% { transform: translateY(0); opacity: .38; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes qaMsgIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 快捷提问（可左右滑动：触屏原生滑动 / 鼠标拖动 / 滚轮横滑；两端渐隐提示还有更多） */
+.qa-chips {
+  --qa-edge-l: 0px;
+  --qa-edge-r: 0px;
+  flex: 0 0 auto;
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px 12px 5px;
+  background: #fffaf6;
+  border-top: 1px dashed #ffe2d5;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0, #000 var(--qa-edge-l), #000 calc(100% - var(--qa-edge-r)), rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0, #000 var(--qa-edge-l), #000 calc(100% - var(--qa-edge-r)), rgba(0, 0, 0, 0) 100%);
+}
+.qa-chips::-webkit-scrollbar { display: none; }
+.qa-chips.has-left { --qa-edge-l: 16px; }
+.qa-chips.has-right { --qa-edge-r: 18px; }
+.qa-chips.is-draggable { cursor: grab; }
+.qa-chips.is-draggable .qa-chip { cursor: pointer; }
+.qa-chips.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.qa-chips.is-dragging .qa-chip { cursor: grabbing; }
+.qa-chip {
+  flex: 0 0 auto;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid #ffd2c1;
+  background: #fff;
+  color: #a02d22;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+.qa-chip:hover { background: #fff0e8; border-color: #ffb69f; transform: translateY(-1px); }
+.qa-chip:active { transform: scale(.97); }
+.qa-chip:focus-visible { outline: 2px solid #e8634a; outline-offset: 2px; }
+
+/* 输入区 */
+.qa-composer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px;
+  background: #fffaf6;
+}
+.qa-mic, .qa-send {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform .16s ease, box-shadow .18s ease, background .18s ease;
+}
+.qa-mic {
+  border: 1px solid #ffd0bd;
+  background: #fff1e7;
+  color: #b52a22;
+}
+.qa-mic svg, .qa-send svg { width: 19px; height: 19px; }
+.qa-mic:hover { background: #ffe4d4; }
+.qa-mic:active { transform: scale(.93); }
+.qa-mic:focus-visible, .qa-send:focus-visible { outline: 2px solid #e8634a; outline-offset: 2px; }
+.qa-mic.is-listening {
+  border-color: transparent;
+  color: #fff;
+  background: linear-gradient(135deg, #d21f2b, #ff6a4d);
+  box-shadow: 0 0 0 0 rgba(226, 52, 40, .5);
+  animation: qaMicPulse 1.15s ease-out infinite;
+}
+@keyframes qaMicPulse {
+  0% { box-shadow: 0 0 0 0 rgba(226, 52, 40, .48); }
+  70% { box-shadow: 0 0 0 11px rgba(226, 52, 40, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(226, 52, 40, 0); }
+}
+.qa-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #ffd6c7;
+  background: #fff;
+  color: #33201c;
+  font-family: inherit;
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.qa-input::placeholder { color: #c29d92; }
+.qa-input:focus { border-color: #e8634a; box-shadow: 0 0 0 3px rgba(232, 99, 74, .14); }
+.qa-widget.is-listening .qa-input { border-color: #f26a52; box-shadow: 0 0 0 3px rgba(242, 106, 82, .16); background: #fff7f3; }
+.qa-send {
+  border: 0;
+  color: #fff;
+  background: linear-gradient(135deg, #c21d2b 0%, #ee553a 58%, #ff9a45 100%);
+  box-shadow: 0 6px 14px rgba(198, 30, 42, .28);
+}
+.qa-send:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(198, 30, 42, .34); }
+.qa-send:active { transform: scale(.94); }
+.qa-footnote {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0 14px 9px;
+  background: #fffaf6;
+  color: #b18579;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* ---------- 小羊自动走动时的摇摆步态 ---------- */
+.qa-widget.is-walk .qa-launcher__stage {
+  transform-origin: 50% 92%;
+  animation: qaWaddle .44s ease-in-out infinite;
+}
+@keyframes qaWaddle {
+  0%, 100% { transform: translateY(0) rotate(-2.4deg); }
+  25% { transform: translateY(-2.2px) rotate(0deg); }
+  50% { transform: translateY(-.4px) rotate(2.4deg); }
+  75% { transform: translateY(-2.2px) rotate(0deg); }
+}
+
+/* ---------- 耳朵上的两串鞭炮：独立图层，自然摆动 + 间歇炸响 ---------- */
+.qa-launcher__fw {
+  position: absolute;
+  display: block;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform, filter;
+}
+/* 左耳鞭炮（源图裁切范围 28,295 83×167，挂点在 72,297） */
+.qa-launcher__fw--left {
+  left: 4.375%;
+  top: 39.3333%;
+  width: 12.96875%;
+  height: 22.26667%;
+  transform-origin: 53% 1.2%;
+  animation: qaFwLeft 4.2s ease-in-out infinite;
+}
+/* 右耳鞭炮（源图裁切范围 550,253 90×169，挂点在 575,255） */
+.qa-launcher__fw--right {
+  left: 85.9375%;
+  top: 33.7333%;
+  width: 14.0625%;
+  height: 22.53333%;
+  transform-origin: 27.8% 1.2%;
+  animation: qaFwRight 4.2s ease-in-out infinite;
+  animation-delay: -2.1s;
+}
+/* 左耳：轻摆 → 炸响抖动（4.2s 一轮，约 2.4s 时炸响） */
+@keyframes qaFwLeft {
+  0%, 100% { transform: rotate(-1.8deg); filter: none; }
+  7% { transform: rotate(2.6deg); }
+  14% { transform: rotate(-2.2deg); }
+  21% { transform: rotate(2.8deg); }
+  28% { transform: rotate(-2.4deg); }
+  35% { transform: rotate(2.2deg); }
+  42% { transform: rotate(-2.6deg); }
+  49% { transform: rotate(1.8deg); }
+  54% { transform: rotate(-2.2deg); }
+  57% { transform: rotate(.6deg); }
+  59% { transform: rotate(4.8deg) translateY(-1.2%); filter: drop-shadow(0 0 3px rgba(255, 214, 90, .95)) brightness(1.12); }
+  61% { transform: rotate(-5.4deg) translateY(.7%); filter: drop-shadow(0 0 4px rgba(255, 224, 120, 1)) brightness(1.18); }
+  63% { transform: rotate(5deg) translateY(-1.1%); filter: drop-shadow(0 0 3px rgba(255, 214, 90, .95)) brightness(1.12); }
+  65% { transform: rotate(-4.6deg) translateY(.6%); filter: drop-shadow(0 0 4px rgba(255, 214, 90, .9)) brightness(1.15); }
+  67% { transform: rotate(3.8deg) translateY(-.8%); filter: drop-shadow(0 0 3px rgba(255, 214, 90, .8)) brightness(1.08); }
+  70% { transform: rotate(-2.4deg); filter: none; }
+  78% { transform: rotate(2.2deg); }
+  86% { transform: rotate(-2.2deg); }
+  93% { transform: rotate(1.4deg); }
+}
+/* 右耳：镜像节奏（延迟半轮，与左耳错开炸响） */
+@keyframes qaFwRight {
+  0%, 100% { transform: rotate(1.8deg); filter: none; }
+  7% { transform: rotate(-2.6deg); }
+  14% { transform: rotate(2.2deg); }
+  21% { transform: rotate(-2.8deg); }
+  28% { transform: rotate(2.4deg); }
+  35% { transform: rotate(-2.2deg); }
+  42% { transform: rotate(2.6deg); }
+  49% { transform: rotate(-1.8deg); }
+  54% { transform: rotate(2.2deg); }
+  57% { transform: rotate(-.6deg); }
+  59% { transform: rotate(-4.8deg) translateY(-1.2%); filter: drop-shadow(0 0 3px rgba(255, 214, 90, .95)) brightness(1.12); }
+  61% { transform: rotate(5.4deg) translateY(.7%); filter: drop-shadow(0 0 4px rgba(255, 224, 120, 1)) brightness(1.18); }
+  63% { transform: rotate(-5deg) translateY(-1.1%); filter: drop-shadow(0 0 3px rgba(255, 214, 90, .95)) brightness(1.12); }
+  65% { transform: rotate(4.6deg) translateY(.6%); filter: drop-shadow(0 0 4px rgba(255, 214, 90, .9)) brightness(1.15); }
+  67% { transform: rotate(-3.8deg) translateY(-.8%); filter: drop-shadow(0 0 3px rgba(255, 214, 90, .8)) brightness(1.08); }
+  70% { transform: rotate(2.4deg); filter: none; }
+  78% { transform: rotate(-2.2deg); }
+  86% { transform: rotate(2.2deg); }
+  93% { transform: rotate(-1.4deg); }
+}
+/* 炸响时的金白色火星（纯 CSS 光点，不拦截点击） */
+.qa-fw-spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff2b0;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform, opacity;
+  animation: qaSparkBurst 4.2s linear infinite;
+}
+.qa-fw-spark--left {
+  left: 11%;
+  top: 47%;
+  box-shadow:
+    7px -5px 0 0 #ffe082,
+    -8px 3px 0 0 #ffb347,
+    9px 6px 0 -0.5px #fff3c4,
+    -6px -7px 0 -0.5px #fff,
+    3px 10px 0 -0.5px #ff8b5e,
+    -11px -2px 0 0 #ffd35c;
+}
+.qa-fw-spark--right {
+  left: 91%;
+  top: 43%;
+  box-shadow:
+    -7px -5px 0 0 #ffe082,
+    7px 2px 0 0 #ffb347,
+    -9px 6px 0 -0.5px #fff3c4,
+    5px -8px 0 -0.5px #fff,
+    -3px 10px 0 -0.5px #ff8b5e,
+    10px -3px 0 0 #ffd35c;
+  animation-delay: -2.1s;
+}
+@keyframes qaSparkBurst {
+  0%, 55.5% { opacity: 0; transform: rotate(0deg) scale(.2); }
+  57.5% { opacity: 1; transform: rotate(8deg) scale(.55); }
+  61% { opacity: 1; transform: rotate(20deg) scale(.95); }
+  66% { opacity: .85; transform: rotate(32deg) scale(1.3); }
+  72% { opacity: .35; transform: rotate(42deg) scale(1.55); }
+  76%, 100% { opacity: 0; transform: rotate(48deg) scale(1.7); }
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+  body.qa-open .site-fab,
+  body.qa-open .audio-fab {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+@media (max-width: 820px) {
+  .qa-widget { left: 16px; bottom: 16px; }
+  .qa-panel { left: 16px; bottom: 120px; width: min(388px, calc(100vw - 32px)); height: min(568px, calc(100vh - 150px)); }
+  .qa-launcher { width: 84px; height: 99px; }
+  .qa-launcher__hint { bottom: 22px; font-size: 11.5px; padding: 6px 10px; }
+}
+@media (max-width: 640px) {
+  .qa-widget { left: 12px; bottom: 12px; }
+  .qa-launcher { width: 78px; height: 92px; }
+  .qa-launcher__glow { height: 70px; }
+  .qa-launcher__hint { left: calc(100% + 2px); bottom: 20px; font-size: 11px; padding: 6px 9px; }
+  .qa-panel {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    bottom: 110px;
+    height: min(72vh, 560px);
+    border-radius: 20px;
+  }
+  .qa-head { padding: 10px 11px 10px 12px; gap: 8px; }
+  .qa-head__avatar { width: 38px; height: 38px; }
+  .qa-head__txt h3 { font-size: 15px; }
+  .qa-head__kicker { font-size: 8.5px; letter-spacing: .6px; }
+  .qa-head__status { font-size: 10px; }
+  .qa-collapse { padding: 7px 9px 7px 7px; font-size: 11px; }
+  .qa-body { padding: 12px 10px 6px; }
+  .qa-msg { gap: 6px; margin-bottom: 10px; }
+  .qa-msg__avatar { width: 27px; height: 27px; }
+  .qa-msg__bubble { max-width: 84%; padding: 9px 11px; font-size: 12.8px; line-height: 1.62; }
+  .qa-chips { padding: 7px 10px 4px; gap: 6px; }
+  .qa-chip { font-size: 11px; padding: 6px 10px; }
+  .qa-composer { padding: 7px 10px 7px; gap: 7px; }
+  .qa-mic, .qa-send { width: 38px; height: 38px; }
+  .qa-input { height: 40px; font-size: 16px; padding: 0 12px; }
+  .qa-footnote { padding: 0 12px 8px; font-size: 9.5px; }
+}
+/* 超窄屏：隐藏气泡提示，避免挤占空间 */
+@media (max-width: 330px) {
+  .qa-launcher__hint { display: none; }
+}
+
+/* 减少动态效果：静止展示整只小羊 */
+@media (prefers-reduced-motion: reduce) {
+  .qa-launcher { transition: none; }
+  .qa-launcher:hover { transform: none; }
+  .qa-launcher__stage { display: none; }
+  .qa-launcher__static { display: block; }
+  .qa-launcher__fw, .qa-fw-spark { animation: none; }
+  .qa-widget.is-walk .qa-launcher__stage { animation: none; }
+  .qa-launcher__hint { animation: none; }
+  .qa-panel { animation: none; }
+  .qa-msg { animation: none; }
+  .qa-status-dot, .qa-mic.is-listening { animation: none; }
+  .qa-typing-dot { animation: none; opacity: .75; }
+}
+
+/* 兜底提示（优先复用站点 toast，仅当站点无 toast 时显示） */
+.qa-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 120px;
+  transform: translateX(-50%);
+  max-width: min(88vw, 340px);
+  padding: 10px 15px;
+  border-radius: 12px;
+  background: rgba(36, 20, 16, .93);
+  color: #fff3e4;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(40, 12, 6, .3);
+  z-index: 600;
+  pointer-events: none;
+}
